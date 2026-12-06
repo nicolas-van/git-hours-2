@@ -1,5 +1,8 @@
 # git-hours-2
 
+[![CI](https://github.com/nicolas-van/git-hours-2/actions/workflows/ci.yml/badge.svg)](https://github.com/nicolas-van/git-hours-2/actions/workflows/ci.yml)
+[![Coverage Status](https://coveralls.io/repos/github/nicolas-van/git-hours-2/badge.svg?branch=main)](https://coveralls.io/github/nicolas-van/git-hours-2?branch=main)
+
 Estimate time spent on a git repository.
 
 Run it inside a git repository and it prints, as JSON, how many hours each

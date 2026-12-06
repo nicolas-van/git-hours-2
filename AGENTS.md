@@ -50,7 +50,12 @@ clones there are not permanent; this document is the durable record).
   PPA git (~2.56), so the container (git installed from jammy apt) is what makes
   the pin meaningful. Keep it unless the minimum-supported-git decision changes.
 - **Tests + coverage**: `pytest` + `pytest-cov` (coverage.py), `--cov-fail-under`
-  gate, results uploaded/reportable in CI.
+  gate. Coverage is published to **Coveralls**
+  (https://coveralls.io/github/nicolas-van/git-hours-2) from CI using the
+  matrix-parallel upload + finish pattern (`coverallsapp/github-action@v2`,
+  flag per Python version). One-time owner setup required there: connect the
+  repo on coveralls.io and set the `COVERALLS_REPO_TOKEN` repo secret. The
+  README shows CI + Coveralls shields.
 - **PyPI deployment** under the distribution name **`git-hours-2`**, via a release
   GitHub Actions workflow triggered on `v*` tags (PyPI trusted publishing or
   `UV_PUBLISH_TOKEN`).
