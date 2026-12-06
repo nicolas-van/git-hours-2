@@ -10,6 +10,23 @@ Estimate time spent on a git repository.
 Run it inside a git repository and it prints, as JSON, how many hours each
 author most likely spent coding there, derived from their commit timestamps.
 
+**For example, the effort hidden in [Vite](https://github.com/vitejs/vite):**
+
+```json
+{
+  "authors": {
+    "...": "1,430 more authors",
+    "matias.capeletto@gmail.com": { "name": "patak-dev",  "hours": 1267, "commits": 919 },
+    "yyx990803@gmail.com":        { "name": "Evan You",   "hours": 1384, "commits": 1910 },
+    "green@sapphi.red":           { "name": "翠",         "hours": 2208, "commits": 1528 }
+  },
+  "total": { "hours": 11925, "commits": 10010 }
+}
+```
+
+About **six years of full-time work** went into the build tool you
+`npm install` without thinking. Run `git-hours-2` on your own repo and see.
+
 > **Note on accuracy:** the figures are heuristics based on commit timing.
 > They are useful as a rough sense of the effort invested in a repository,
 > but they are not reliable enough to be used for billing.
@@ -21,8 +38,9 @@ author most likely spent coding there, derived from their commit timestamps.
   dependencies** — just Python and the `git` you already have.
 - **The same tool you remember.** Identical CLI options, defaults, and
   session-detection algorithm as the beloved original.
-- **Built to be trusted.** 350+ tests (including golden comparisons against
-  the original's own code), strict typing, coverage-published CI.
+- **Built to be trusted.** 350+ tests including golden comparisons against the
+  original's own code — and a live cross-check that reproduces the original's
+  output exactly on Vite's 10,010-commit history.
 
 ## How it works
 

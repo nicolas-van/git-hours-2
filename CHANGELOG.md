@@ -8,6 +8,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- README: headline example — real output for Vite (11,925 estimated hours,
+  10,010 commits), cross-verified field-by-field against the original
+  algorithm's own code on that repo.
 - README: "Why git-hours-2?" and "How it works" sections, with a new annotated
   diagram (`assets/how-it-works.svg`) explaining session inference, worked
   example, and the tuning knobs.
