@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/nicolas-van/git-hours-2/actions/workflows/ci.yml/badge.svg)](https://github.com/nicolas-van/git-hours-2/actions/workflows/ci.yml)
 [![Coverage Status](https://coveralls.io/repos/github/nicolas-van/git-hours-2/badge.svg?branch=main)](https://coveralls.io/github/nicolas-van/git-hours-2?branch=main)
+[![PyPI version](https://img.shields.io/pypi/v/git-hours-2)](https://pypi.org/project/git-hours-2/)
+[![Python versions](https://img.shields.io/pypi/pyversions/git-hours-2)](https://pypi.org/project/git-hours-2/)
 
 Estimate time spent on a git repository.
 

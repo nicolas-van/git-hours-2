@@ -334,5 +334,6 @@ uv build && uv publish               # local build / release (normally via tag i
 - [x] Core: `dates.py`, `gitrepo.py`, `estimate.py`, `report.py`, `cli.py` wired
       end-to-end; upstream-JS parity goldens (270 cases) + e2e tests over real
       temp repos.
-- [ ] v0.1.0 tag → PyPI release of `git-hours-2`.
+- [x] v0.1.0 tag → PyPI release of `git-hours-2` published (2026-12-07, via
+      trusted publishing from release.yml).
 - [ ] Post-release: compare output against original expectations on a real repo (e.g. re-run upstream logic in JS or check README's bootstrap figure qualitatively).
