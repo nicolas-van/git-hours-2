@@ -6,6 +6,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+_No user-visible changes yet._
+
+## [0.1.1] - 2026-12-07
+
 ### Changed
 
 - Minimum supported Python lowered from 3.11 to **3.10** (`requires-python
@@ -44,5 +48,6 @@ First release.
   2.34), coverage publishing to Coveralls, PyPI publishing via trusted
   publishing on version tags.
 
-[Unreleased]: https://github.com/nicolas-van/git-hours-2/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/nicolas-van/git-hours-2/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/nicolas-van/git-hours-2/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/nicolas-van/git-hours-2/releases/tag/v0.1.0
