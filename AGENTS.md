@@ -10,7 +10,7 @@ Re-implement [kimmobrunfeldt/git-hours](https://github.com/kimmobrunfeldt/git-ho
 ("Estimate time spent on a git repository") in modern Python, because the original
 Node.js project is unusable in 2026: it depends on `nodegit` (native libgit2
 bindings) which fails to build/install on modern Node versions, and its whole
-toolchain (Node 14, `np`, old eslint) is rotted.
+toolchain (Node 14, `np`, old eslint) is no longer maintained.
 
 The reimplementation must be a **faithful equivalent**: same CLI parameters and
 default values, same internal work-time detection algorithm, same report

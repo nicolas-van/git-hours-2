@@ -40,9 +40,10 @@ About **six years of full-time work** went into the build tool you
 estimator by Kimmo Brunfeldt — which no longer installs. Why it's the way to
 run that idea today:
 
-- **It installs in 2026.** The original died when its native git binding
-  (nodegit) rotted. This port has **zero runtime dependencies** — just Python
-  and the `git` you already have.
+- **It installs in 2026.** The original's native git binding (nodegit) was
+  never updated for modern Node versions, so it no longer builds. This port
+  has **zero runtime dependencies** — just Python and the `git` you already
+  have.
 - **The same tool you remember.** Identical CLI options, defaults, and
   session-detection algorithm as the original.
 - **Built to be trusted.** 350+ tests including golden comparisons against the
