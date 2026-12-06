@@ -87,7 +87,6 @@ against an older git. See `AGENTS.md` for the full project directive.
 
 MIT — see [LICENSE](LICENSE).
 
-This project follows the CLI interface and hour-estimation algorithm of the
-original [git-hours](https://github.com/kimmobrunfeldt/git-hours) by Kimmo
-Brunfeldt (MIT licensed); its output is JSON-compatible. It is otherwise a
-clean reimplementation with no runtime dependencies beyond Python and `git`.
+This project is a Python reimplementation of the original
+[git-hours](https://github.com/kimmobrunfeldt/git-hours) by Kimmo
+Brunfeldt (MIT licensed).
