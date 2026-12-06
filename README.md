@@ -5,17 +5,38 @@ Estimate time spent on a git repository.
 Run it inside a git repository and it prints, as JSON, how many hours each
 author most likely spent coding there, derived from their commit timestamps.
 
-> **Status: functional.** The full estimation engine is implemented and verified
-> for bit-for-bit parity with the original algorithm; a first PyPI release is
-> pending.
+> **Status: released.** The tool is published on PyPI as `git-hours-2`. The
+> estimation engine is complete and verified for bit-for-bit parity with the
+> original algorithm.
 
 ## Install
 
+All you need is Python 3.11+ and the `git` command line. Pick any installer —
+none of them is a prerequisite:
+
 ```bash
-uv tool install git-hours-2   # or: pipx install git-hours-2
+# pip — bundled with Python on most systems
+python3 -m pip install git-hours-2
+
+# pipx — keeps CLI tools in isolated virtual environments
+pipx install git-hours-2
+
+# uv — fast, modern Python tooling
+uv tool install git-hours-2
 ```
 
-(Once released to PyPI; until then: `uv tool install git+https://github.com/nicolas-van/git-hours-2.git`)
+If your distro blocks system-wide pip installs with an
+`externally-managed-environment` error (recent Debian/Ubuntu, Fedora), use a
+virtual environment — pure stdlib, no extra tools:
+
+```bash
+python3 -m venv ~/.venvs/git-hours-2
+~/.venvs/git-hours-2/bin/pip install git-hours-2
+~/.venvs/git-hours-2/bin/git-hours-2  # or symlink it into ~/.local/bin
+```
+
+You can also install straight from GitHub instead of PyPI:
+`python3 -m pip install git+https://github.com/nicolas-van/git-hours-2.git`
 
 ## Usage
 
