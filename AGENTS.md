@@ -234,6 +234,7 @@ git-hours-2/
     ├── test_gitrepo.py        ← parsing of git output; real mini-repos in tmp_path
     ├── test_report.py         ← grouping/alias/order/total/JSON shape
     ├── test_options.py        ← CLI defaults table (§4) + Options frozen
+    ├── test_readme.py         ← README/CLI drift guard: flags, defaults, examples
     └── test_cli.py            ← end-to-end via main(argv) + real temp git repos; exit codes
 ```
 
@@ -258,6 +259,10 @@ parameter/default so tests freeze time.
   write `.git/shallow`).
 - **CLI**: run `main([...])` against temp repos; assert JSON shape, per-author
   hours, totals, exit codes for error paths.
+- **Docs drift**: `test_readme.py` cross-checks README.md (also the PyPI long
+  description) against the live parser — every flag documented, no stale ones,
+  defaults consistent with `options.py`, examples actually parse. Any README
+  §4-table change must keep these tests green.
 - Coverage gate: `--cov-fail-under=90` (raise toward 95+ as the suite matures; do
   not game coverage with no-op tests).
 

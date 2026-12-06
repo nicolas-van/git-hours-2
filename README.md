@@ -5,10 +5,6 @@ Estimate time spent on a git repository.
 Run it inside a git repository and it prints, as JSON, how many hours each
 author most likely spent coding there, derived from their commit timestamps.
 
-> **Status: released.** The tool is published on PyPI as `git-hours-2`. The
-> estimation engine is complete and verified for bit-for-bit parity with the
-> original algorithm.
-
 ## Install
 
 All you need is Python 3.11+ and the `git` command line. Pick any installer —
@@ -25,19 +21,6 @@ pipx install git-hours-2
 uv tool install git-hours-2
 ```
 
-If your distro blocks system-wide pip installs with an
-`externally-managed-environment` error (recent Debian/Ubuntu, Fedora), use a
-virtual environment — pure stdlib, no extra tools:
-
-```bash
-python3 -m venv ~/.venvs/git-hours-2
-~/.venvs/git-hours-2/bin/pip install git-hours-2
-~/.venvs/git-hours-2/bin/git-hours-2  # or symlink it into ~/.local/bin
-```
-
-You can also install straight from GitHub instead of PyPI:
-`python3 -m pip install git+https://github.com/nicolas-van/git-hours-2.git`
-
 ## Usage
 
 In the root of a git repository run:
@@ -48,6 +31,7 @@ $ git-hours-2
 
 ```
 options:
+  -h, --help                     output usage information
   -V, --version                  output the version number
   -d, --max-commit-diff MINUTES  maximum difference in minutes between commits
                                  counted to one session. Default: 120
@@ -80,7 +64,7 @@ git-hours-2 --branch master
 Output is a JSON document mapping each author email to their estimated hours
 and commit count, plus a `total` entry.
 
-*Please note that the information might not be accurate enough to be used in billing.*
+*Please note that the information is pure estimation. It can have some interest to estimate the amount of work dedicated to a project but is certainly not accurate enough to be used in billing.*
 
 ## Development
 
