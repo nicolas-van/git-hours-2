@@ -8,6 +8,10 @@ Estimate time spent on a git repository.
 Run it inside a git repository and it prints, as JSON, how many hours each
 author most likely spent coding there, derived from their commit timestamps.
 
+> **Note on accuracy:** the figures are heuristics based on commit timing.
+> They are useful as a rough sense of the effort invested in a repository,
+> but they are not reliable enough to be used for billing.
+
 ## Install
 
 All you need is Python 3.11+ and the `git` command line. Pick any installer —
@@ -98,8 +102,6 @@ The CLI is designed to be embedded in other applications:
 git-hours-2 -p /some/repo | jq .total          # parse the report
 git-hours-2 -p /missing 2>&1 >/dev/null | jq .error.type   # → "RepositoryError"
 ```
-
-*Please note that the information is pure estimation. It can have some interest to estimate the amount of work dedicated to a project but is certainly not accurate enough to be used in billing.*
 
 ## Development
 
