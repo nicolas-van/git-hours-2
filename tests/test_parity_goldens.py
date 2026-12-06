@@ -8,7 +8,7 @@ scenarios, including output key ordering.
 """
 
 import json
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import TypedDict, cast
 
@@ -54,7 +54,7 @@ GOLDENS = cast(
 
 @pytest.mark.parametrize("case", GOLDENS["hours_cases"], ids=range(len(GOLDENS["hours_cases"])))
 def test_hours_match_upstream_js(case: _HourCase) -> None:
-    dates = [datetime.fromtimestamp(seconds, UTC) for seconds in case["seconds"]]
+    dates = [datetime.fromtimestamp(seconds, timezone.utc) for seconds in case["seconds"]]
     assert (
         estimate_hours(
             dates,
@@ -70,7 +70,7 @@ def test_grouping_matches_upstream_js(case: _GroupCase) -> None:
     commits = [
         Commit(
             sha=item["sha"],
-            date=datetime.fromtimestamp(item["seconds"], UTC),
+            date=datetime.fromtimestamp(item["seconds"], timezone.utc),
             author_name=item["name"],
             author_email=item["email"],
             subject="whatever",

@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import sys
 from collections.abc import Sequence
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 import pytest
 
@@ -222,7 +222,7 @@ def test_all_flags_parse_into_options(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_analyze_wires_options_through_pipeline_modules(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    morning = datetime(2026, 12, 7, 8, 0, tzinfo=UTC)
+    morning = datetime(2026, 12, 7, 8, 0, tzinfo=timezone.utc)
     resolved_bounds: list[str] = []
     collect_kwargs: dict[str, object] = {}
     estimate_kwargs: dict[str, object] = {}

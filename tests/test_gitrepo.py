@@ -4,7 +4,7 @@ These run on CI inside an ubuntu:22.04 container (git 2.34) on purpose.
 """
 
 import subprocess
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -19,7 +19,7 @@ from git_hours_2.gitrepo import (
 
 
 def bound(value: str) -> datetime:
-    return datetime.fromisoformat(value).astimezone(UTC)
+    return datetime.fromisoformat(value).astimezone(timezone.utc)
 
 
 @requires_git

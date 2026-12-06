@@ -1,6 +1,6 @@
 """Date resolution tests: keywords with a frozen clock, strict parsing (§4, §5.3)."""
 
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -57,8 +57,16 @@ def test_naive_datetime_is_local() -> None:
 def test_offset_datetime_is_kept_absolute() -> None:
     bound = dates.resolve_date_bound("2015-01-31T10:30:00+05:00", now=MONDAY_AFTERNOON)
     assert bound is not None
-    assert bound == datetime(2015, 1, 31, 5, 30, tzinfo=UTC)
+    assert bound == datetime(2015, 1, 31, 5, 30, tzinfo=timezone.utc)
     assert bound.utcoffset() == timedelta(hours=5)
+
+
+def test_zulu_suffix_accepted_on_python_310() -> None:
+    # Python 3.10's fromisoformat rejects "Z"; we normalize it explicitly.
+    zulu = dates.resolve_date_bound("2015-01-31T10:30:00Z", now=MONDAY_AFTERNOON)
+    assert zulu == datetime(2015, 1, 31, 10, 30, tzinfo=timezone.utc)
+    lower = dates.resolve_date_bound("2015-01-31T10:30:00z", now=MONDAY_AFTERNOON)
+    assert lower == zulu
 
 
 def test_garbage_is_rejected() -> None:

@@ -16,7 +16,7 @@ author most likely spent coding there, derived from their commit timestamps.
 
 ## Install
 
-All you need is Python 3.11+ and the `git` command line. Pick any installer —
+All you need is Python 3.10+ and the `git` command line. Pick any installer —
 none of them is a prerequisite:
 
 ```bash
@@ -118,9 +118,10 @@ uv run pyright               # strict type checking
 uv build                     # build sdist/wheel
 ```
 
-CI runs all of the above on Python 3.11–3.14, inside an `ubuntu:22.04`
+CI runs all of the above on Python 3.10–3.15, inside an `ubuntu:22.04`
 container using that release's own git (2.34), so the tool stays validated
-against an older git. See `AGENTS.md` for the full project directive.
+against an older git. See `AGENTS.md` for the full project directive and
+`CHANGELOG.md` for release history.
 
 ## License & attribution
 

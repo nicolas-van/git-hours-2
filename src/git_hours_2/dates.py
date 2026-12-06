@@ -13,6 +13,7 @@ The returned datetimes are timezone-aware; comparison with commit dates is
 exclusive on both sides and happens in `gitrepo` (AGENTS.md §5.3).
 """
 
+import re
 from datetime import date, datetime, time, timedelta
 
 _WEEK_START_MONDAY_OFFSET = 1  # weekday(): Monday=0; we need Sunday=0.
@@ -58,9 +59,15 @@ def _local_midnight_on(day: date) -> datetime:
 
 
 def _parse_iso_local(value: str) -> datetime:
-    """Parse an ISO date/datetime; naive input is interpreted as local time."""
+    """Parse an ISO date/datetime; naive input is interpreted as local time.
+
+    A trailing ``Z``/``z`` is normalized to ``+00:00`` first, because Python
+    3.10's ``fromisoformat`` (our floor, pyproject requires-python) rejects it.
+    """
+    text = value.strip()
+    text = re.sub(r"[Zz]$", "+00:00", text)
     try:
-        parsed = datetime.fromisoformat(value.strip())
+        parsed = datetime.fromisoformat(text)
     except ValueError:
         raise InvalidDateError(
             f"invalid date {value!r} (expected yyyy-mm-dd or an ISO 8601 date-time)"

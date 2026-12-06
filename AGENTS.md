@@ -36,15 +36,17 @@ clones there are not permanent; this document is the durable record).
 
 ## 2. Hard requirements (from the project owner)
 
-- **Python >= 3.11** (`requires-python = ">=3.11"`), fully type-annotated, modern
+- **Python >= 3.10** (`requires-python = ">=3.10"`), fully type-annotated, modern
   stdlib usage (`pathlib`, `datetime`, `dataclasses`, `zoneinfo`, walrus, etc.).
+  When 3.11+-only conveniences exist (e.g. the `datetime.UTC` alias,
+  extended `fromisoformat` incl. bare `Z`), code must still hold on 3.10.
 - **Future-proof code**: zero third-party *runtime* dependencies; third-party deps
   only as dev dependencies. All I/O behind small seams so internals stay pure and
   testable. No deprecated APIs. `py.typed` marker shipped.
 - **uv** manages everything: `pyproject.toml` + `uv.lock`, `uv_build` as build
   backend, `uv run ...` for all dev commands, `uv publish` for releases.
 - **GitHub Actions CI**: lint + pyright + pytest/coverage on a
-  Python 3.11 / 3.12 / 3.13 / 3.14 matrix, running **inside an
+  Python 3.10 / 3.11 / 3.12 / 3.13 / 3.14 / 3.15 matrix, running **inside an
   `ubuntu:22.04` container** to validate against that release's old git (2.34).
   Caveat discovered empirically: the *bare* `ubuntu-22.04` runner image ships a
   PPA git (~2.56), so the container (git installed from jammy apt) is what makes
@@ -63,6 +65,12 @@ clones there are not permanent; this document is the durable record).
   `UV_PUBLISH_TOKEN`).
 - **pyright** for type checking, `strict` mode, in CI and in pre-commit-ish
   dev flow.
+
+- **Changelog**: `CHANGELOG.md` (Keep a Changelog format, SemVer) is the
+  release history. Any commit changing user-visible behavior adds an entry
+  under `[Unreleased]` in the same commit; a release bumps `version` in
+  `pyproject.toml`, renames `[Unreleased]` to a dated version section, and
+  tags `vX.Y.Z`.
 
 ## 3. Distribution & naming decisions
 
@@ -244,12 +252,13 @@ here) is treated as name `""`, email `"unknown"`.
 ```
 git-hours-2/
 ├── AGENTS.md                  ← this file (keep updated)
+├── CHANGELOG.md               ← release history (Keep a Changelog; Unreleased on every user-visible change)
 ├── README.md                  ← user-facing; usage, install via uv tool / pipx, examples
 ├── LICENSE                    ← MIT
 ├── pyproject.toml             ← project metadata, uv_build, ruff, pyright, pytest, coverage config
 ├── uv.lock
 ├── .github/workflows/
-│   ├── ci.yml                 ← lint + pyright + pytest/coverage, matrix 3.11–3.14 on ubuntu-22.04
+│   ├── ci.yml                 ← lint + pyright + pytest/coverage, matrix 3.10–3.15 on ubuntu-22.04
 │   └── release.yml            ← on tag v*: uv build + uv publish to PyPI (trusted publishing)
 ├── src/git_hours_2/
 │   ├── __init__.py            ← __version__ (read from pyproject metadata via importlib)

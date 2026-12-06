@@ -4,14 +4,14 @@ Every case is pinned against the upstream JS behavior reviewed in §5.2 —
 including the strict "<" threshold and half-up rounding.
 """
 
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 from git_hours_2 import estimate
 from git_hours_2.gitrepo import Commit
 
 
 def at(hour: int, minute: int = 0) -> datetime:
-    return datetime(2026, 3, 2, hour, minute, tzinfo=UTC)
+    return datetime(2026, 3, 2, hour, minute, tzinfo=timezone.utc)
 
 
 class TestEstimateHours:

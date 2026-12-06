@@ -9,7 +9,7 @@ in an ubuntu:22.04 container (git 2.34) to keep validation on an old git.
 
 import subprocess
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 _DATE_FORMAT = "%at"  # author date, unix epoch (upstream uses commit author date)
@@ -147,7 +147,7 @@ def _traverse(repo_dir: Path, refs: list[str]) -> tuple[Commit, ...]:
             sha,
             Commit(
                 sha=sha,
-                date=datetime.fromtimestamp(int(timestamp), tz=UTC),
+                date=datetime.fromtimestamp(int(timestamp), tz=timezone.utc),
                 author_name=name,
                 author_email=email,
                 subject=subject,
