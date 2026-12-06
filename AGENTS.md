@@ -53,9 +53,11 @@ clones there are not permanent; this document is the durable record).
   gate. Coverage is published to **Coveralls**
   (https://coveralls.io/github/nicolas-van/git-hours-2) from CI using the
   matrix-parallel upload + finish pattern (`coverallsapp/github-action@v2`,
-  flag per Python version). One-time owner setup required there: connect the
-  repo on coveralls.io and set the `COVERALLS_REPO_TOKEN` repo secret. The
-  README shows CI + Coveralls shields.
+  flag per Python version). Owner one-time setup: connect the repo on
+  coveralls.io, set the `COVERALLS_REPO_TOKEN` repo secret — until then the
+  upload steps self-skip (guarded by `if: env.COVERALLS_REPO_TOKEN != ''`) so
+  CI stays green; no workflow edit needed to activate. The README shows CI +
+  Coveralls shields.
 - **PyPI deployment** under the distribution name **`git-hours-2`**, via a release
   GitHub Actions workflow triggered on `v*` tags (PyPI trusted publishing or
   `UV_PUBLISH_TOKEN`).
