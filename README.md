@@ -81,7 +81,8 @@ The CLI is designed to be embedded in other applications:
 
 - **stdout** carries the report JSON in every successful run — including
   "nothing to report" cases such as an empty repository or a date window
-  that contains no commits, which return the same structure with zeroes:
+  that contains no commits, which return the same structure with zeroes
+  (the `authors` key is always present, never omitted):
   `{"authors": {}, "total": {"hours": 0, "commits": 0}}`.
 - **stderr** carries a JSON error envelope whenever the exit code is
   non-zero: `{"error": {"type": "...", "message": "..."}}` where `type` is

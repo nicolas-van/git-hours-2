@@ -210,7 +210,8 @@ collide and the document is unambiguous for integrators.
 Inside `authors`, entries stay **sorted by hours ascending** (Python dicts
 preserve insertion order, like JS objects — upstream semantics, kept).
 `name` is the author name of the group's first commit. Top-level key order is
-fixed: `authors`, then `total`.
+fixed: `authors`, then `total`. The `authors` key is **always present**, even
+when the repo is empty or the window filters everything out (then: `{}`).
 
 `total.commits` counts all collected commits after dedup and filters (including
 `unknown`-author ones). An empty repo yields

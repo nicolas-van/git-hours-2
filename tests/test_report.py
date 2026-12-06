@@ -39,6 +39,14 @@ def test_render_json_empty_report_is_zeroed_structure() -> None:
     }
 
 
+def test_authors_key_always_present_even_when_empty() -> None:
+    # Explicit contract for integrators: `jq .authors` never hits a missing
+    # key, whatever the repo state (empty repo, empty window, all filtered).
+    document: dict[str, object] = json.loads(render_json(WorkReport((), 0, 0)))
+    assert "authors" in document
+    assert document["authors"] == {}
+
+
 def test_render_json_top_level_shape_is_stable() -> None:
     # Integrators rely on exactly these two top-level keys (§6 contract).
     document: dict[str, object] = json.loads(
