@@ -4,21 +4,18 @@ These run on CI inside an ubuntu:22.04 container (git 2.34) on purpose.
 """
 
 import subprocess
-from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from conftest import Repo, requires_git
+from conftest import MakeRepo, Repo, requires_git
 from git_hours_2 import gitrepo
 from git_hours_2.gitrepo import (
     RepositoryError,
     ShallowRepositoryError,
     UnknownBranchError,
 )
-
-MakeRepo = Callable[..., Repo]
 
 
 def bound(value: str) -> datetime:

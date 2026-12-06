@@ -227,7 +227,7 @@ git-hours-2/
 │   ├── gitrepo.py             ← subprocess git backend: commits enumeration; only module touching git
 │   ├── estimate.py            ← estimate_hours(dates, ...) — pure function, the core algorithm
 │   ├── report.py              ← grouping, aliasing, totals, JSON rendering
-│   └── py.typed
+│   └── py.typed               ← PEP 561 marker; intentionally empty, keep shipped
 └── tests/
     ├── test_estimate.py       ← algorithm edge cases (see §9)
     ├── test_dates.py          ← keyword resolution (frozen clock), strict parsing

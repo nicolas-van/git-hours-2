@@ -71,9 +71,6 @@ class Repo:
         )
         return self.git("rev-parse", "HEAD").strip()
 
-    def branch(self, name: str) -> None:
-        self.git("branch", name)
-
     def checkout(self, name: str, *, create: bool = False) -> None:
         if create:
             self.git("checkout", "-b", name)
