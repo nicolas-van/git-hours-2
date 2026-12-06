@@ -6,7 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-_No user-visible changes yet._
+### Added
+
+- README: "Why git-hours-2?" and "How it works" sections, with a new annotated
+  diagram (`assets/how-it-works.svg`) explaining session inference, worked
+  example, and the tuning knobs.
 
 ## [0.1.1] - 2026-12-07
 

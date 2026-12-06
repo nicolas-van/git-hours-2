@@ -14,6 +14,39 @@ author most likely spent coding there, derived from their commit timestamps.
 > They are useful as a rough sense of the effort invested in a repository,
 > but they are not reliable enough to be used for billing.
 
+## Why git-hours-2?
+
+- **It installs in 2026.** The original git-hours died when its native git
+  binding (nodegit) rotted. This is a ground-up port with **zero runtime
+  dependencies** — just Python and the `git` you already have.
+- **The same tool you remember.** Identical CLI options, defaults, and
+  session-detection algorithm as the beloved original.
+- **Built to be trusted.** 350+ tests (including golden comparisons against
+  the original's own code), strict typing, coverage-published CI.
+
+## How it works
+
+`git-hours-2` cannot know how long you worked on each commit — so it infers
+*coding sessions* from commit timing, per author:
+
+![How sessions are inferred: small gaps stay inside a session, a big gap starts a new one and credits the invisible warm-up work](assets/how-it-works.svg)
+
+1. **Sort each author's commits by time** and look at every gap between
+   consecutive commits.
+2. **A gap under the threshold** (`--max-commit-diff`, default 120 min) is
+   assumed to be continued work: it counts toward the current session.
+3. **A gap over the threshold ends the session.** Since nobody commits while
+   they code, the work that led to the *next* session's first commit is
+   invisible in git — so a fixed estimate (`--first-commit-add`, default
+   120 min) is credited for it.
+4. **The last commit never bills.** Each author's hours are rounded, and the
+   totals are summed.
+
+A repo where people commit constantly is measured mostly by the gaps between
+commits; a repo of rare, big commits is measured by the warm-up estimates.
+The two knobs (`-d`, `-a`) let you tune the estimator to your team's
+committing habits.
+
 ## Install
 
 All you need is Python 3.10+ and the `git` command line. Pick any installer —
