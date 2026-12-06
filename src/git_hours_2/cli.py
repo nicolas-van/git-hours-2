@@ -9,9 +9,11 @@ render JSON (AGENTS.md §5, §6).
 """
 
 import argparse
+import json
 import os
 import sys
 from collections.abc import Sequence
+from typing import NoReturn
 
 from git_hours_2 import __version__, dates, estimate, gitrepo, report
 from git_hours_2.options import DEFAULTS, Options
@@ -70,9 +72,27 @@ def _email_alias(raw: str) -> tuple[str, str]:
     return other, email_main
 
 
+def _emit_error(kind: str, message: str) -> None:
+    """Print the machine-readable error envelope (AGENTS.md §6) on stderr.
+
+    Shape: {"error": {"type": <stable identifier>, "message": <text>}} — keeps
+    stdout strictly for report JSON so integrators can branch on the exit code
+    and parse one stream each.
+    """
+    print(json.dumps({"error": {"type": kind, "message": message}}, indent=2), file=sys.stderr)
+
+
+class _JsonErrorArgumentParser(argparse.ArgumentParser):
+    """Parser that reports usage errors as JSON on stderr (still exit code 2)."""
+
+    def error(self, message: str) -> NoReturn:
+        _emit_error("UsageError", message)
+        sys.exit(2)
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Create the argparse parser mirroring the upstream CLI contract (§4)."""
-    parser = argparse.ArgumentParser(
+    parser = _JsonErrorArgumentParser(
         prog="git-hours-2",
         description="Estimate time spent on a git repository.",
         epilog=_EPILOG,
@@ -198,8 +218,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point; returns the process exit code (AGENTS.md §4).
 
     Exit codes: 0 success, 1 runtime error (repo access, shallow clone,
-    unknown branch), 2 usage/argument error (argparse errors raise SystemExit
-    directly; invalid date values map here).
+    unknown branch, failing git command, broken pipe), 2 usage/argument error.
+    Every failure prints an {"error": {...}} JSON envelope on stderr; every
+    analysis run (including empty repos) prints the report JSON on stdout.
+    Only --help/--version are plain text.
     """
     parser = build_parser()
     options = to_options(parser.parse_args(argv))
@@ -207,11 +229,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         output = _analyze(options)
     except dates.InvalidDateError as exc:
         # AGENTS.md §4: bad date values are usage errors (exit 2).
-        print(f"git-hours-2: error: {exc}", file=sys.stderr)
+        _emit_error("InvalidDateError", str(exc))
         return 2
     except gitrepo.GitHoursError as exc:
-        # AGENTS.md §4/§6: runtime errors get a clean one-line message, exit 1.
-        print(f"git-hours-2: error: {exc}", file=sys.stderr)
+        # AGENTS.md §4/§6: runtime errors get the JSON error envelope, exit 1.
+        _emit_error(type(exc).__name__, str(exc))
         return 1
     try:
         print(output)

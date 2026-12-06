@@ -61,8 +61,39 @@ git-hours-2 --since 2015-01-31
 git-hours-2 --branch master
 ```
 
-Output is a JSON document mapping each author email to their estimated hours
-and commit count, plus a `total` entry.
+Output is a JSON document with two top-level keys: `authors` (a map of
+author email to their name, estimated hours and commit count, sorted by
+hours ascending) and `total`.
+
+```json
+{
+  "authors": {
+    "alice@example.com": { "name": "Alice", "hours": 3, "commits": 42 },
+    "bob@example.com":   { "name": "Bob", "hours": 9, "commits": 130 }
+  },
+  "total": { "hours": 12, "commits": 172 }
+}
+```
+
+## Output contract (for scripting)
+
+The CLI is designed to be embedded in other applications:
+
+- **stdout** carries the report JSON in every successful run — including
+  "nothing to report" cases such as an empty repository or a date window
+  that contains no commits, which return the same structure with zeroes:
+  `{"authors": {}, "total": {"hours": 0, "commits": 0}}`.
+- **stderr** carries a JSON error envelope whenever the exit code is
+  non-zero: `{"error": {"type": "...", "message": "..."}}` where `type` is
+  one of `UsageError`, `InvalidDateError`, `RepositoryError`,
+  `ShallowRepositoryError`, `UnknownBranchError`.
+- Exit codes: `0` success, `1` runtime error, `2` usage/argument error.
+- Only `--help` and `--version` print plain text.
+
+```bash
+git-hours-2 -p /some/repo | jq .total          # parse the report
+git-hours-2 -p /missing 2>&1 >/dev/null | jq .error.type   # → "RepositoryError"
+```
 
 *Please note that the information is pure estimation. It can have some interest to estimate the amount of work dedicated to a project but is certainly not accurate enough to be used in billing.*
 

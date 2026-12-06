@@ -65,6 +65,9 @@ function estimateHours(dates) {
 }
 
 // ---- upstream grouping from main(), adapted to take commit objects ----
+// NOTE: emits upstream's FLAT shape (email keys + "total" siblings); the
+// Python port intentionally nests under {"authors", "total"} (AGENTS.md §6)
+// and the parity test translates before comparing.
 function groupWorks(commits, aliases, maxCommitDiffInMinutes, firstCommitAdditionInMinutes) {
   config = { maxCommitDiffInMinutes, firstCommitAdditionInMinutes, emailAliases: aliases };
   const commitsByEmail = _.groupBy(commits, (commit) => {

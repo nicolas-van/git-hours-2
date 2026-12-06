@@ -1,4 +1,4 @@
-"""CLI tests: argument surface, exit codes, pipeline wiring over stubs."""
+"""CLI tests: argument surface, exit codes, output contracts, wiring."""
 
 import json
 import shutil
@@ -14,6 +14,13 @@ from git_hours_2 import __version__, cli
 from git_hours_2.gitrepo import Commit
 from git_hours_2.options import DEFAULTS, Options
 from git_hours_2.report import AuthorWork, WorkReport
+
+
+def _error_envelope(capsys: pytest.CaptureFixture[str]) -> dict[str, str]:
+    """Parse and minimally validate the §6 stderr error envelope."""
+    envelope: dict[str, dict[str, str]] = json.loads(capsys.readouterr().err)
+    assert list(envelope) == ["error"], f"unexpected top-level error keys: {envelope}"
+    return envelope["error"]
 
 
 def test_help_exits_zero(capsys: pytest.CaptureFixture[str]) -> None:
@@ -50,10 +57,12 @@ def test_end_to_end_json_output(make_repo: MakeRepo, capsys: pytest.CaptureFixtu
     assert cli.main(["-p", str(repo.path)]) == 0
     parsed = json.loads(capsys.readouterr().out)
     assert parsed == {
-        # hours ascending: Bob (single commit, 0h) before Alice (10->11 same
-        # session, 1h); totals last (§6).
-        "bob@example.com": {"name": "Bob", "hours": 0, "commits": 1},
-        "alice@example.com": {"name": "Alice", "hours": 1, "commits": 2},
+        # hours ascending inside "authors": Bob (single commit, 0h) before
+        # Alice (10->11 same session, 1h); totals separate (§6).
+        "authors": {
+            "bob@example.com": {"name": "Bob", "hours": 0, "commits": 1},
+            "alice@example.com": {"name": "Alice", "hours": 1, "commits": 2},
+        },
         "total": {"hours": 1, "commits": 3},
     }
 
@@ -94,8 +103,10 @@ def test_end_to_end_branch_merge_and_alias_options(
     # feature commit) stay in main's history — upstream "Merge " semantics.
     # main2's alt@x.com author is aliased to main@x.com.
     assert parsed == {
-        "main@x.com": {"name": "Alt", "hours": 0, "commits": 1},
-        "alice@example.com": {"name": "Alice", "hours": 1, "commits": 2},
+        "authors": {
+            "main@x.com": {"name": "Alt", "hours": 0, "commits": 1},
+            "alice@example.com": {"name": "Alice", "hours": 1, "commits": 2},
+        },
         "total": {"hours": 1, "commits": 3},
     }
 
@@ -112,22 +123,23 @@ def test_end_to_end_since_window(make_repo: MakeRepo, capsys: pytest.CaptureFixt
     assert parsed["total"]["commits"] == 2
     # new1 -> new2 is a 150-minute gap (>= default 120): session break, so the
     # default 120-minute first-commit addition applies: 2h.
-    assert parsed["author@example.com"]["hours"] == 2
+    assert parsed["authors"]["author@example.com"]["hours"] == 2
 
 
 def test_runtime_errors_exit_one(capsys: pytest.CaptureFixture[str]) -> None:
-    # AGENTS.md §4: path that is not a repository -> clean one-line error, exit 1.
+    # AGENTS.md §4: path that is not a repository -> JSON error envelope, exit 1.
     assert cli.main(["-p", "/definitely-not-a-git-repo-dir-xyz123"]) == 1
-    captured = capsys.readouterr()
-    assert captured.err.startswith("git-hours-2: error:")
-    assert "not a git repository" in captured.err
+    envelope: dict[str, dict[str, str]] = json.loads(capsys.readouterr().err)
+    assert envelope["error"]["type"] == "RepositoryError"
+    assert "not a git repository" in envelope["error"]["message"]
 
 
 def test_invalid_since_is_a_usage_error(capsys: pytest.CaptureFixture[str]) -> None:
-    # AGENTS.md §4: bad dates exit 2. Resolution happens after parsing, so this
-    # is exercised through main(), not argparse types.
+    # AGENTS.md §4: bad dates exit 2 with the JSON error envelope.
     assert cli.main(["--since", "tonight"]) == 2
-    assert "invalid date" in capsys.readouterr().err
+    envelope: dict[str, dict[str, str]] = json.loads(capsys.readouterr().err)
+    assert envelope["error"]["type"] == "InvalidDateError"
+    assert "invalid date" in envelope["error"]["message"]
 
 
 @pytest.mark.parametrize(
@@ -147,7 +159,10 @@ def test_usage_errors_exit_two(argv: Sequence[str], capsys: pytest.CaptureFixtur
     with pytest.raises(SystemExit) as excinfo:
         cli.main(list(argv))
     assert excinfo.value.code == 2
-    assert "usage:" in capsys.readouterr().err
+    # Usage errors are machine-readable too (§6 error envelope).
+    envelope: dict[str, dict[str, str]] = json.loads(capsys.readouterr().err)
+    assert envelope["error"]["type"] == "UsageError"
+    assert envelope["error"]["message"]
 
 
 def test_defaults_produce_upstream_option_values(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -284,7 +299,7 @@ def test_analyze_wires_options_through_pipeline_modules(
 
     printed = json.loads(capsys.readouterr().out)
     assert printed == {
-        "me@x.com": {"name": "Me", "hours": 3, "commits": 5},
+        "authors": {"me@x.com": {"name": "Me", "hours": 3, "commits": 5}},
         "total": {"hours": 3, "commits": 5},
     }
 
@@ -295,7 +310,10 @@ def test_end_to_end_empty_repository(
 ) -> None:
     repo = make_repo()
     assert cli.main(["-p", str(repo.path)]) == 0
-    assert json.loads(capsys.readouterr().out) == {"total": {"hours": 0, "commits": 0}}
+    assert json.loads(capsys.readouterr().out) == {
+        "authors": {},
+        "total": {"hours": 0, "commits": 0},
+    }
 
 
 class TestExitCodeContract:
@@ -318,24 +336,45 @@ class TestExitCodeContract:
         repo = make_repo()
         repo.commit("base", "2026-01-01T10:00:00+00:00")
         assert cli.main(["-p", str(repo.path), "-b", "ghost"]) == 1
-        assert "unknown branch" in capsys.readouterr().err
+        error = _error_envelope(capsys)
+        assert error["type"] == "UnknownBranchError"
+        assert "unknown branch" in error["message"]
 
     @requires_git
     def test_shallow_repository_exits_one(
         self, make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]
     ) -> None:
         repo = make_repo()
-        repo.commit("base", "2026-01-01T10:00:00+00:00")
-        (repo.path / ".git" / "shallow").write_text("x" * 40 + "\n")
+        head = repo.commit("base", "2026-01-01T10:00:00+00:00")
+        (repo.path / ".git" / "shallow").write_text(f"{head}\n")
         assert cli.main(["-p", str(repo.path)]) == 1
-        assert "shallow" in capsys.readouterr().err
+        error = _error_envelope(capsys)
+        assert error["type"] == "ShallowRepositoryError"
+        assert "shallow" in error["message"]
 
-    def test_missing_git_exits_one(self, monkeypatch: pytest.MonkeyPatch) -> None:
+    @requires_git
+    def test_window_excluding_all_still_returns_report(
+        self, make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        # Integration contract: a valid run whose window contains nothing is
+        # still a success with the standard report structure (§6).
+        repo = make_repo()
+        repo.commit("old", "2020-01-01T10:00:00+00:00")
+        assert cli.main(["-p", str(repo.path), "--since", "2035-01-01"]) == 0
+        assert json.loads(capsys.readouterr().out) == {
+            "authors": {},
+            "total": {"hours": 0, "commits": 0},
+        }
+
+    def test_missing_git_exits_one(
+        self, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    ) -> None:
         def explode(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
             raise FileNotFoundError("git not found")
 
         monkeypatch.setattr(cli.gitrepo.subprocess, "run", explode)
         assert cli.main(["-p", "."]) == 1
+        assert _error_envelope(capsys)["type"] == "RepositoryError"
 
     def test_usage_error_exits_two_via_systemexit(self) -> None:
         # argparse exits(2) directly — a caller's process gets exit code 2.

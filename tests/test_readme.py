@@ -26,7 +26,9 @@ def _options_text() -> str:
 
 
 def _example_commands() -> list[str]:
-    return re.findall(r"^\$? ?git-hours-2 .*$", README, re.MULTILINE)
+    # Only pure CLI lines are parse-checked; shell-composed examples (pipes,
+    # redirections in the scripting section) are documentation, not argv.
+    return re.findall(r"^\$? ?git-hours-2 [^|>\n]*$", README, re.MULTILINE)
 
 
 def _real_option_strings() -> set[str]:

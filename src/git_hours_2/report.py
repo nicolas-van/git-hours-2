@@ -1,12 +1,34 @@
 """Report data structures and JSON rendering (AGENTS.md §6).
 
-Output is a JSON object mapping author key -> {name, hours, commits}, keys
-inserted sorted by hours ascending, followed by the ``total`` key, with
-2-space indentation.
+Output document shape (a deliberate modernization of upstream's flat
+mapping):
+
+    {"authors": {"<email>": {"name", "hours", "commits"}, ...},
+     "total": {"hours", "commits"}}
+
+Author entries appear sorted by hours ascending (established by
+`estimate.estimate_work`), pretty-printed with 2-space indentation.
 """
 
 import json
 from dataclasses import dataclass
+from typing import TypedDict
+
+
+class AuthorEntry(TypedDict):
+    name: str
+    hours: int
+    commits: int
+
+
+class TotalsEntry(TypedDict):
+    hours: int
+    commits: int
+
+
+class ReportJson(TypedDict):
+    authors: dict[str, AuthorEntry]
+    total: TotalsEntry
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,17 +51,13 @@ class WorkReport:
 
 
 def render_json(work: WorkReport) -> str:
-    """Render the upstream-compatible JSON document for a report (§6).
-
-    Keys appear in ``work.authors`` order (hours ascending, established by
-    `estimate.estimate_work`) followed by ``total``.
-    """
+    """Render the JSON report document (§6)."""
     return json.dumps(_to_mapping(work), indent=2)
 
 
-def _to_mapping(work: WorkReport) -> dict[str, dict[str, str | int]]:
-    """Convert a report to its §6 JSON-ready dict shape (insertion-ordered)."""
-    mapping: dict[str, dict[str, str | int]] = {
+def _to_mapping(work: WorkReport) -> ReportJson:
+    """Convert a report to its §6 JSON-ready document shape."""
+    authors: dict[str, AuthorEntry] = {
         author.email: {
             "name": author.name,
             "hours": author.hours,
@@ -47,5 +65,5 @@ def _to_mapping(work: WorkReport) -> dict[str, dict[str, str | int]]:
         }
         for author in work.authors
     }
-    mapping["total"] = {"hours": work.total_hours, "commits": work.total_commits}
-    return mapping
+    total: TotalsEntry = {"hours": work.total_hours, "commits": work.total_commits}
+    return {"authors": authors, "total": total}

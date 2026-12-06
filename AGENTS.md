@@ -13,8 +13,11 @@ bindings) which fails to build/install on modern Node versions, and its whole
 toolchain (Node 14, `np`, old eslint) is rotted.
 
 The reimplementation must be a **faithful equivalent**: same CLI parameters and
-default values, same internal work-time detection algorithm, same JSON output
-shape — while being clean, typed, tested, and dependency-light Python.
+default values, same internal work-time detection algorithm, same report
+content (estimates, grouping, ordering) — with one owner-approved structural
+change: the JSON nests per-author entries under an `authors` key instead of
+mixing them with `total` at top level (§6). All of this in clean, typed,
+tested, dependency-light Python.
 
 **No public API product.** The original was never designed as an importable
 library: its `package.json` declared a `main` entry, but the module exported
@@ -109,7 +112,14 @@ All options accept both `--opt value` and `--opt=value` forms. Unlike commander'
 `[optional value]` quirk, every option **requires** its value when given.
 
 Output goes to stdout as pretty-printed JSON (2-space indent). Errors go to
-stderr. Exit codes: `0` success, `1` runtime error (not a repo, shallow clone,
+**stderr as a JSON envelope**: `{"error": {"type": "<ErrorClassName>",
+"message": "<text>"}}` (types: `UsageError`, `InvalidDateError`,
+`RepositoryError`, `ShallowRepositoryError`, `UnknownBranchError`), so every
+machine-facing case speaks JSON — stdout carries the report on success
+(including empty repos: `{"authors": {}, "total": {"hours": 0, "commits": 0}}`),
+stderr
+carries the error on failure; only `--help`/`--version` are plain text.
+Exit codes: `0` success, `1` runtime error (not a repo, shallow clone,
 unknown branch, any failing `git` command, broken stdout pipe), `2`
 usage/argument error. **Hard constraint: any condition where the tool cannot
 fulfill its role — including a `git` subcommand failing mid-analysis — MUST
@@ -182,22 +192,32 @@ Notes that are easy to get wrong:
 
 ## 6. Output contract
 
-JSON object mapping author key → stats, keys inserted **sorted by hours
-ascending** (Python dicts preserve insertion order, like JS objects), followed by
-the special `total` key. `name` is the author name of the group's first commit.
+**Deliberate structural deviation from upstream (owner decision, 2026-12-07):**
+upstream emits a flat object mixing email keys with a reserved `total` key;
+ours nests authors under an `authors` key so the two top-level keys never
+collide and the document is unambiguous for integrators.
 
 ```json
 {
-  "alice@example.com": { "name": "Alice", "hours": 3, "commits": 7 },
-  "bob@example.com":   { "name": "Bob",   "hours": 11, "commits": 40 },
+  "authors": {
+    "alice@example.com": { "name": "Alice", "hours": 3, "commits": 7 },
+    "bob@example.com":   { "name": "Bob",   "hours": 11, "commits": 40 }
+  },
   "total": { "hours": 14, "commits": 47 }
 }
 ```
 
+Inside `authors`, entries stay **sorted by hours ascending** (Python dicts
+preserve insertion order, like JS objects — upstream semantics, kept).
+`name` is the author name of the group's first commit. Top-level key order is
+fixed: `authors`, then `total`.
+
 `total.commits` counts all collected commits after dedup and filters (including
-`unknown`-author ones). An empty repo yields `{"total": {"hours": 0, "commits": 0}}`.
-The original prints a JS stack trace on failure; we print a one-line `git-hours-2:
-error: <msg>` to stderr instead. A commit with a *null* author (upstream crashes
+`unknown`-author ones). An empty repo yields
+`{"authors": {}, "total": {"hours": 0, "commits": 0}}` — same structure, exit 0.
+The original prints a JS stack trace on failure; we print the JSON error
+envelope (`{"error": {"type", "message"}}`, §4) to stderr instead, keeping
+stdout free of non-report content. A commit with a *null* author (upstream crashes
 here) is treated as name `""`, email `"unknown"`.
 
 ## 7. Known upstream quirks — explicitly NOT reproduced

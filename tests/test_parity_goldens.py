@@ -83,7 +83,14 @@ def test_grouping_matches_upstream_js(case: _GroupCase) -> None:
         first_commit_add_minutes=case["first_commit_add_minutes"],
         email_aliases=case["email_aliases"],
     )
-    rendered = json.loads(render_json(work))
-    # Key insertion order (hours ascending, then "total") is contractual (§6).
-    assert list(rendered.keys()) == list(case["expected"].keys())
-    assert rendered == case["expected"]
+    document: dict[str, object] = json.loads(render_json(work))
+    assert list(document) == ["authors", "total"]
+    authors = cast("dict[str, dict[str, int | str]]", document["authors"])
+    total = cast("dict[str, int]", document["total"])
+    # Upstream's goldens are flat (emails + "total" as sibling keys); our
+    # documented deviation nests them (§6). The grouping/ordering semantics
+    # inside must still match the JS output exactly.
+    expected_authors = {k: v for k, v in case["expected"].items() if k != "total"}
+    assert list(authors) == list(expected_authors)  # hours-ascending preserved
+    assert authors == expected_authors
+    assert total == case["expected"]["total"]
