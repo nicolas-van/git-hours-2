@@ -1,0 +1,48 @@
+# Changelog
+
+All notable changes to this project are documented here. The format is based
+on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
+adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Changed
+
+- Minimum supported Python lowered from 3.11 to **3.10** (`requires-python
+  >=3.10`): the 3.11-only `datetime.UTC` alias was replaced by
+  `datetime.timezone.utc`, and a trailing `Z` in ISO date-times is normalized
+  to `+00:00` before parsing (3.10's `fromisoformat` rejects it).
+- CI test matrix widened to Python **3.10–3.15**.
+
+## [0.1.0] - 2026-12-07
+
+First release.
+
+### Added
+
+- `git-hours-2` CLI estimating time spent on a git repository, reproducing
+  the algorithm, options and defaults of the original
+  [git-hours](https://github.com/kimmobrunfeldt/git-hours)
+  (commit `c589eea`): `-d/--max-commit-diff`, `-a/--first-commit-add`,
+  `-s/--since`, `-u/--until`, `-e/--email` (repeatable aliases),
+  `-m/--merge-request`, `-p/--path`, `-b/--branch`, `-V/--version`.
+- JSON report on stdout: `{"authors": {email: {"name", "hours", "commits"}}
+  sorted by hours ascending, "total": {"hours", "commits"}}`. The nested
+  `authors` key is a deliberate deviation from upstream's flat mapping; it is
+  always present, including for empty repositories or fully filtered date
+  windows (exit 0 with zeroes).
+- JSON error envelope on stderr (`{"error": {"type", "message"}}`) with exit
+  codes: `0` success, `1` runtime errors (not a git repository, shallow clone,
+  unknown branch, failing `git` command, broken stdout pipe), `2` usage errors.
+- Zero third-party runtime dependencies: history is read via the `git`
+  executable (subprocess), avoiding the native-binding failure that broke the
+  original project.
+- Test suite (pytest, ≥90% coverage gate) including golden parity cases
+  generated from upstream's verbatim JS, end-to-end tests over real temporary
+  repositories, and a README/CLI drift guard.
+- GitHub Actions CI (Python matrix inside an `ubuntu:22.04` container with git
+  2.34), coverage publishing to Coveralls, PyPI publishing via trusted
+  publishing on version tags.
+
+[Unreleased]: https://github.com/nicolas-van/git-hours-2/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/nicolas-van/git-hours-2/releases/tag/v0.1.0
