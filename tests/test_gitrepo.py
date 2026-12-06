@@ -73,6 +73,16 @@ class TestCollectCommits:
         with pytest.raises(UnknownBranchError):
             gitrepo.collect_commits(str(repo.path), branch="does-not-exist")
 
+    def test_branch_names_with_slashes(self, make_repo: MakeRepo) -> None:
+        repo = make_repo()
+        repo.commit("base", "2026-01-01T10:00:00+00:00")
+        repo.checkout("feature/nested", create=True)
+        repo.commit("nested-work", "2026-01-02T10:00:00+00:00")
+        subjects = {
+            c.subject for c in gitrepo.collect_commits(str(repo.path), branch="feature/nested")
+        }
+        assert subjects == {"base", "nested-work"}
+
     def test_remote_refs_are_not_traversed(self, make_repo: MakeRepo, tmp_path: Path) -> None:
         origin = make_repo("origin")
         origin.commit("base", "2026-01-01T10:00:00+00:00")
@@ -170,9 +180,11 @@ class TestShallow:
 
     def test_shallow_marker_file_is_also_refused(self, make_repo: MakeRepo) -> None:
         repo = make_repo()
-        repo.commit("base", "2026-01-01T10:00:00+00:00")
-        # Fallback detection: an explicit shallow file even if rev-parse says no.
-        (repo.path / ".git" / "shallow").write_text("x" * 40 + "\n")
+        head = repo.commit("base", "2026-01-01T10:00:00+00:00")
+        # Fallback detection: a well-formed shallow file even if rev-parse
+        # reports false. (Garbage content would make git itself fail — which
+        # now also exits non-zero, as tested in TestGitCommandFailuresSurface.)
+        (repo.path / ".git" / "shallow").write_text(f"{head}\n")
         with pytest.raises(ShallowRepositoryError):
             gitrepo.collect_commits(str(repo.path))
 
@@ -193,3 +205,74 @@ class TestErrorWrapping:
         monkeypatch.setattr(gitrepo.subprocess, "run", explode)
         with pytest.raises(RepositoryError, match="git executable was not found"):
             gitrepo.collect_commits(str(tmp_path))
+
+
+@requires_git
+class TestGitCommandFailuresSurface:
+    """A git command that cannot run must abort with an error, never silently
+    succeed with empty/partial output (exit-code contract, AGENTS.md §4)."""
+
+    @staticmethod
+    def _fail_git_subcommand(
+        monkeypatch: pytest.MonkeyPatch, subcommand: str, stderr: str
+    ) -> None:
+        real_run = subprocess.run
+
+        def flaky_run(
+            args: list[str],
+            *,
+            cwd: str,
+            capture_output: bool,
+            text: bool,
+            check: bool,
+        ) -> subprocess.CompletedProcess[str]:
+            if args[1:2] == [subcommand]:
+                return subprocess.CompletedProcess(args, 128, "", stderr)
+            return real_run(args, cwd=cwd, capture_output=capture_output, text=text, check=check)
+
+        monkeypatch.setattr(gitrepo.subprocess, "run", flaky_run)
+
+    def test_log_failure_raises(
+        self, make_repo: MakeRepo, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        repo = make_repo()
+        repo.commit("base", "2026-01-01T10:00:00+00:00")
+        self._fail_git_subcommand(monkeypatch, "log", "fatal: bad object HEAD")
+        with pytest.raises(
+            RepositoryError, match=r"git log failed with exit code 128.*bad object"
+        ):
+            gitrepo.collect_commits(str(repo.path))
+
+    def test_for_each_ref_failure_raises(
+        self, make_repo: MakeRepo, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        repo = make_repo()
+        repo.commit("base", "2026-01-01T10:00:00+00:00")
+        self._fail_git_subcommand(monkeypatch, "for-each-ref", "fatal: internal error")
+        with pytest.raises(RepositoryError, match="git for-each-ref failed"):
+            gitrepo.collect_commits(str(repo.path))
+
+    def test_shallow_probe_failure_raises(
+        self, make_repo: MakeRepo, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        repo = make_repo()
+        repo.commit("base", "2026-01-01T10:00:00+00:00")
+
+        real_run = subprocess.run
+
+        def ancient_git(
+            args: list[str],
+            *,
+            cwd: str,
+            capture_output: bool,
+            text: bool,
+            check: bool,
+        ) -> subprocess.CompletedProcess[str]:
+            if "--is-shallow-repository" in args:
+                # Behaves like git < 2.15: unknown option, non-zero exit.
+                return subprocess.CompletedProcess(args, 129, "", "error: unknown option")
+            return real_run(args, cwd=cwd, capture_output=capture_output, text=text, check=check)
+
+        monkeypatch.setattr(gitrepo.subprocess, "run", ancient_git)
+        with pytest.raises(RepositoryError, match="git rev-parse failed with exit code 129"):
+            gitrepo.collect_commits(str(repo.path))

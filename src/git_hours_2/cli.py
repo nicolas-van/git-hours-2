@@ -9,6 +9,7 @@ render JSON (AGENTS.md §5, §6).
 """
 
 import argparse
+import os
 import sys
 from collections.abc import Sequence
 
@@ -212,5 +213,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         # AGENTS.md §4/§6: runtime errors get a clean one-line message, exit 1.
         print(f"git-hours-2: error: {exc}", file=sys.stderr)
         return 1
-    print(output)
+    try:
+        print(output)
+        sys.stdout.flush()
+    except BrokenPipeError:
+        # Consumer closed the pipe (e.g. `| head`): we could not deliver the
+        # result -> non-zero exit, without an interpreter-shutdown traceback
+        # (stdout is redirected to devnull per the Python docs recipe).
+        try:
+            devnull = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(devnull, sys.stdout.fileno())
+        except OSError:  # no real fd to redirect (e.g. mocked streams)
+            pass
+        return 1
     return 0

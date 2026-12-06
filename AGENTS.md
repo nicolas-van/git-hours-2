@@ -110,7 +110,12 @@ All options accept both `--opt value` and `--opt=value` forms. Unlike commander'
 
 Output goes to stdout as pretty-printed JSON (2-space indent). Errors go to
 stderr. Exit codes: `0` success, `1` runtime error (not a repo, shallow clone,
-unknown branch), `2` usage/argument error.
+unknown branch, any failing `git` command, broken stdout pipe), `2`
+usage/argument error. **Hard constraint: any condition where the tool cannot
+fulfill its role — including a `git` subcommand failing mid-analysis — MUST
+exit non-zero; silently producing empty or partial results with exit 0 is a
+bug** (enforced by `tests/test_cli.py::TestExitCodeContract` and
+`tests/test_gitrepo.py::TestGitCommandFailuresSurface`).
 
 ## 5. Algorithm contract (must match upstream exactly)
 

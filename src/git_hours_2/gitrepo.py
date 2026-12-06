@@ -72,8 +72,8 @@ def collect_commits(
     """
     repo_dir = _resolve_repository(path)
     _exit_if_shallow(repo_dir)
-    revisions = _select_revisions(repo_dir, branch)
-    commits = _traverse(repo_dir, revisions)
+    refs = _select_refs(repo_dir, branch)
+    commits = _traverse(repo_dir, refs)
     return tuple(_apply_filters(commits, since=since, until=until, include_merges=include_merges))
 
 
@@ -91,9 +91,9 @@ def _resolve_repository(path: str) -> Path:
 
 def _exit_if_shallow(repo_dir: Path) -> None:
     """Refuse shallow repositories (fixes upstream checking CWD instead of -p)."""
-    shallow_file = _git_dir_path(repo_dir) / "shallow"
-    result = _run_git(["rev-parse", "--is-shallow-repository"], cwd=str(repo_dir))
-    if result.stdout.strip() == "true" or shallow_file.exists():
+    git_dir = _git_dir_path(repo_dir)
+    result = _run_git_checked(["rev-parse", "--is-shallow-repository"], repo_dir)
+    if result.stdout.strip() == "true" or (git_dir / "shallow").exists():
         raise ShallowRepositoryError(
             f"cannot analyze a shallow copy of {str(repo_dir)!r}; "
             "run: git fetch --unshallow, before estimating"
@@ -102,29 +102,37 @@ def _exit_if_shallow(repo_dir: Path) -> None:
 
 def _git_dir_path(repo_dir: Path) -> Path:
     """Absolute path of the repository's git directory (handles worktrees etc.)."""
-    result = _run_git(["rev-parse", "--absolute-git-dir"], cwd=str(repo_dir))
+    result = _run_git_checked(["rev-parse", "--absolute-git-dir"], repo_dir)
     return Path(result.stdout.strip())
 
 
-def _select_revisions(repo_dir: Path, branch: str | None) -> list[str]:
-    """Resolve the revision to traverse: one branch, or all local branches.
+def _select_refs(repo_dir: Path, branch: str | None) -> list[str]:
+    """Full refnames of the local branches to traverse (AGENTS.md §5.1.2).
 
-    ``--branches`` covers exactly ``refs/heads/*`` (upstream's ref filter), in a
-    single traversal that deduplicates shared commits for free.
+    ``refs/heads/*`` only — remote-tracking refs and tags are never traversed,
+    matching upstream. A repo without commits simply yields no refs (and no
+    error); the exit code for "nothing to analyze" stays 0 with empty totals.
     """
-    if branch is None:
-        return ["--branches"]
-    refs = _run_git(["for-each-ref", f"refs/heads/{branch}"], cwd=str(repo_dir))
-    if not refs.stdout.strip():
+    pattern = f"refs/heads/{branch}" if branch is not None else "refs/heads/"
+    result = _run_git_checked(["for-each-ref", "--format=%(refname)", pattern], repo_dir)
+    refs = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    if branch is not None and not refs:
         raise UnknownBranchError(f"unknown branch {branch!r} (local branches only)")
-    return [branch]
+    return refs
 
 
-def _traverse(repo_dir: Path, revisions: list[str]) -> tuple[Commit, ...]:
-    """Walk commits, unique by sha, parsing the separator-safe pretty format."""
-    result = _run_git(
-        ["log", *revisions, "--date=unix", f"--pretty=format:{_PRETTY}"],
-        cwd=str(repo_dir),
+def _traverse(repo_dir: Path, refs: list[str]) -> tuple[Commit, ...]:
+    """Walk commits reachable from ``refs``, unique by sha (§5.1.3).
+
+    A non-zero ``git log`` exit means we could NOT do our job (corrupt object,
+    bad ref, …): surface it as RepositoryError instead of exiting 0 with an
+    empty, plausible-looking report.
+    """
+    if not refs:
+        return ()
+    result = _run_git_checked(
+        ["log", *refs, "--date=unix", f"--pretty=format:{_PRETTY}"],
+        repo_dir,
     )
     commits: dict[str, Commit] = {}
     for record in result.stdout.split(_RECORD_SEP):
@@ -182,3 +190,17 @@ def _run_git(args: list[str], cwd: str) -> subprocess.CompletedProcess[str]:
         raise RepositoryError("the git executable was not found — is git installed?") from exc
     except (OSError, subprocess.SubprocessError) as exc:
         raise RepositoryError(f"failed to run git ({exc.__class__.__name__}): {exc}") from exc
+
+
+def _run_git_checked(args: list[str], repo_dir: Path) -> subprocess.CompletedProcess[str]:
+    """Run a git command whose failure means the analysis cannot be trusted.
+
+    Every such command must exit 0; a non-zero status is raised as
+    RepositoryError (CLI: exit 1), never silently tolerated as empty output.
+    """
+    result = _run_git(args, cwd=str(repo_dir))
+    if result.returncode != 0:
+        reason = result.stderr.strip().splitlines()
+        detail = f": {reason[0]}" if reason else ""
+        raise RepositoryError(f"git {args[0]} failed with exit code {result.returncode}{detail}")
+    return result

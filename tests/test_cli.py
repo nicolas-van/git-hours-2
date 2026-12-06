@@ -298,6 +298,68 @@ def test_end_to_end_empty_repository(
     assert json.loads(capsys.readouterr().out) == {"total": {"hours": 0, "commits": 0}}
 
 
+class TestExitCodeContract:
+    """The tool must exit non-zero whenever it cannot fulfill its role
+    (AGENTS.md §4). One test per failure class, through main()."""
+
+    @requires_git
+    def test_success_exits_zero(
+        self, make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        repo = make_repo()
+        repo.commit("base", "2026-01-01T10:00:00+00:00")
+        assert cli.main(["-p", str(repo.path)]) == 0
+        assert json.loads(capsys.readouterr().out)["total"]["commits"] == 1
+
+    @requires_git
+    def test_unknown_branch_exits_one(
+        self, make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        repo = make_repo()
+        repo.commit("base", "2026-01-01T10:00:00+00:00")
+        assert cli.main(["-p", str(repo.path), "-b", "ghost"]) == 1
+        assert "unknown branch" in capsys.readouterr().err
+
+    @requires_git
+    def test_shallow_repository_exits_one(
+        self, make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        repo = make_repo()
+        repo.commit("base", "2026-01-01T10:00:00+00:00")
+        (repo.path / ".git" / "shallow").write_text("x" * 40 + "\n")
+        assert cli.main(["-p", str(repo.path)]) == 1
+        assert "shallow" in capsys.readouterr().err
+
+    def test_missing_git_exits_one(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        def explode(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
+            raise FileNotFoundError("git not found")
+
+        monkeypatch.setattr(cli.gitrepo.subprocess, "run", explode)
+        assert cli.main(["-p", "."]) == 1
+
+    def test_usage_error_exits_two_via_systemexit(self) -> None:
+        # argparse exits(2) directly — a caller's process gets exit code 2.
+        with pytest.raises(SystemExit) as excinfo:
+            cli.main(["--bogus"])
+        assert excinfo.value.code == 2
+
+    def test_broken_pipe_exits_one_without_traceback(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        class BrokenStdout:
+            def write(self, data: str) -> int:
+                raise BrokenPipeError("stdout closed")
+
+            def flush(self) -> None:
+                raise BrokenPipeError("stdout closed")
+
+            def fileno(self) -> int:
+                raise OSError("no file descriptor")
+
+        monkeypatch.setattr(sys, "stdout", BrokenStdout())
+        assert cli.main([]) == 1  # must not raise; error is the exit code
+
+
 def test_module_entry_point_runs() -> None:
     result = subprocess.run(
         [sys.executable, "-m", "git_hours_2", "--version"],
