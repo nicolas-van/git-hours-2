@@ -10,15 +10,17 @@ Estimate time spent on a git repository.
 Run it inside a git repository and it prints, as JSON, how many hours each
 author most likely spent coding there, derived from their commit timestamps.
 
-**For example, the effort hidden in [Vite](https://github.com/vitejs/vite):**
+**For example, the effort hidden in [Vite](https://github.com/vitejs/vite)**
+(1,432 authors, names hidden here — the tool reports them as recorded in
+commits):
 
 ```json
 {
   "authors": {
-    "...": "1,430 more authors",
-    "matias.capeletto@gmail.com": { "name": "patak-dev",  "hours": 1267, "commits": 919 },
-    "yyx990803@gmail.com":        { "name": "Evan You",   "hours": 1384, "commits": 1910 },
-    "green@sapphi.red":           { "name": "翠",         "hours": 2208, "commits": 1528 }
+    "...": "...",
+    "...": { "name": "...", "hours": 1267, "commits": 919 },
+    "...": { "name": "...", "hours": 1384, "commits": 1910 },
+    "...": { "name": "...", "hours": 2208, "commits": 1528 }
   },
   "total": { "hours": 11925, "commits": 10010 }
 }
@@ -33,11 +35,16 @@ About **six years of full-time work** went into the build tool you
 
 ## Why git-hours-2?
 
-- **It installs in 2026.** The original git-hours died when its native git
-  binding (nodegit) rotted. This is a ground-up port with **zero runtime
-  dependencies** — just Python and the `git` you already have.
+`git-hours-2` is a modern Python reimplementation of
+[git-hours](https://github.com/kimmobrunfeldt/git-hours), the classic hours
+estimator by Kimmo Brunfeldt — which no longer installs. Why it's the way to
+run that idea today:
+
+- **It installs in 2026.** The original died when its native git binding
+  (nodegit) rotted. This port has **zero runtime dependencies** — just Python
+  and the `git` you already have.
 - **The same tool you remember.** Identical CLI options, defaults, and
-  session-detection algorithm as the beloved original.
+  session-detection algorithm as the original.
 - **Built to be trusted.** 350+ tests including golden comparisons against the
   original's own code — and a live cross-check that reproduces the original's
   output exactly on Vite's 10,010-commit history.
@@ -47,18 +54,18 @@ About **six years of full-time work** went into the build tool you
 `git-hours-2` cannot know how long you worked on each commit — so it infers
 *coding sessions* from commit timing, per author:
 
-![How sessions are inferred: small gaps stay inside a session, a big gap starts a new one and credits the invisible warm-up work](assets/how-it-works.svg)
+![Session inference: gaps under the threshold are counted as work, a big gap ends the session and triggers its warm-up credit, and the still-open final session earns none](assets/how-it-works.svg)
 
 1. **Sort each author's commits by time** and look at every gap between
    consecutive commits.
 2. **A gap under the threshold** (`--max-commit-diff`, default 120 min) is
    assumed to be continued work: it counts toward the current session.
-3. **A gap over the threshold ends the session.** Since nobody commits while
-   they code, the work that led to the *next* session's first commit is
-   invisible in git — so a fixed estimate (`--first-commit-add`, default
-   120 min) is credited for it.
-4. **The last commit never bills.** Each author's hours are rounded, and the
-   totals are summed.
+3. **A gap over the threshold ends the session.** Nobody commits while they
+   code, so the work that led up to a session's *first* commit is invisible in
+   git — the session therefore receives a fixed warm-up credit
+   (`--first-commit-add`, default 120 min) when it ends.
+4. **A still-open final session earns no credit, and the last commit never
+   bills.** Each author's hours are rounded, and the totals are summed.
 
 A repo where people commit constantly is measured mostly by the gaps between
 commits; a repo of rare, big commits is measured by the warm-up estimates.

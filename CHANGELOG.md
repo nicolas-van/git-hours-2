@@ -9,11 +9,19 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - README: headline example — real output for Vite (11,925 estimated hours,
-  10,010 commits), cross-verified field-by-field against the original
-  algorithm's own code on that repo.
-- README: "Why git-hours-2?" and "How it works" sections, with a new annotated
-  diagram (`assets/how-it-works.svg`) explaining session inference, worked
-  example, and the tuning knobs.
+  10,010 commits, 1,432 authors), cross-verified field-by-field against the
+  original algorithm's own code; author identities hidden in the snippet.
+- README: "Why git-hours-2?" (citing it as a reimplementation of the original)
+  and "How it works" sections with an annotated timeline diagram
+  (`assets/how-it-works.svg`).
+
+### Fixed
+
+- README "How it works": corrected the explanation of `--first-commit-add` —
+  the warm-up credit belongs to the session that *ends* when a big gap occurs
+  (compensating its invisible start), not to the next session; the diagram and
+  step text now match the algorithm exactly (195 + 45 min = 4 h worked
+  example, open final session earns no credit, last commit never bills).
 
 ## [0.1.1] - 2026-12-07
 
