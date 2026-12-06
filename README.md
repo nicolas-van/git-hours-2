@@ -83,6 +83,5 @@ MIT — see [LICENSE](LICENSE).
 
 This project follows the CLI interface and hour-estimation algorithm of the
 original [git-hours](https://github.com/kimmobrunfeldt/git-hours) by Kimmo
-Brunfeldt (MIT licensed); its output is JSON-compatible. Algorithm reference:
-upstream commit `c589eea5174ee6439b68b4b437e443e7b6e4bf7b`. It is otherwise a
+Brunfeldt (MIT licensed); its output is JSON-compatible. It is otherwise a
 clean reimplementation with no runtime dependencies beyond Python and `git`.
