@@ -16,6 +16,14 @@ The reimplementation must be a **faithful equivalent**: same CLI parameters and
 default values, same internal work-time detection algorithm, same JSON output
 shape — while being clean, typed, tested, and dependency-light Python.
 
+**No public API product.** The original was never designed as an importable
+library: its `package.json` declared a `main` entry, but the module exported
+nothing and ran the entire CLI on `require()` (an accident, not an API). We
+therefore do *not* ship a documented public API surface. The deliverable is the
+CLI. Code is still modular with pure internal functions (`estimate.py`,
+`report.py`, ...) so it is trivially importable in tests and easy to build on
+informally, but only CLI behavior (§4–§6) is a compatibility contract.
+
 Reference source studied: upstream commit `c589eea5174ee6439b68b4b437e443e7b6e4bf7b`
 (master, as of 2026-12-07), notably `src/index.js` (the entire implementation is
 that one file, ~350 lines) and `test/test-functional.js`. The algorithm matches
