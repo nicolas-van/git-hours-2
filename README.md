@@ -45,8 +45,8 @@ author most likely spent coding there, derived from their commit timestamps.
 4. **Every session receives one fixed warm-up credit**
    (`--first-commit-add`, default 120 min) — nobody commits while they work,
    so the lead-up to a session's first commit is invisible in git. Even a
-   lone commit forms a (zero-length) session and is credited. Hours
-   are rounded per author, then summed. 
+   lone commit forms a (zero-length) session and is credited. Hours are
+   kept unrounded in the report; the text view formats them for readability.
 
 A repo where people commit constantly is measured mostly by the gaps between
 commits; a repo of rare, big commits is measured by the warm-up estimates.
@@ -81,6 +81,7 @@ $ git-hours-2
 options:
   -h, --help                     output usage information
   -V, --version                  output the version number
+      --json                     output the report as JSON (default: human-readable text)
   -d, --max-commit-diff MINUTES  maximum difference in minutes between commits
                                  counted to one session. Default: 120
                                  (must be >= --first-commit-add)
@@ -111,17 +112,29 @@ git-hours-2 --since 2015-01-31
 git-hours-2 --branch master
 ```
 
-Output is a JSON document with two top-level keys: `authors` (a map of
-author email to their name, estimated hours and commit count, sorted by
-hours ascending) and `total`.
+By default the report is a human-readable table (authors ordered by
+estimated time, top 50 shown) with a total line:
+
+```text
+Author  Email              Time  Commits
+------  -----------------  ----  -------
+Bob     bob@example.com      9h      130
+Alice   alice@example.com    3h       42
+
+Total: 12h (172 commits, 2 authors)
+```
+
+For machine use, `--json` emits a JSON document with two top-level keys:
+`authors` (a map of author email to their name, estimated hours and commit
+count, sorted by hours ascending) and `total`. Hours are unrounded numbers.
 
 ```json
 {
   "authors": {
-    "alice@example.com": { "name": "Alice", "hours": 3, "commits": 42 },
-    "bob@example.com":   { "name": "Bob", "hours": 9, "commits": 130 }
+    "alice@example.com": { "name": "Alice", "hours": 3.0, "commits": 42 },
+    "bob@example.com":   { "name": "Bob", "hours": 9.0, "commits": 130 }
   },
-  "total": { "hours": 12, "commits": 172 }
+  "total": { "hours": 12.0, "commits": 172 }
 }
 ```
 
@@ -129,20 +142,23 @@ hours ascending) and `total`.
 
 The CLI is designed to be embedded in other applications:
 
-- **stdout** carries the report JSON in every successful run — including
-  "nothing to report" cases such as an empty repository or a date window
-  that contains no commits, which return the same structure with zeroes
-  (the `authors` key is always present, never omitted):
-  `{"authors": {}, "total": {"hours": 0, "commits": 0}}`.
+- **Default (text)**: stdout carries a human-readable table (top 50 authors
+  by estimated time, descending) and a total line.
+- **`--json`**: stdout carries the report JSON — including "nothing to
+  report" cases such as an empty repository or a date window that contains
+  no commits, which return the same structure with zeroes (the `authors`
+  key is always present, never omitted):
+  `{"authors": {}, "total": {"hours": 0, "commits": 0}}`. Hours are
+  unrounded numbers.
 - **stderr** carries a JSON error envelope whenever the exit code is
   non-zero: `{"error": {"type": "...", "message": "..."}}` where `type` is
   one of `UsageError`, `InvalidDateError`, `RepositoryError`,
   `ShallowRepositoryError`, `UnknownBranchError`.
 - Exit codes: `0` success, `1` runtime error, `2` usage/argument error.
-- Only `--help` and `--version` print plain text.
+- `--help` and `--version` print plain text.
 
 ```bash
-git-hours-2 -p /some/repo | jq .total          # parse the report
+git-hours-2 --json -p /some/repo | jq .total   # parse the report
 git-hours-2 -p /missing 2>&1 >/dev/null | jq .error.type   # → "RepositoryError"
 ```
 

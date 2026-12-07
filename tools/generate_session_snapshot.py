@@ -5,14 +5,15 @@ Usage:
     uv run python tools/generate_session_snapshot.py
 
 Writes `tests/data/session_model_snapshot.json`, which pins, for a
-deterministic seeded corpus of 230 hour cases and 40 grouping scenarios:
+deterministic seeded corpus of 232 hour cases and 40 grouping scenarios:
 
 - per-author hour estimates (session detection, strict "<" threshold,
-  per-session credit, half-up rounding);
+  per-session credit), stored as unrounded floats;
 - grouping: email aliasing, "unknown" fallback, stable hours-ascending
-  author order, name-from-first-scanned-commit, totals summed after
-  rounding;
-- the exact rendered JSON document, including top-level and author key
+  author order, name-from-first-scanned-commit, totals as sum of per-author
+  unrounded hours;
+- the JSON-ready report document (`WorkReport.to_dict()`), including
+  top-level and author key
   ORDER (the snapshot file is JSON and JSON objects keep insertion order).
 
 This is a REGRESSION snapshot, produced by the package itself: it cannot
@@ -26,12 +27,11 @@ arm.
 
 import json
 import random
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from git_hours_2.estimate import estimate_hours, estimate_work
 from git_hours_2.gitrepo import Commit
-from git_hours_2.report import render_json
 
 SEED = 20261207
 BASE = 1767225600  # 2026-01-01T00:00:00Z; git's native resolution is seconds
@@ -59,7 +59,7 @@ BOUNDARY_SPECS: list[tuple[list[int], int, int]] = [
 
 
 def _dates(seconds: list[int]) -> list[datetime]:
-    return [datetime.fromtimestamp(BASE + offset, UTC) for offset in seconds]
+    return [datetime.fromtimestamp(BASE + offset, timezone.utc) for offset in seconds]
 
 
 def _hour_cases(rng: random.Random) -> list[dict[str, object]]:
@@ -122,7 +122,7 @@ def _group_cases(rng: random.Random) -> list[dict[str, object]]:
             [
                 Commit(
                     sha=item["sha"],
-                    date=datetime.fromtimestamp(BASE + item["seconds"], UTC),
+                    date=datetime.fromtimestamp(BASE + item["seconds"], timezone.utc),
                     author_name=item["name"],
                     author_email=item["email"],
                     subject="whatever",
@@ -139,7 +139,7 @@ def _group_cases(rng: random.Random) -> list[dict[str, object]]:
                 "email_aliases": aliases,
                 "max_commit_diff_minutes": threshold,
                 "first_commit_add_minutes": credit,
-                "expected": json.loads(render_json(work)),
+                "expected": work.to_dict(),
             }
         )
     return cases

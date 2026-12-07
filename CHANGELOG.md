@@ -4,7 +4,17 @@ All notable changes to this project are documented here. The format is based
 on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.3] - 2026-16-07
+## [Unreleased]
+
+### Changed
+
+- Default output is now a human-readable text table (top 50 authors by
+  estimated time, with a total line); use `--json` for the previous
+  machine-readable JSON document.
+- Hour values are no longer rounded in the report/JSON; JSON emits unrounded
+  numbers (text mode formats durations for readability).
+
+## [0.1.3] - 2026-16-07
 
 Re-publication without feature changes.
 
@@ -13,8 +23,6 @@ Re-publication without feature changes.
 ### Fixed
 
 - Fixes estimation algorithm that didn't behaved exactly as specified.
- 
-## [0.1.2] - 2026-12-07
 
 ### Changed
 

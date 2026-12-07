@@ -54,16 +54,16 @@ def test_end_to_end_json_output(make_repo: MakeRepo, capsys: pytest.CaptureFixtu
         "b1", "2026-01-05T10:30:00+00:00", author_email="bob@example.com", author_name="Bob"
     )
 
-    assert cli.main(["-p", str(repo.path)]) == 0
+    assert cli.main(["--json", "-p", str(repo.path)]) == 0
     parsed = json.loads(capsys.readouterr().out)
     assert parsed == {
         # hours ascending inside "authors": Bob (lone commit, one credited
         # 2 h session) before Alice (10->11 same session: 1 h gap + 2 h = 3 h).
         "authors": {
-            "bob@example.com": {"name": "Bob", "hours": 2, "commits": 1},
-            "alice@example.com": {"name": "Alice", "hours": 3, "commits": 2},
+            "bob@example.com": {"name": "Bob", "hours": 2.0, "commits": 1},
+            "alice@example.com": {"name": "Alice", "hours": 3.0, "commits": 2},
         },
-        "total": {"hours": 5, "commits": 3},
+        "total": {"hours": 5.0, "commits": 3},
     }
 
 
@@ -86,6 +86,7 @@ def test_end_to_end_branch_merge_and_alias_options(
     assert (
         cli.main(
             [
+                "--json",
                 "-p",
                 str(repo.path),
                 "-b",
@@ -104,10 +105,10 @@ def test_end_to_end_branch_merge_and_alias_options(
     # main2's alt@x.com author is aliased to main@x.com.
     assert parsed == {
         "authors": {
-            "main@x.com": {"name": "Alt", "hours": 2, "commits": 1},
-            "alice@example.com": {"name": "Alice", "hours": 3, "commits": 2},
+            "main@x.com": {"name": "Alt", "hours": 2.0, "commits": 1},
+            "alice@example.com": {"name": "Alice", "hours": 3.0, "commits": 2},
         },
-        "total": {"hours": 5, "commits": 3},
+        "total": {"hours": 5.0, "commits": 3},
     }
 
 
@@ -118,12 +119,12 @@ def test_end_to_end_since_window(make_repo: MakeRepo, capsys: pytest.CaptureFixt
     repo.commit("new1", "2026-06-01T10:00:00+00:00")
     repo.commit("new2", "2026-06-01T12:30:00+00:00")
 
-    assert cli.main(["-p", str(repo.path), "--since", "2026-01-01"]) == 0
+    assert cli.main(["--json", "-p", str(repo.path), "--since", "2026-01-01"]) == 0
     parsed = json.loads(capsys.readouterr().out)
     assert parsed["total"]["commits"] == 2
     # new1 -> new2 is a 150-minute gap (>= default 120): closes one session
     # and opens another; both are credited the default 2 h -> 4 h.
-    assert parsed["authors"]["author@example.com"]["hours"] == 4
+    assert parsed["authors"]["author@example.com"]["hours"] == 4.0
 
 
 def test_runtime_errors_exit_one(capsys: pytest.CaptureFixture[str]) -> None:
@@ -172,9 +173,9 @@ def test_credit_may_equal_threshold_but_not_exceed(
 ) -> None:
     captured: dict[str, Options] = {}
 
-    def fake_analyze(options: Options) -> str:
+    def fake_analyze(options: Options) -> WorkReport:
         captured["options"] = options
-        return "{}"
+        return WorkReport((), 0.0, 0)
 
     monkeypatch.setattr(cli, "_analyze", fake_analyze)
     assert cli.main(["-a", "120", "-d", "120"]) == 0  # equal: allowed
@@ -189,9 +190,9 @@ def test_credit_may_equal_threshold_but_not_exceed(
 def test_defaults_produce_upstream_option_values(monkeypatch: pytest.MonkeyPatch) -> None:
     captured: dict[str, Options] = {}
 
-    def fake_analyze(options: Options) -> str:
+    def fake_analyze(options: Options) -> WorkReport:
         captured["options"] = options
-        return "{}"
+        return WorkReport((), 0.0, 0)
 
     monkeypatch.setattr(cli, "_analyze", fake_analyze)
     assert cli.main([]) == 0
@@ -201,9 +202,9 @@ def test_defaults_produce_upstream_option_values(monkeypatch: pytest.MonkeyPatch
 def test_all_flags_parse_into_options(monkeypatch: pytest.MonkeyPatch) -> None:
     captured: dict[str, Options] = {}
 
-    def fake_analyze(options: Options) -> str:
+    def fake_analyze(options: Options) -> WorkReport:
         captured["options"] = options
-        return "{}"
+        return WorkReport((), 0.0, 0)
 
     monkeypatch.setattr(cli, "_analyze", fake_analyze)
     code = cli.main(
@@ -288,6 +289,7 @@ def test_analyze_wires_options_through_pipeline_modules(
 
     code = cli.main(
         [
+            "--json",
             "-s",
             "yesterday",
             "-u",
@@ -304,7 +306,7 @@ def test_analyze_wires_options_through_pipeline_modules(
     )
     assert code == 0
     # Both bounds are resolved, commits are collected, work is estimated, and
-    # the rendered JSON (real report.py code) is printed.
+    # the rendered JSON (CLI layer) is printed.
     assert resolved_bounds == ["yesterday", "always"]
     assert collect_kwargs == {
         "path": "/tmp/repo",
@@ -320,8 +322,8 @@ def test_analyze_wires_options_through_pipeline_modules(
 
     printed = json.loads(capsys.readouterr().out)
     assert printed == {
-        "authors": {"me@x.com": {"name": "Me", "hours": 3, "commits": 5}},
-        "total": {"hours": 3, "commits": 5},
+        "authors": {"me@x.com": {"name": "Me", "hours": 3.0, "commits": 5}},
+        "total": {"hours": 3.0, "commits": 5},
     }
 
 
@@ -330,10 +332,10 @@ def test_end_to_end_empty_repository(
     make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]
 ) -> None:
     repo = make_repo()
-    assert cli.main(["-p", str(repo.path)]) == 0
+    assert cli.main(["--json", "-p", str(repo.path)]) == 0
     assert json.loads(capsys.readouterr().out) == {
         "authors": {},
-        "total": {"hours": 0, "commits": 0},
+        "total": {"hours": 0.0, "commits": 0},
     }
 
 
@@ -347,7 +349,7 @@ class TestExitCodeContract:
     ) -> None:
         repo = make_repo()
         repo.commit("base", "2026-01-01T10:00:00+00:00")
-        assert cli.main(["-p", str(repo.path)]) == 0
+        assert cli.main(["--json", "-p", str(repo.path)]) == 0
         assert json.loads(capsys.readouterr().out)["total"]["commits"] == 1
 
     @requires_git
@@ -381,10 +383,10 @@ class TestExitCodeContract:
         # still a success with the standard report structure (§6).
         repo = make_repo()
         repo.commit("old", "2020-01-01T10:00:00+00:00")
-        assert cli.main(["-p", str(repo.path), "--since", "2035-01-01"]) == 0
+        assert cli.main(["--json", "-p", str(repo.path), "--since", "2035-01-01"]) == 0
         assert json.loads(capsys.readouterr().out) == {
             "authors": {},
-            "total": {"hours": 0, "commits": 0},
+            "total": {"hours": 0.0, "commits": 0},
         }
 
     def test_missing_git_exits_one(
@@ -438,3 +440,109 @@ def test_installed_console_script_runs() -> None:
     )
     assert result.returncode == 0
     assert __version__ in result.stdout
+
+
+@requires_git
+def test_end_to_end_text_output_default(
+    make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]
+) -> None:
+    repo = make_repo()
+    repo.commit(
+        "a1", "2026-01-05T10:00:00+00:00", author_email="alice@example.com", author_name="Alice"
+    )
+    repo.commit(
+        "a2", "2026-01-05T11:00:00+00:00", author_email="alice@example.com", author_name="Alice"
+    )
+    repo.commit(
+        "b1", "2026-01-05T10:30:00+00:00", author_email="bob@example.com", author_name="Bob"
+    )
+
+    assert cli.main(["-p", str(repo.path)]) == 0
+    out = capsys.readouterr().out
+    # Default is human-readable text, not JSON.
+    with pytest.raises(json.JSONDecodeError):
+        json.loads(out)
+    assert "Author" in out
+    assert "Email" in out
+    assert "Time" in out
+    assert "Commits" in out
+    assert "alice@example.com" in out
+    assert "bob@example.com" in out
+    # Most-contributing first in text view (Alice 3h > Bob 2h).
+    assert out.index("alice@example.com") < out.index("bob@example.com")
+    assert "Total: 5h (3 commits, 2 authors)" in out
+
+
+@requires_git
+def test_text_output_limits_to_50_authors(
+    make_repo: MakeRepo, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Build a synthetic report with 55 authors; no git needed for the limit.
+    authors = tuple(
+        AuthorWork(email=f"u{i:02d}@example.com", name=f"User {i}", hours=float(i), commits=i)
+        for i in range(1, 56)
+    )
+    work = WorkReport(
+        authors=authors,
+        total_hours=sum(a.hours for a in authors),
+        total_commits=sum(a.commits for a in authors),
+    )
+
+    def _fake_analyze(_options: Options) -> WorkReport:
+        return work
+
+    monkeypatch.setattr(cli, "_analyze", _fake_analyze)
+
+    assert cli.main([]) == 0
+    out = capsys.readouterr().out
+    # 50 shown, 5 hidden.
+    assert "u55@example.com" in out
+    assert "u06@example.com" in out
+    assert "u05@example.com" not in out
+    assert "... and 5 more author(s) not shown" in out
+    assert "55 authors" in out
+
+
+def test_format_duration_human_units() -> None:
+    f = cli.format_duration
+    assert f(0) == "0h"
+    assert f(0.5) == "30m"
+    assert f(1.0) == "1h"
+    assert f(2.4) == "2h 24m"
+    assert f(5.0) == "5h"
+    # 1 work day = 8h
+    assert f(8.0) == "1d"
+    assert f(9.5) == "1d 1h 30m"
+    # 250 work days = 1y
+    assert f(2000.0) == "1y"
+    assert f(2008.0) == "1y 1d"
+
+
+def test_json_mode_emits_unrounded_hours(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    work = WorkReport(
+        authors=(AuthorWork("a@x.com", "A", 2.4, 2), AuthorWork("b@x.com", "B", 2.4, 2)),
+        total_hours=4.8,
+        total_commits=4,
+    )
+
+    def _fake_analyze(_options: Options) -> WorkReport:
+        return work
+
+    monkeypatch.setattr(cli, "_analyze", _fake_analyze)
+    assert cli.main(["--json"]) == 0
+    parsed = json.loads(capsys.readouterr().out)
+    assert parsed["authors"]["a@x.com"]["hours"] == pytest.approx(2.4)
+    assert parsed["total"]["hours"] == pytest.approx(4.8)
+
+
+def test_json_error_envelope_still_on_stderr(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # Errors remain JSON on stderr regardless of output mode.
+    assert cli.main(["-p", "/definitely-not-a-git-repo-dir-xyz123"]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    envelope = json.loads(captured.err)
+    assert envelope["error"]["type"] == "RepositoryError"

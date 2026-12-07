@@ -15,8 +15,9 @@ import sys
 from collections.abc import Sequence
 from typing import NoReturn
 
-from git_hours_2 import __version__, dates, estimate, gitrepo, report
+from git_hours_2 import __version__, dates, estimate, gitrepo
 from git_hours_2.options import DEFAULTS, Options
+from git_hours_2.report import WorkReport
 
 _EPILOG = """\
 examples:
@@ -97,6 +98,12 @@ def build_parser() -> argparse.ArgumentParser:
         description="Estimate time spent on a git repository.",
         epilog=_EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        default=False,
+        help="output the report as JSON (default: human-readable text)",
     )
     parser.add_argument(
         "-V",
@@ -195,8 +202,8 @@ def to_options(args: argparse.Namespace) -> Options:
     )
 
 
-def _analyze(options: Options) -> str:
-    """Run the pipeline for parsed options and return the JSON document to print."""
+def _analyze(options: Options) -> WorkReport:
+    """Run the pipeline for parsed options and return the typed work report."""
     since = dates.resolve_date_bound(options.since)
     until = dates.resolve_date_bound(options.until)
     commits = gitrepo.collect_commits(
@@ -206,13 +213,88 @@ def _analyze(options: Options) -> str:
         until=until,
         include_merges=options.merge_request,
     )
-    work = estimate.estimate_work(
+    return estimate.estimate_work(
         commits,
         max_commit_diff_minutes=options.max_commit_diff_minutes,
         first_commit_add_minutes=options.first_commit_add_minutes,
         email_aliases=options.email_aliases,
     )
-    return report.render_json(work)
+
+
+_TEXT_MAX_AUTHORS = 50
+
+
+def format_duration(hours: float) -> str:
+    """Format an hour amount for human display (CLI-only presentation).
+
+    Rounds to the nearest minute for display; does not affect JSON/report data.
+    """
+    total_minutes = max(0, round(hours * 60))
+    minutes_per_hour = 60
+    hours_per_day = 8  # work-day, keeps large totals readable
+    days_per_year = 250  # work-year approximation
+
+    years, rem_minutes = divmod(total_minutes, days_per_year * hours_per_day * minutes_per_hour)
+    days, rem_minutes = divmod(rem_minutes, hours_per_day * minutes_per_hour)
+    whole_hours, minutes = divmod(rem_minutes, minutes_per_hour)
+
+    parts: list[str] = []
+    if years:
+        parts.append(f"{years}y")
+    if days:
+        parts.append(f"{days}d")
+    if whole_hours or (not parts and not minutes):
+        parts.append(f"{whole_hours}h")
+    if minutes and not years:  # skip minute noise for year-scale totals
+        parts.append(f"{minutes}m")
+    return " ".join(parts) if parts else "0h"
+
+
+def _render_text(work: WorkReport) -> str:
+    """Render a human-readable table (display-only; no data mutation)."""
+    # Most-contributing first for display; source report keeps its own order.
+    ranked = sorted(work.authors, key=lambda a: (-a.hours, -a.commits, a.email))
+    shown = ranked[:_TEXT_MAX_AUTHORS]
+    hidden = len(ranked) - len(shown)
+
+    rows: list[tuple[str, str, str, str]] = [
+        (
+            author.name or "(unknown)",
+            author.email,
+            format_duration(author.hours),
+            str(author.commits),
+        )
+        for author in shown
+    ]
+    headers = ("Author", "Email", "Time", "Commits")
+
+    widths = [len(h) for h in headers]
+    for row in rows:
+        for i, cell in enumerate(row):
+            widths[i] = max(widths[i], len(cell))
+
+    def fmt_row(cells: Sequence[str]) -> str:
+        return "  ".join(
+            f"{cell:>{w}}" if i >= 2 else f"{cell:<{w}}"
+            for i, (cell, w) in enumerate(zip(cells, widths, strict=True))
+        )
+
+    lines = [fmt_row(headers), fmt_row(tuple("-" * w for w in widths))]
+    lines.extend(fmt_row(row) for row in rows)
+    if hidden:
+        lines.append(f"... and {hidden} more author(s) not shown")
+    lines.append("")
+    lines.append(
+        f"Total: {format_duration(work.total_hours)} "
+        f"({work.total_commits} commit{'s' if work.total_commits != 1 else ''}, "
+        f"{len(work.authors)} author{'s' if len(work.authors) != 1 else ''})"
+    )
+    return "\n".join(lines)
+
+
+def _render_json(work: WorkReport) -> str:
+    """Render the JSON report document (CLI layer owns serialization)."""
+    return json.dumps(work.to_dict(), indent=2)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -220,12 +302,13 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     Exit codes: 0 success, 1 runtime error (repo access, shallow clone,
     unknown branch, failing git command, broken pipe), 2 usage/argument error.
-    Every failure prints an {"error": {...}} JSON envelope on stderr; every
-    analysis run (including empty repos) prints the report JSON on stdout.
-    Only --help/--version are plain text.
+    Every failure prints an {"error": {...}} JSON envelope on stderr.
+    Successful analysis prints human-readable text by default, or JSON with
+    --json. Only --help/--version are plain text.
     """
     parser = build_parser()
-    options = to_options(parser.parse_args(argv))
+    args = parser.parse_args(argv)
+    options = to_options(args)
     if options.first_commit_add_minutes > options.max_commit_diff_minutes:
         # A warm-up credit larger than the session threshold is meaningless
         # (it would value "invisible starts" above entire sessions).
@@ -234,7 +317,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"({options.first_commit_add_minutes} > {options.max_commit_diff_minutes})"
         )
     try:
-        output = _analyze(options)
+        work = _analyze(options)
     except dates.InvalidDateError as exc:
         # AGENTS.md §4: bad date values are usage errors (exit 2).
         _emit_error("InvalidDateError", str(exc))
@@ -243,6 +326,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         # AGENTS.md §4/§6: runtime errors get the JSON error envelope, exit 1.
         _emit_error(type(exc).__name__, str(exc))
         return 1
+    output = _render_json(work) if args.json else _render_text(work)
     try:
         print(output)
         sys.stdout.flush()

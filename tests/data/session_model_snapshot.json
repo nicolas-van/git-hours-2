@@ -10,7 +10,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 26,
-   "expected": 3
+   "expected": 3.4669444444444446
   },
   {
    "seconds": [
@@ -18,7 +18,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 76,
-   "expected": 1
+   "expected": 1.2666666666666666
   },
   {
    "seconds": [
@@ -38,7 +38,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 77,
-   "expected": 16
+   "expected": 15.607222222222221
   },
   {
    "seconds": [
@@ -56,7 +56,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 24,
-   "expected": 5
+   "expected": 4.985555555555555
   },
   {
    "seconds": [
@@ -65,7 +65,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 73,
-   "expected": 2
+   "expected": 1.7338888888888888
   },
   {
    "seconds": [
@@ -83,7 +83,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 23,
-   "expected": 4
+   "expected": 4.046666666666667
   },
   {
    "seconds": [
@@ -96,7 +96,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 41,
-   "expected": 5
+   "expected": 5.396944444444444
   },
   {
    "seconds": [
@@ -117,7 +117,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 149,
-   "expected": 32
+   "expected": 32.4075
   },
   {
    "seconds": [
@@ -134,7 +134,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -148,7 +148,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 91,
-   "expected": 11
+   "expected": 10.616666666666667
   },
   {
    "seconds": [
@@ -165,7 +165,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -178,7 +178,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 93,
-   "expected": 8
+   "expected": 8.4575
   },
   {
    "seconds": [
@@ -192,7 +192,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -201,7 +201,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 1,
-   "expected": 0
+   "expected": 0.03333333333333333
   },
   {
    "seconds": [
@@ -209,7 +209,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 37,
-   "expected": 1
+   "expected": 0.6166666666666667
   },
   {
    "seconds": [
@@ -220,7 +220,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 16,
-   "expected": 1
+   "expected": 1.0666666666666667
   },
   {
    "seconds": [
@@ -233,7 +233,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 106,
-   "expected": 10
+   "expected": 9.644166666666667
   },
   {
    "seconds": [
@@ -242,7 +242,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 135,
-   "expected": 5
+   "expected": 4.5
   },
   {
    "seconds": [
@@ -263,7 +263,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 29,
-   "expected": 7
+   "expected": 6.766666666666667
   },
   {
    "seconds": [
@@ -282,7 +282,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 17,
-   "expected": 3
+   "expected": 3.4
   },
   {
    "seconds": [
@@ -303,7 +303,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 83,
-   "expected": 23
+   "expected": 22.76833333333333
   },
   {
    "seconds": [
@@ -324,7 +324,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -342,7 +342,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -351,7 +351,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 210,
-   "expected": 7
+   "expected": 7.0
   },
   {
    "seconds": [
@@ -360,7 +360,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 49,
-   "expected": 2
+   "expected": 1.6333333333333333
   },
   {
    "seconds": [
@@ -378,7 +378,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 5,
-   "expected": 4
+   "expected": 3.986111111111111
   },
   {
    "seconds": [
@@ -397,7 +397,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -408,7 +408,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 54,
-   "expected": 3
+   "expected": 3.398611111111111
   },
   {
    "seconds": [
@@ -426,7 +426,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 42,
-   "expected": 8
+   "expected": 7.684444444444444
   },
   {
    "seconds": [
@@ -443,7 +443,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 34,
-   "expected": 7
+   "expected": 6.571944444444444
   },
   {
    "seconds": [
@@ -452,7 +452,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 4,
-   "expected": 0
+   "expected": 0.13333333333333333
   },
   {
    "seconds": [
@@ -468,7 +468,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 206,
-   "expected": 27
+   "expected": 26.941944444444445
   },
   {
    "seconds": [
@@ -485,7 +485,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 1,
-   "expected": 0
+   "expected": 0.16666666666666666
   },
   {
    "seconds": [
@@ -494,7 +494,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 99,
-   "expected": 6
+   "expected": 6.029444444444445
   },
   {
    "seconds": [
@@ -503,7 +503,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 150,
-   "expected": 6
+   "expected": 5.683055555555556
   },
   {
    "seconds": [
@@ -523,7 +523,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 97,
-   "expected": 21
+   "expected": 20.613333333333333
   },
   {
    "seconds": [
@@ -542,7 +542,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 177,
-   "expected": 35
+   "expected": 34.61277777777777
   },
   {
    "seconds": [
@@ -562,7 +562,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -577,7 +577,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 47,
-   "expected": 7
+   "expected": 7.428888888888889
   },
   {
    "seconds": [
@@ -585,7 +585,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 7,
-   "expected": 0
+   "expected": 0.11666666666666667
   },
   {
    "seconds": [
@@ -595,7 +595,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 11,
-   "expected": 1
+   "expected": 0.55
   },
   {
    "seconds": [
@@ -613,7 +613,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 5,
-   "expected": 2
+   "expected": 1.9066666666666667
   },
   {
    "seconds": [
@@ -627,7 +627,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 67,
-   "expected": 7
+   "expected": 6.734444444444445
   },
   {
    "seconds": [
@@ -644,7 +644,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 92,
-   "expected": 15
+   "expected": 15.333333333333334
   },
   {
    "seconds": [
@@ -659,7 +659,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -671,7 +671,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 130,
-   "expected": 11
+   "expected": 10.987222222222222
   },
   {
    "seconds": [
@@ -691,7 +691,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 284,
-   "expected": 52
+   "expected": 52.08138888888889
   },
   {
    "seconds": [
@@ -709,7 +709,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 8,
-   "expected": 2
+   "expected": 2.2769444444444447
   },
   {
    "seconds": [
@@ -730,7 +730,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 14,
-   "expected": 3
+   "expected": 3.2666666666666666
   },
   {
    "seconds": [
@@ -740,7 +740,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -760,7 +760,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -771,7 +771,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -779,7 +779,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -798,7 +798,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 197,
-   "expected": 28
+   "expected": 28.4225
   },
   {
    "seconds": [
@@ -817,7 +817,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 27,
-   "expected": 6
+   "expected": 5.7908333333333335
   },
   {
    "seconds": [
@@ -829,7 +829,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 66,
-   "expected": 6
+   "expected": 5.5
   },
   {
    "seconds": [
@@ -848,7 +848,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 1,
-   "expected": 0
+   "expected": 0.2
   },
   {
    "seconds": [
@@ -859,7 +859,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 161,
-   "expected": 10
+   "expected": 9.591111111111111
   },
   {
    "seconds": [
@@ -876,7 +876,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 160,
-   "expected": 25
+   "expected": 25.470277777777778
   },
   {
    "seconds": [
@@ -893,7 +893,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 42,
-   "expected": 7
+   "expected": 7.111111111111112
   },
   {
    "seconds": [
@@ -908,7 +908,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 11,
-   "expected": 2
+   "expected": 2.1983333333333333
   },
   {
    "seconds": [
@@ -925,7 +925,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 36,
-   "expected": 9
+   "expected": 8.87361111111111
   },
   {
    "seconds": [
@@ -941,7 +941,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 97,
-   "expected": 13
+   "expected": 12.70138888888889
   },
   {
    "seconds": [
@@ -954,7 +954,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 195,
-   "expected": 18
+   "expected": 18.3675
   },
   {
    "seconds": [
@@ -970,7 +970,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -980,7 +980,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 1,
-   "expected": 0
+   "expected": 0.05
   },
   {
    "seconds": [
@@ -998,7 +998,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 89,
-   "expected": 16
+   "expected": 16.316666666666666
   },
   {
    "seconds": [
@@ -1017,7 +1017,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 25,
-   "expected": 5
+   "expected": 5.197222222222222
   },
   {
    "seconds": [
@@ -1030,7 +1030,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 108,
-   "expected": 15
+   "expected": 15.108333333333333
   },
   {
    "seconds": [
@@ -1049,7 +1049,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -1066,7 +1066,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 118,
-   "expected": 20
+   "expected": 19.666666666666668
   },
   {
    "seconds": [
@@ -1087,7 +1087,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -1097,7 +1097,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 140,
-   "expected": 9
+   "expected": 9.238055555555555
   },
   {
    "seconds": [
@@ -1113,7 +1113,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 1,
-   "expected": 2
+   "expected": 1.9055555555555554
   },
   {
    "seconds": [
@@ -1129,7 +1129,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 145,
-   "expected": 20
+   "expected": 20.383055555555554
   },
   {
    "seconds": [
@@ -1139,7 +1139,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -1150,7 +1150,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 67,
-   "expected": 4
+   "expected": 4.466666666666667
   },
   {
    "seconds": [
@@ -1161,7 +1161,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 52,
-   "expected": 3
+   "expected": 2.8305555555555557
   },
   {
    "seconds": [
@@ -1182,7 +1182,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 182,
-   "expected": 40
+   "expected": 39.6575
   },
   {
    "seconds": [
@@ -1200,7 +1200,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 87,
-   "expected": 16
+   "expected": 15.62638888888889
   },
   {
    "seconds": [
@@ -1218,7 +1218,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 79,
-   "expected": 14
+   "expected": 13.663611111111111
   },
   {
    "seconds": [
@@ -1239,7 +1239,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -1253,7 +1253,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 18,
-   "expected": 10
+   "expected": 10.499444444444444
   },
   {
    "seconds": [
@@ -1271,7 +1271,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 13,
-   "expected": 2
+   "expected": 2.3833333333333333
   },
   {
    "seconds": [
@@ -1292,7 +1292,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -1306,7 +1306,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 72,
-   "expected": 8
+   "expected": 8.096666666666668
   },
   {
    "seconds": [
@@ -1319,7 +1319,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 94,
-   "expected": 7
+   "expected": 7.373055555555555
   },
   {
    "seconds": [
@@ -1330,7 +1330,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 4,
-   "expected": 0
+   "expected": 0.26666666666666666
   },
   {
    "seconds": [
@@ -1342,7 +1342,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 150,
-   "expected": 12
+   "expected": 11.910277777777777
   },
   {
    "seconds": [
@@ -1360,7 +1360,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 24,
-   "expected": 4
+   "expected": 4.28388888888889
   },
   {
    "seconds": [
@@ -1368,7 +1368,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -1387,7 +1387,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 13,
-   "expected": 2
+   "expected": 2.423888888888889
   },
   {
    "seconds": [
@@ -1396,7 +1396,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 4,
-   "expected": 0
+   "expected": 0.13333333333333333
   },
   {
    "seconds": [
@@ -1406,7 +1406,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 181,
-   "expected": 9
+   "expected": 9.05
   },
   {
    "seconds": [
@@ -1425,7 +1425,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 37,
-   "expected": 7
+   "expected": 7.098611111111111
   },
   {
    "seconds": [
@@ -1441,7 +1441,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 1,
-   "expected": 0
+   "expected": 0.15
   },
   {
    "seconds": [
@@ -1454,7 +1454,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 77,
-   "expected": 8
+   "expected": 8.048333333333334
   },
   {
    "seconds": [
@@ -1470,7 +1470,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 18,
-   "expected": 7
+   "expected": 6.939444444444445
   },
   {
    "seconds": [
@@ -1486,7 +1486,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 59,
-   "expected": 9
+   "expected": 8.85
   },
   {
    "seconds": [
@@ -1503,7 +1503,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 21,
-   "expected": 16
+   "expected": 15.61277777777778
   },
   {
    "seconds": [
@@ -1515,7 +1515,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 22,
-   "expected": 2
+   "expected": 1.8333333333333333
   },
   {
    "seconds": [
@@ -1528,7 +1528,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 83,
-   "expected": 7
+   "expected": 6.9927777777777775
   },
   {
    "seconds": [
@@ -1543,7 +1543,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 52,
-   "expected": 8
+   "expected": 8.001111111111111
   },
   {
    "seconds": [
@@ -1562,7 +1562,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 126,
-   "expected": 27
+   "expected": 26.506944444444443
   },
   {
    "seconds": [
@@ -1572,7 +1572,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 1,
-   "expected": 0
+   "expected": 0.05
   },
   {
    "seconds": [
@@ -1591,7 +1591,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 121,
-   "expected": 27
+   "expected": 27.126666666666665
   },
   {
    "seconds": [
@@ -1600,7 +1600,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 18,
-   "expected": 0
+   "expected": 0.3413888888888889
   },
   {
    "seconds": [
@@ -1616,7 +1616,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 35,
-   "expected": 5
+   "expected": 5.25
   },
   {
    "seconds": [
@@ -1628,7 +1628,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 1,
-   "expected": 0
+   "expected": 0.08333333333333333
   },
   {
    "seconds": [
@@ -1640,7 +1640,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 116,
-   "expected": 8
+   "expected": 7.996666666666667
   },
   {
    "seconds": [
@@ -1650,7 +1650,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 38,
-   "expected": 2
+   "expected": 1.9
   },
   {
    "seconds": [
@@ -1664,7 +1664,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 156,
-   "expected": 15
+   "expected": 14.650833333333333
   },
   {
    "seconds": [
@@ -1672,7 +1672,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 294,
-   "expected": 5
+   "expected": 4.9
   },
   {
    "seconds": [
@@ -1690,7 +1690,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 158,
-   "expected": 23
+   "expected": 23.266666666666666
   },
   {
    "seconds": [
@@ -1701,7 +1701,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -1709,7 +1709,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 17,
-   "expected": 0
+   "expected": 0.2833333333333333
   },
   {
    "seconds": [
@@ -1717,7 +1717,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 56,
-   "expected": 1
+   "expected": 0.9333333333333333
   },
   {
    "seconds": [
@@ -1734,7 +1734,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 152,
-   "expected": 23
+   "expected": 23.42111111111111
   },
   {
    "seconds": [
@@ -1754,7 +1754,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -1769,7 +1769,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 104,
-   "expected": 12
+   "expected": 12.123055555555556
   },
   {
    "seconds": [
@@ -1780,7 +1780,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 57,
-   "expected": 4
+   "expected": 3.8
   },
   {
    "seconds": [
@@ -1798,7 +1798,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 28,
-   "expected": 5
+   "expected": 5.133333333333334
   },
   {
    "seconds": [
@@ -1817,7 +1817,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 283,
-   "expected": 52
+   "expected": 52.1925
   },
   {
    "seconds": [
@@ -1826,7 +1826,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 1,
-   "expected": 0
+   "expected": 0.03333333333333333
   },
   {
    "seconds": [
@@ -1839,7 +1839,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 16,
-   "expected": 4
+   "expected": 4.004444444444444
   },
   {
    "seconds": [
@@ -1860,7 +1860,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 9,
-   "expected": 2
+   "expected": 2.1
   },
   {
    "seconds": [
@@ -1873,7 +1873,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 36,
-   "expected": 3
+   "expected": 3.0036111111111112
   },
   {
    "seconds": [
@@ -1883,7 +1883,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 91,
-   "expected": 4
+   "expected": 4.054444444444444
   },
   {
    "seconds": [
@@ -1898,7 +1898,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 133,
-   "expected": 22
+   "expected": 22.26027777777778
   },
   {
    "seconds": [
@@ -1919,7 +1919,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 31,
-   "expected": 8
+   "expected": 7.510833333333333
   },
   {
    "seconds": [
@@ -1928,7 +1928,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 25,
-   "expected": 1
+   "expected": 0.7169444444444444
   },
   {
    "seconds": [
@@ -1940,7 +1940,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 229,
-   "expected": 19
+   "expected": 18.901944444444446
   },
   {
    "seconds": [
@@ -1951,7 +1951,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 266,
-   "expected": 16
+   "expected": 15.788333333333332
   },
   {
    "seconds": [
@@ -1960,7 +1960,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 1,
-   "expected": 0
+   "expected": 0.03333333333333333
   },
   {
    "seconds": [
@@ -1974,7 +1974,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -1990,7 +1990,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 132,
-   "expected": 20
+   "expected": 20.1925
   },
   {
    "seconds": [
@@ -2004,7 +2004,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 15,
-   "expected": 2
+   "expected": 1.9569444444444446
   },
   {
    "seconds": [
@@ -2023,7 +2023,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 52,
-   "expected": 13
+   "expected": 12.611944444444445
   },
   {
    "seconds": [
@@ -2034,7 +2034,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 1,
-   "expected": 0
+   "expected": 0.06666666666666667
   },
   {
    "seconds": [
@@ -2043,7 +2043,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 132,
-   "expected": 2
+   "expected": 2.2233333333333336
   },
   {
    "seconds": [
@@ -2057,7 +2057,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 68,
-   "expected": 8
+   "expected": 7.545277777777779
   },
   {
    "seconds": [
@@ -2068,7 +2068,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 33,
-   "expected": 2
+   "expected": 2.2
   },
   {
    "seconds": [
@@ -2079,7 +2079,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -2092,7 +2092,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -2101,7 +2101,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 96,
-   "expected": 3
+   "expected": 3.2
   },
   {
    "seconds": [
@@ -2117,7 +2117,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 15,
-   "expected": 9
+   "expected": 9.452777777777778
   },
   {
    "seconds": [
@@ -2132,7 +2132,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 17,
-   "expected": 3
+   "expected": 2.6683333333333334
   },
   {
    "seconds": [
@@ -2141,7 +2141,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 122,
-   "expected": 4
+   "expected": 4.2844444444444445
   },
   {
    "seconds": [
@@ -2156,7 +2156,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 284,
-   "expected": 36
+   "expected": 36.40777777777778
   },
   {
    "seconds": [
@@ -2176,7 +2176,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 222,
-   "expected": 45
+   "expected": 45.09527777777778
   },
   {
    "seconds": [
@@ -2197,7 +2197,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 83,
-   "expected": 19
+   "expected": 18.558333333333334
   },
   {
    "seconds": [
@@ -2216,7 +2216,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 166,
-   "expected": 27
+   "expected": 27.457222222222224
   },
   {
    "seconds": [
@@ -2237,7 +2237,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 102,
-   "expected": 35
+   "expected": 34.897222222222226
   },
   {
    "seconds": [
@@ -2246,7 +2246,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 177,
-   "expected": 4
+   "expected": 4.465833333333333
   },
   {
    "seconds": [
@@ -2264,7 +2264,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 176,
-   "expected": 25
+   "expected": 25.448333333333334
   },
   {
    "seconds": [
@@ -2280,7 +2280,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 30,
-   "expected": 5
+   "expected": 5.435555555555555
   },
   {
    "seconds": [
@@ -2297,7 +2297,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 24,
-   "expected": 4
+   "expected": 4.055555555555555
   },
   {
    "seconds": [
@@ -2317,7 +2317,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -2338,7 +2338,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 90,
-   "expected": 20
+   "expected": 19.641944444444444
   },
   {
    "seconds": [
@@ -2350,7 +2350,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -2369,7 +2369,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 50,
-   "expected": 10
+   "expected": 10.0
   },
   {
    "seconds": [
@@ -2383,7 +2383,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 19,
-   "expected": 2
+   "expected": 2.1969444444444446
   },
   {
    "seconds": [
@@ -2403,7 +2403,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 128,
-   "expected": 24
+   "expected": 24.11
   },
   {
    "seconds": [
@@ -2422,7 +2422,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -2434,7 +2434,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 59,
-   "expected": 5
+   "expected": 4.916666666666667
   },
   {
    "seconds": [
@@ -2454,7 +2454,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 26,
-   "expected": 6
+   "expected": 5.5375
   },
   {
    "seconds": [
@@ -2472,7 +2472,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 46,
-   "expected": 8
+   "expected": 8.433333333333334
   },
   {
    "seconds": [
@@ -2481,7 +2481,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 42,
-   "expected": 1
+   "expected": 0.9525
   },
   {
    "seconds": [
@@ -2489,7 +2489,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -2509,7 +2509,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 146,
-   "expected": 27
+   "expected": 26.928333333333335
   },
   {
    "seconds": [
@@ -2517,7 +2517,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -2531,7 +2531,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 135,
-   "expected": 14
+   "expected": 13.749444444444444
   },
   {
    "seconds": [
@@ -2550,7 +2550,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -2570,7 +2570,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 107,
-   "expected": 23
+   "expected": 22.933888888888887
   },
   {
    "seconds": [
@@ -2582,7 +2582,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 169,
-   "expected": 12
+   "expected": 12.47888888888889
   },
   {
    "seconds": [
@@ -2603,7 +2603,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 182,
-   "expected": 36
+   "expected": 36.22361111111111
   },
   {
    "seconds": [
@@ -2619,7 +2619,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 114,
-   "expected": 14
+   "expected": 13.966944444444444
   },
   {
    "seconds": [
@@ -2635,7 +2635,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 1,
-   "expected": 0
+   "expected": 0.15
   },
   {
    "seconds": [
@@ -2645,7 +2645,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -2666,7 +2666,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 24,
-   "expected": 6
+   "expected": 5.6
   },
   {
    "seconds": [
@@ -2683,7 +2683,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 67,
-   "expected": 14
+   "expected": 14.01361111111111
   },
   {
    "seconds": [
@@ -2700,7 +2700,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 16,
-   "expected": 6
+   "expected": 6.178888888888889
   },
   {
    "seconds": [
@@ -2711,7 +2711,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 20,
-   "expected": 2
+   "expected": 1.65
   },
   {
    "seconds": [
@@ -2728,7 +2728,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 114,
-   "expected": 18
+   "expected": 18.337222222222223
   },
   {
    "seconds": [
@@ -2736,7 +2736,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 105,
-   "expected": 2
+   "expected": 1.75
   },
   {
    "seconds": [
@@ -2754,7 +2754,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 242,
-   "expected": 44
+   "expected": 44.34583333333333
   },
   {
    "seconds": [
@@ -2765,7 +2765,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 149,
-   "expected": 10
+   "expected": 9.933333333333334
   },
   {
    "seconds": [
@@ -2774,7 +2774,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 79,
-   "expected": 3
+   "expected": 2.6333333333333333
   },
   {
    "seconds": [
@@ -2788,7 +2788,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 202,
-   "expected": 24
+   "expected": 23.7
   },
   {
    "seconds": [
@@ -2796,7 +2796,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 83,
-   "expected": 1
+   "expected": 1.3833333333333333
   },
   {
    "seconds": [
@@ -2805,7 +2805,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 8,
-   "expected": 0
+   "expected": 0.26666666666666666
   },
   {
    "seconds": [
@@ -2823,7 +2823,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 206,
-   "expected": 32
+   "expected": 32.39944444444445
   },
   {
    "seconds": [
@@ -2839,7 +2839,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 65,
-   "expected": 9
+   "expected": 9.004166666666666
   },
   {
    "seconds": [
@@ -2854,7 +2854,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -2870,7 +2870,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -2878,7 +2878,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 158,
-   "expected": 3
+   "expected": 2.6333333333333333
   },
   {
    "seconds": [
@@ -2889,7 +2889,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 216,
-   "expected": 14
+   "expected": 14.4
   },
   {
    "seconds": [
@@ -2909,7 +2909,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 5,
-   "expected": 1
+   "expected": 1.0833333333333333
   },
   {
    "seconds": [
@@ -2920,7 +2920,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -2935,7 +2935,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 43,
-   "expected": 6
+   "expected": 5.733333333333333
   },
   {
    "seconds": [
@@ -2956,7 +2956,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 49,
-   "expected": 12
+   "expected": 12.127222222222223
   },
   {
    "seconds": [
@@ -2974,7 +2974,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -2991,7 +2991,7 @@
    ],
    "max_commit_diff_minutes": 240,
    "first_commit_add_minutes": 185,
-   "expected": 29
+   "expected": 28.975833333333334
   },
   {
    "seconds": [
@@ -3010,7 +3010,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 26,
-   "expected": 5
+   "expected": 4.8
   },
   {
    "seconds": [
@@ -3024,7 +3024,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 61,
-   "expected": 7
+   "expected": 7.334444444444444
   },
   {
    "seconds": [
@@ -3032,7 +3032,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 89,
-   "expected": 1
+   "expected": 1.4833333333333334
   },
   {
    "seconds": [
@@ -3044,7 +3044,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 47,
-   "expected": 4
+   "expected": 3.9166666666666665
   },
   {
    "seconds": [
@@ -3059,7 +3059,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 1,
-   "expected": 1
+   "expected": 1.2327777777777778
   },
   {
    "seconds": [
@@ -3071,7 +3071,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 70,
-   "expected": 6
+   "expected": 5.833333333333333
   },
   {
    "seconds": [
@@ -3086,7 +3086,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -3106,7 +3106,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 169,
-   "expected": 36
+   "expected": 36.30833333333333
   },
   {
    "seconds": [
@@ -3121,7 +3121,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -3130,7 +3130,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -3143,7 +3143,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 75,
-   "expected": 7
+   "expected": 6.6225000000000005
   },
   {
    "seconds": [
@@ -3158,7 +3158,7 @@
    ],
    "max_commit_diff_minutes": 30,
    "first_commit_add_minutes": 1,
-   "expected": 0
+   "expected": 0.13333333333333333
   },
   {
    "seconds": [
@@ -3172,7 +3172,7 @@
    ],
    "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 1,
-   "expected": 0
+   "expected": 0.11666666666666667
   },
   {
    "seconds": [
@@ -3182,7 +3182,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 65,
-   "expected": 3
+   "expected": 3.25
   },
   {
    "seconds": [
@@ -3202,7 +3202,7 @@
    ],
    "max_commit_diff_minutes": 180,
    "first_commit_add_minutes": 2,
-   "expected": 10
+   "expected": 9.978611111111112
   },
   {
    "seconds": [
@@ -3223,7 +3223,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 96,
-   "expected": 21
+   "expected": 21.171388888888888
   },
   {
    "seconds": [
@@ -3239,7 +3239,7 @@
    ],
    "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -3248,7 +3248,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 120,
-   "expected": 4
+   "expected": 4.0
   },
   {
    "seconds": [
@@ -3257,7 +3257,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 60,
-   "expected": 2
+   "expected": 2.0
   },
   {
    "seconds": [
@@ -3266,7 +3266,7 @@
    ],
    "max_commit_diff_minutes": 60,
    "first_commit_add_minutes": 30,
-   "expected": 1
+   "expected": 1.0
   },
   {
    "seconds": [
@@ -3275,7 +3275,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 120,
-   "expected": 2
+   "expected": 2.0330555555555554
   },
   {
    "seconds": [
@@ -3284,7 +3284,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 120,
-   "expected": 2
+   "expected": 2.033611111111111
   },
   {
    "seconds": [
@@ -3294,7 +3294,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 120,
-   "expected": 5
+   "expected": 4.5
   },
   {
    "seconds": [
@@ -3304,7 +3304,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 120,
-   "expected": 4
+   "expected": 4.016666666666667
   },
   {
    "seconds": [
@@ -3313,7 +3313,7 @@
    ],
    "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 300,
-   "expected": 6
+   "expected": 5.5
   },
   {
    "seconds": [
@@ -3323,7 +3323,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 120,
-   "expected": 4
+   "expected": 4.016666666666667
   },
   {
    "seconds": [
@@ -3331,13 +3331,13 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 120,
-   "expected": 2
+   "expected": 2.0
   },
   {
    "seconds": [],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 120,
-   "expected": 0
+   "expected": 0.0
   },
   {
    "seconds": [
@@ -3347,7 +3347,7 @@
    ],
    "max_commit_diff_minutes": 150,
    "first_commit_add_minutes": 150,
-   "expected": 8
+   "expected": 7.5
   }
  ],
  "group_cases": [
@@ -3445,32 +3445,32 @@
     "authors": {
      "a@x.com": {
       "name": "Name-2",
-      "hours": 3,
+      "hours": 2.6666666666666665,
       "commits": 2
      },
      "unknown": {
       "name": "Name-5",
-      "hours": 3,
+      "hours": 2.6666666666666665,
       "commits": 2
      },
      "dup@x.com": {
       "name": "Name-6",
-      "hours": 3,
+      "hours": 2.6666666666666665,
       "commits": 2
-     },
-     "b@x.com": {
-      "name": "Name-0",
-      "hours": 5,
-      "commits": 4
      },
      "c@x.com": {
       "name": "Name-3",
-      "hours": 5,
+      "hours": 5.333333333333333,
+      "commits": 4
+     },
+     "b@x.com": {
+      "name": "Name-0",
+      "hours": 5.355555555555555,
       "commits": 4
      }
     },
     "total": {
-     "hours": 19,
+     "hours": 18.688888888888886,
      "commits": 14
     }
    }
@@ -3596,27 +3596,27 @@
     "authors": {
      "c@x.com": {
       "name": "Name-6",
-      "hours": 0,
+      "hours": 0.43333333333333335,
       "commits": 2
      },
      "unknown": {
       "name": "Name-9",
-      "hours": 1,
+      "hours": 0.9141666666666667,
       "commits": 4
      },
      "b@x.com": {
       "name": "Name-0",
-      "hours": 2,
+      "hours": 1.6341666666666665,
       "commits": 6
      },
      "a@x.com": {
       "name": "Name-3",
-      "hours": 3,
+      "hours": 2.653888888888889,
       "commits": 6
      }
     },
     "total": {
-     "hours": 6,
+     "hours": 5.635555555555555,
      "commits": 18
     }
    }
@@ -3727,32 +3727,32 @@
     "authors": {
      "unknown": {
       "name": "Name-2",
-      "hours": 2,
+      "hours": 1.6333333333333333,
       "commits": 2
      },
      "b@x.com": {
       "name": "Name-3",
-      "hours": 2,
+      "hours": 1.6333333333333333,
       "commits": 2
      },
      "a@x.com": {
       "name": "Name-1",
-      "hours": 3,
+      "hours": 3.243888888888889,
       "commits": 3
      },
      "c@x.com": {
       "name": "Name-4",
-      "hours": 3,
+      "hours": 3.2666666666666666,
       "commits": 4
      },
      "dup@x.com": {
       "name": "Name-0",
-      "hours": 4,
+      "hours": 4.083333333333333,
       "commits": 5
      }
     },
     "total": {
-     "hours": 14,
+     "hours": 13.860555555555555,
      "commits": 16
     }
    }
@@ -3885,34 +3885,34 @@
    "first_commit_add_minutes": 41,
    "expected": {
     "authors": {
-     "a@x.com": {
-      "name": "Name-0",
-      "hours": 2,
-      "commits": 4
-     },
      "b@x.com": {
       "name": "Name-5",
-      "hours": 2,
+      "hours": 2.05,
       "commits": 3
      },
-     "dup@x.com": {
-      "name": "Name-1",
-      "hours": 3,
-      "commits": 5
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 2.358055555555556,
+      "commits": 4
      },
      "c@x.com": {
       "name": "Name-10",
-      "hours": 3,
+      "hours": 2.7333333333333334,
       "commits": 4
+     },
+     "dup@x.com": {
+      "name": "Name-1",
+      "hours": 2.7369444444444446,
+      "commits": 5
      },
      "unknown": {
       "name": "Name-11",
-      "hours": 3,
+      "hours": 2.838888888888889,
       "commits": 4
      }
     },
     "total": {
-     "hours": 13,
+     "hours": 12.717222222222222,
      "commits": 20
     }
    }
@@ -4026,27 +4026,27 @@
     "authors": {
      "c@x.com": {
       "name": "Name-1",
-      "hours": 1,
+      "hours": 0.75,
       "commits": 1
      },
      "unknown": {
       "name": "Name-8",
-      "hours": 2,
+      "hours": 1.5,
       "commits": 2
      },
      "b@x.com": {
       "name": "Name-2",
-      "hours": 4,
+      "hours": 3.75,
       "commits": 5
      },
      "a@x.com": {
       "name": "Name-0",
-      "hours": 5,
+      "hours": 4.828333333333333,
       "commits": 8
      }
     },
     "total": {
-     "hours": 12,
+     "hours": 10.828333333333333,
      "commits": 16
     }
    }
@@ -4154,27 +4154,27 @@
     "authors": {
      "a@x.com": {
       "name": "Name-11",
-      "hours": 0,
+      "hours": 0.36666666666666664,
       "commits": 1
      },
      "c@x.com": {
       "name": "Name-0",
-      "hours": 2,
+      "hours": 2.01,
       "commits": 5
      },
      "unknown": {
       "name": "Name-2",
-      "hours": 3,
+      "hours": 2.8094444444444444,
       "commits": 5
      },
      "b@x.com": {
       "name": "Name-6",
-      "hours": 3,
+      "hours": 2.8094444444444444,
       "commits": 4
      }
     },
     "total": {
-     "hours": 8,
+     "hours": 7.995555555555555,
      "commits": 15
     }
    }
@@ -4198,12 +4198,12 @@
     "authors": {
      "a@x.com": {
       "name": "Name-0",
-      "hours": 2,
+      "hours": 1.9666666666666666,
       "commits": 1
      }
     },
     "total": {
-     "hours": 2,
+     "hours": 1.9666666666666666,
      "commits": 1
     }
    }
@@ -4224,12 +4224,12 @@
     "authors": {
      "a@x.com": {
       "name": "Name-0",
-      "hours": 2,
+      "hours": 1.9,
       "commits": 1
      }
     },
     "total": {
-     "hours": 2,
+     "hours": 1.9,
      "commits": 1
     }
    }
@@ -4313,27 +4313,27 @@
     "authors": {
      "b@x.com": {
       "name": "Name-5",
-      "hours": 0,
+      "hours": 0.45,
       "commits": 1
      },
      "unknown": {
       "name": "Name-9",
-      "hours": 0,
+      "hours": 0.45,
       "commits": 1
      },
      "c@x.com": {
       "name": "Name-4",
-      "hours": 1,
+      "hours": 1.35,
       "commits": 3
      },
      "a@x.com": {
       "name": "Name-0",
-      "hours": 4,
+      "hours": 4.056111111111111,
       "commits": 6
      }
     },
     "total": {
-     "hours": 5,
+     "hours": 6.306111111111111,
      "commits": 11
     }
    }
@@ -4391,29 +4391,29 @@
    "first_commit_add_minutes": 7,
    "expected": {
     "authors": {
-     "unknown": {
-      "name": "Name-0",
-      "hours": 0,
-      "commits": 3
-     },
-     "a@x.com": {
-      "name": "Name-1",
-      "hours": 0,
-      "commits": 2
-     },
      "b@x.com": {
       "name": "Name-3",
-      "hours": 0,
+      "hours": 0.11666666666666667,
       "commits": 1
      },
      "c@x.com": {
       "name": "Name-5",
-      "hours": 0,
+      "hours": 0.11666666666666667,
       "commits": 1
+     },
+     "a@x.com": {
+      "name": "Name-1",
+      "hours": 0.23333333333333334,
+      "commits": 2
+     },
+     "unknown": {
+      "name": "Name-0",
+      "hours": 0.35,
+      "commits": 3
      }
     },
     "total": {
-     "hours": 0,
+     "hours": 0.8166666666666667,
      "commits": 7
     }
    }
@@ -4449,22 +4449,22 @@
     "authors": {
      "unknown": {
       "name": "Name-0",
-      "hours": 0,
+      "hours": 0.45,
       "commits": 1
      },
      "a@x.com": {
       "name": "Name-1",
-      "hours": 0,
+      "hours": 0.45,
       "commits": 1
      },
      "b@x.com": {
       "name": "Name-2",
-      "hours": 0,
+      "hours": 0.45,
       "commits": 1
      }
     },
     "total": {
-     "hours": 0,
+     "hours": 1.35,
      "commits": 3
     }
    }
@@ -4593,32 +4593,32 @@
     "authors": {
      "a@x.com": {
       "name": "Name-6",
-      "hours": 2,
+      "hours": 1.6666666666666667,
       "commits": 2
      },
      "unknown": {
       "name": "Name-1",
-      "hours": 3,
+      "hours": 2.5,
       "commits": 3
      },
      "b@x.com": {
       "name": "Name-4",
-      "hours": 3,
+      "hours": 3.0588888888888888,
       "commits": 4
      },
      "dup@x.com": {
       "name": "Name-9",
-      "hours": 3,
+      "hours": 3.2552777777777777,
       "commits": 4
      },
      "c@x.com": {
       "name": "Name-0",
-      "hours": 4,
+      "hours": 4.3838888888888885,
       "commits": 6
      }
     },
     "total": {
-     "hours": 15,
+     "hours": 14.864722222222222,
      "commits": 19
     }
    }
@@ -4690,22 +4690,22 @@
     "authors": {
      "unknown": {
       "name": "Name-0",
-      "hours": 0,
+      "hours": 0.36666666666666664,
       "commits": 1
      },
      "c@x.com": {
       "name": "Name-2",
-      "hours": 1,
+      "hours": 0.7333333333333333,
       "commits": 2
      },
      "a@x.com": {
       "name": "Name-1",
-      "hours": 2,
+      "hours": 2.371666666666667,
       "commits": 6
      }
     },
     "total": {
-     "hours": 3,
+     "hours": 3.471666666666667,
      "commits": 9
     }
    }
@@ -4798,32 +4798,32 @@
     "authors": {
      "unknown": {
       "name": "Name-0",
-      "hours": 1,
+      "hours": 1.1,
       "commits": 2
      },
      "dup@x.com": {
       "name": "Name-1",
-      "hours": 1,
+      "hours": 1.1,
       "commits": 2
      },
      "b@x.com": {
       "name": "Name-2",
-      "hours": 2,
+      "hours": 1.65,
       "commits": 3
      },
      "c@x.com": {
       "name": "Name-3",
-      "hours": 2,
+      "hours": 1.65,
       "commits": 3
      },
      "a@x.com": {
       "name": "Name-7",
-      "hours": 2,
+      "hours": 1.65,
       "commits": 3
      }
     },
     "total": {
-     "hours": 8,
+     "hours": 7.15,
      "commits": 13
     }
    }
@@ -4943,27 +4943,27 @@
     "authors": {
      "unknown": {
       "name": "Name-8",
-      "hours": 0,
+      "hours": 0.43333333333333335,
       "commits": 2
      },
      "a@x.com": {
       "name": "Name-1",
-      "hours": 1,
+      "hours": 1.0166666666666666,
       "commits": 4
      },
      "c@x.com": {
       "name": "Name-2",
-      "hours": 1,
+      "hours": 1.0833333333333333,
       "commits": 5
      },
      "b@x.com": {
       "name": "Name-0",
-      "hours": 2,
+      "hours": 1.9419444444444445,
       "commits": 6
      }
     },
     "total": {
-     "hours": 4,
+     "hours": 4.4752777777777775,
      "commits": 17
     }
    }
@@ -5015,24 +5015,24 @@
    "first_commit_add_minutes": 5,
    "expected": {
     "authors": {
-     "b@x.com": {
-      "name": "Name-0",
-      "hours": 0,
-      "commits": 3
+     "unknown": {
+      "name": "Name-5",
+      "hours": 0.08333333333333333,
+      "commits": 1
      },
      "a@x.com": {
       "name": "Name-3",
-      "hours": 0,
+      "hours": 0.16666666666666666,
       "commits": 2
      },
-     "unknown": {
-      "name": "Name-5",
-      "hours": 0,
-      "commits": 1
+     "b@x.com": {
+      "name": "Name-0",
+      "hours": 0.25,
+      "commits": 3
      }
     },
     "total": {
-     "hours": 0,
+     "hours": 0.5,
      "commits": 6
     }
    }
@@ -5155,32 +5155,32 @@
     "authors": {
      "unknown": {
       "name": "Name-17",
-      "hours": 2,
+      "hours": 1.65,
       "commits": 1
      },
      "c@x.com": {
       "name": "Name-0",
-      "hours": 3,
+      "hours": 3.3,
       "commits": 2
      },
      "b@x.com": {
       "name": "Name-7",
-      "hours": 4,
+      "hours": 3.968888888888889,
       "commits": 3
      },
      "a@x.com": {
       "name": "Name-2",
-      "hours": 7,
+      "hours": 6.5225,
       "commits": 4
      },
      "dup@x.com": {
       "name": "Name-1",
-      "hours": 9,
+      "hours": 8.820277777777779,
       "commits": 8
      }
     },
     "total": {
-     "hours": 25,
+     "hours": 24.261666666666667,
      "commits": 18
     }
    }
@@ -5258,22 +5258,22 @@
     "authors": {
      "c@x.com": {
       "name": "Name-3",
-      "hours": 2,
+      "hours": 2.25,
       "commits": 3
      },
      "b@x.com": {
       "name": "Name-4",
-      "hours": 2,
+      "hours": 2.25,
       "commits": 3
      },
      "a@x.com": {
       "name": "Name-0",
-      "hours": 3,
+      "hours": 3.0,
       "commits": 4
      }
     },
     "total": {
-     "hours": 7,
+     "hours": 7.5,
      "commits": 10
     }
    }
@@ -5387,22 +5387,22 @@
     "authors": {
      "c@x.com": {
       "name": "Name-2",
-      "hours": 1,
+      "hours": 1.3444444444444443,
       "commits": 2
      },
      "b@x.com": {
       "name": "Name-3",
-      "hours": 2,
+      "hours": 1.5358333333333334,
       "commits": 5
      },
      "a@x.com": {
       "name": "Name-0",
-      "hours": 5,
+      "hours": 4.615555555555556,
       "commits": 9
      }
     },
     "total": {
-     "hours": 8,
+     "hours": 7.495833333333334,
      "commits": 16
     }
    }
@@ -5537,32 +5537,32 @@
     "authors": {
      "unknown": {
       "name": "Name-12",
-      "hours": 2,
+      "hours": 2.433333333333333,
       "commits": 2
      },
      "b@x.com": {
       "name": "Name-10",
-      "hours": 4,
+      "hours": 3.65,
       "commits": 3
      },
      "dup@x.com": {
       "name": "Name-2",
-      "hours": 5,
+      "hours": 4.996388888888888,
       "commits": 4
      },
      "a@x.com": {
       "name": "Name-3",
-      "hours": 6,
+      "hours": 6.083333333333333,
       "commits": 5
      },
      "c@x.com": {
       "name": "Name-0",
-      "hours": 7,
+      "hours": 7.345833333333333,
       "commits": 6
      }
     },
     "total": {
-     "hours": 24,
+     "hours": 24.508888888888887,
      "commits": 20
     }
    }
@@ -5631,32 +5631,32 @@
     "authors": {
      "a@x.com": {
       "name": "Name-1",
-      "hours": 0,
+      "hours": 0.36666666666666664,
       "commits": 1
      },
      "dup@x.com": {
       "name": "Name-7",
-      "hours": 0,
+      "hours": 0.36666666666666664,
       "commits": 1
      },
      "unknown": {
       "name": "Name-0",
-      "hours": 1,
+      "hours": 0.7333333333333333,
       "commits": 2
      },
      "b@x.com": {
       "name": "Name-2",
-      "hours": 1,
+      "hours": 0.7333333333333333,
       "commits": 2
      },
      "c@x.com": {
       "name": "Name-5",
-      "hours": 1,
+      "hours": 1.1,
       "commits": 3
      }
     },
     "total": {
-     "hours": 3,
+     "hours": 3.3,
      "commits": 9
     }
    }
@@ -5752,22 +5752,22 @@
     "authors": {
      "c@x.com": {
       "name": "Name-12",
-      "hours": 0,
+      "hours": 0.0,
       "commits": 1
-     },
-     "a@x.com": {
-      "name": "Name-0",
-      "hours": 1,
-      "commits": 7
      },
      "unknown": {
       "name": "Name-1",
-      "hours": 1,
+      "hours": 0.7161111111111111,
       "commits": 5
+     },
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 1.0994444444444444,
+      "commits": 7
      }
     },
     "total": {
-     "hours": 2,
+     "hours": 1.8155555555555556,
      "commits": 13
     }
    }
@@ -5875,27 +5875,27 @@
     "authors": {
      "unknown": {
       "name": "Name-8",
-      "hours": 0,
+      "hours": 0.45,
       "commits": 1
      },
      "b@x.com": {
       "name": "Name-0",
-      "hours": 1,
+      "hours": 0.9,
       "commits": 2
      },
      "c@x.com": {
       "name": "Name-4",
-      "hours": 1,
+      "hours": 0.9,
       "commits": 2
      },
      "a@x.com": {
       "name": "Name-1",
-      "hours": 7,
+      "hours": 7.1002777777777775,
       "commits": 10
      }
     },
     "total": {
-     "hours": 9,
+     "hours": 9.350277777777778,
      "commits": 15
     }
    }
@@ -5997,27 +5997,27 @@
     "authors": {
      "unknown": {
       "name": "Name-0",
-      "hours": 0,
+      "hours": 0.43333333333333335,
       "commits": 2
      },
      "b@x.com": {
       "name": "Name-4",
-      "hours": 0,
+      "hours": 0.43333333333333335,
       "commits": 2
      },
      "c@x.com": {
       "name": "Name-6",
-      "hours": 1,
+      "hours": 0.8666666666666667,
       "commits": 4
      },
      "a@x.com": {
       "name": "Name-1",
-      "hours": 2,
+      "hours": 2.21,
       "commits": 6
      }
     },
     "total": {
-     "hours": 3,
+     "hours": 3.9433333333333334,
      "commits": 14
     }
    }
@@ -6075,24 +6075,24 @@
    "first_commit_add_minutes": 42,
    "expected": {
     "authors": {
-     "b@x.com": {
-      "name": "Name-0",
-      "hours": 1,
-      "commits": 2
-     },
      "c@x.com": {
       "name": "Name-6",
-      "hours": 1,
+      "hours": 0.7,
       "commits": 1
+     },
+     "b@x.com": {
+      "name": "Name-0",
+      "hours": 1.4,
+      "commits": 2
      },
      "unknown": {
       "name": "Name-1",
-      "hours": 2,
+      "hours": 2.3847222222222224,
       "commits": 4
      }
     },
     "total": {
-     "hours": 4,
+     "hours": 4.4847222222222225,
      "commits": 7
     }
    }
@@ -6194,27 +6194,27 @@
     "authors": {
      "unknown": {
       "name": "Name-9",
-      "hours": 0,
+      "hours": 0.35,
       "commits": 1
      },
      "b@x.com": {
       "name": "Name-0",
-      "hours": 1,
+      "hours": 0.7,
       "commits": 2
      },
      "c@x.com": {
       "name": "Name-11",
-      "hours": 1,
+      "hours": 0.9933333333333334,
       "commits": 2
      },
      "a@x.com": {
       "name": "Name-2",
-      "hours": 3,
+      "hours": 3.15,
       "commits": 9
      }
     },
     "total": {
-     "hours": 5,
+     "hours": 5.193333333333333,
      "commits": 14
     }
    }
@@ -6247,22 +6247,22 @@
     "authors": {
      "dup@x.com": {
       "name": "Name-0",
-      "hours": 0,
+      "hours": 0.06666666666666667,
       "commits": 1
      },
      "b@x.com": {
       "name": "Name-1",
-      "hours": 0,
+      "hours": 0.06666666666666667,
       "commits": 1
      },
      "a@x.com": {
       "name": "Name-2",
-      "hours": 0,
+      "hours": 0.06666666666666667,
       "commits": 1
      }
     },
     "total": {
-     "hours": 0,
+     "hours": 0.2,
      "commits": 3
     }
    }
@@ -6352,27 +6352,27 @@
     "authors": {
      "b@x.com": {
       "name": "Name-4",
-      "hours": 0,
+      "hours": 0.43333333333333335,
       "commits": 1
      },
      "unknown": {
       "name": "Name-9",
-      "hours": 0,
+      "hours": 0.43333333333333335,
       "commits": 1
      },
      "c@x.com": {
       "name": "Name-1",
-      "hours": 1,
+      "hours": 0.8666666666666667,
       "commits": 2
      },
      "a@x.com": {
       "name": "Name-0",
-      "hours": 4,
+      "hours": 3.713888888888889,
       "commits": 8
      }
     },
     "total": {
-     "hours": 5,
+     "hours": 5.447222222222223,
      "commits": 12
     }
    }
@@ -6408,12 +6408,12 @@
     "authors": {
      "a@x.com": {
       "name": "Name-0",
-      "hours": 0,
+      "hours": 0.3,
       "commits": 3
      }
     },
     "total": {
-     "hours": 0,
+     "hours": 0.3,
      "commits": 3
     }
    }
@@ -6464,27 +6464,27 @@
     "authors": {
      "dup@x.com": {
       "name": "Name-2",
-      "hours": 2,
+      "hours": 2.0,
       "commits": 1
      },
      "b@x.com": {
       "name": "Name-3",
-      "hours": 2,
+      "hours": 2.0,
       "commits": 1
      },
      "unknown": {
       "name": "Name-0",
-      "hours": 4,
+      "hours": 4.0,
       "commits": 2
      },
      "c@x.com": {
       "name": "Name-1",
-      "hours": 4,
+      "hours": 4.0,
       "commits": 2
      }
     },
     "total": {
-     "hours": 12,
+     "hours": 12.0,
      "commits": 6
     }
    }
@@ -6562,27 +6562,27 @@
     "authors": {
      "b@x.com": {
       "name": "Name-8",
-      "hours": 1,
+      "hours": 0.8333333333333334,
       "commits": 1
      },
      "a@x.com": {
       "name": "Name-0",
-      "hours": 3,
+      "hours": 2.5,
       "commits": 3
      },
      "unknown": {
       "name": "Name-1",
-      "hours": 3,
+      "hours": 2.5,
       "commits": 3
      },
      "c@x.com": {
       "name": "Name-3",
-      "hours": 3,
+      "hours": 2.5,
       "commits": 3
      }
     },
     "total": {
-     "hours": 10,
+     "hours": 8.333333333333334,
      "commits": 10
     }
    }
@@ -6678,27 +6678,27 @@
     "authors": {
      "c@x.com": {
       "name": "Name-6",
-      "hours": 1,
+      "hours": 0.9333333333333333,
       "commits": 1
      },
      "b@x.com": {
       "name": "Name-0",
-      "hours": 2,
+      "hours": 1.8666666666666667,
       "commits": 2
      },
      "unknown": {
       "name": "Name-1",
-      "hours": 3,
+      "hours": 2.8,
       "commits": 3
      },
      "a@x.com": {
       "name": "Name-2",
-      "hours": 6,
+      "hours": 6.191666666666666,
       "commits": 7
      }
     },
     "total": {
-     "hours": 12,
+     "hours": 11.791666666666666,
      "commits": 13
     }
    }
@@ -6797,32 +6797,32 @@
     "authors": {
      "c@x.com": {
       "name": "Name-2",
-      "hours": 2,
+      "hours": 1.6,
       "commits": 1
-     },
-     "dup@x.com": {
-      "name": "Name-0",
-      "hours": 3,
-      "commits": 3
      },
      "unknown": {
       "name": "Name-3",
-      "hours": 3,
+      "hours": 3.2,
       "commits": 2
+     },
+     "dup@x.com": {
+      "name": "Name-0",
+      "hours": 3.3975,
+      "commits": 3
      },
      "b@x.com": {
       "name": "Name-1",
-      "hours": 5,
+      "hours": 4.8,
       "commits": 3
      },
      "a@x.com": {
       "name": "Name-4",
-      "hours": 8,
+      "hours": 7.810833333333333,
       "commits": 5
      }
     },
     "total": {
-     "hours": 21,
+     "hours": 20.808333333333334,
      "commits": 14
     }
    }
@@ -6946,29 +6946,29 @@
    "first_commit_add_minutes": 88,
    "expected": {
     "authors": {
-     "c@x.com": {
-      "name": "Name-5",
-      "hours": 4,
-      "commits": 3
-     },
      "b@x.com": {
       "name": "Name-9",
-      "hours": 4,
+      "hours": 4.4,
+      "commits": 3
+     },
+     "c@x.com": {
+      "name": "Name-5",
+      "hours": 4.476944444444444,
       "commits": 3
      },
      "unknown": {
       "name": "Name-0",
-      "hours": 7,
+      "hours": 7.333333333333333,
       "commits": 5
      },
      "a@x.com": {
       "name": "Name-1",
-      "hours": 8,
+      "hours": 8.21888888888889,
       "commits": 7
      }
     },
     "total": {
-     "hours": 23,
+     "hours": 24.429166666666667,
      "commits": 18
     }
    }
@@ -7091,32 +7091,32 @@
     "authors": {
      "dup@x.com": {
       "name": "Name-4",
-      "hours": 1,
+      "hours": 1.0,
       "commits": 2
      },
      "c@x.com": {
       "name": "Name-11",
-      "hours": 2,
+      "hours": 1.5,
       "commits": 3
      },
      "b@x.com": {
       "name": "Name-0",
-      "hours": 3,
+      "hours": 2.7722222222222226,
       "commits": 5
-     },
-     "a@x.com": {
-      "name": "Name-2",
-      "hours": 3,
-      "commits": 4
      },
      "unknown": {
       "name": "Name-5",
-      "hours": 3,
+      "hours": 2.861388888888889,
+      "commits": 4
+     },
+     "a@x.com": {
+      "name": "Name-2",
+      "hours": 2.9894444444444446,
       "commits": 4
      }
     },
     "total": {
-     "hours": 12,
+     "hours": 11.123055555555556,
      "commits": 18
     }
    }
@@ -7230,27 +7230,27 @@
     "authors": {
      "unknown": {
       "name": "Name-3",
-      "hours": 0,
+      "hours": 0.3,
       "commits": 1
      },
      "b@x.com": {
       "name": "Name-4",
-      "hours": 2,
+      "hours": 1.825,
       "commits": 5
      },
      "c@x.com": {
       "name": "Name-6",
-      "hours": 2,
+      "hours": 2.1972222222222224,
       "commits": 5
      },
      "a@x.com": {
       "name": "Name-0",
-      "hours": 3,
+      "hours": 2.629722222222222,
       "commits": 5
      }
     },
     "total": {
-     "hours": 7,
+     "hours": 6.951944444444444,
      "commits": 16
     }
    }
@@ -7365,29 +7365,29 @@
    "first_commit_add_minutes": 27,
    "expected": {
     "authors": {
-     "b@x.com": {
-      "name": "Name-1",
-      "hours": 2,
-      "commits": 4
-     },
      "a@x.com": {
       "name": "Name-2",
-      "hours": 2,
+      "hours": 1.703888888888889,
+      "commits": 4
+     },
+     "b@x.com": {
+      "name": "Name-1",
+      "hours": 1.8,
       "commits": 4
      },
      "unknown": {
       "name": "Name-3",
-      "hours": 2,
+      "hours": 1.8,
       "commits": 4
      },
      "dup@x.com": {
       "name": "Name-0",
-      "hours": 5,
+      "hours": 4.511388888888889,
       "commits": 5
      }
     },
     "total": {
-     "hours": 11,
+     "hours": 9.815277777777778,
      "commits": 17
     }
    }
@@ -7481,29 +7481,29 @@
    "first_commit_add_minutes": 3,
    "expected": {
     "authors": {
-     "unknown": {
-      "name": "Name-10",
-      "hours": 0,
-      "commits": 2
-     },
      "b@x.com": {
       "name": "Name-12",
-      "hours": 0,
+      "hours": 0.05,
       "commits": 1
      },
-     "c@x.com": {
-      "name": "Name-0",
-      "hours": 1,
-      "commits": 5
+     "unknown": {
+      "name": "Name-10",
+      "hours": 0.1,
+      "commits": 2
      },
      "a@x.com": {
       "name": "Name-1",
-      "hours": 1,
+      "hours": 0.5575,
+      "commits": 5
+     },
+     "c@x.com": {
+      "name": "Name-0",
+      "hours": 1.1594444444444443,
       "commits": 5
      }
     },
     "total": {
-     "hours": 2,
+     "hours": 1.8669444444444443,
      "commits": 13
     }
    }
@@ -7606,34 +7606,34 @@
    "first_commit_add_minutes": 16,
    "expected": {
     "authors": {
-     "c@x.com": {
-      "name": "Name-0",
-      "hours": 1,
-      "commits": 5
-     },
      "b@x.com": {
       "name": "Name-1",
-      "hours": 1,
+      "hours": 0.5333333333333333,
       "commits": 2
      },
      "unknown": {
       "name": "Name-2",
-      "hours": 1,
+      "hours": 0.5333333333333333,
       "commits": 2
      },
      "dup@x.com": {
       "name": "Name-6",
-      "hours": 1,
+      "hours": 0.5333333333333333,
       "commits": 2
+     },
+     "c@x.com": {
+      "name": "Name-0",
+      "hours": 1.3333333333333333,
+      "commits": 5
      },
      "a@x.com": {
       "name": "Name-3",
-      "hours": 2,
+      "hours": 1.7069444444444446,
       "commits": 4
      }
     },
     "total": {
-     "hours": 6,
+     "hours": 4.6402777777777775,
      "commits": 15
     }
    }
@@ -7744,32 +7744,32 @@
     "authors": {
      "c@x.com": {
       "name": "Name-15",
-      "hours": 1,
+      "hours": 0.8166666666666667,
       "commits": 1
      },
      "a@x.com": {
       "name": "Name-0",
-      "hours": 2,
+      "hours": 2.45,
       "commits": 3
      },
      "dup@x.com": {
       "name": "Name-3",
-      "hours": 2,
+      "hours": 2.45,
       "commits": 3
      },
      "b@x.com": {
       "name": "Name-1",
-      "hours": 3,
+      "hours": 3.2666666666666666,
       "commits": 4
      },
      "unknown": {
       "name": "Name-2",
-      "hours": 3,
+      "hours": 3.4716666666666667,
       "commits": 5
      }
     },
     "total": {
-     "hours": 11,
+     "hours": 12.455,
      "commits": 16
     }
    }

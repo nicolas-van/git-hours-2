@@ -13,15 +13,14 @@ gap and returned 0 for single-commit authors). This port follows the
 documented intent; the deviations from upstream's literal code are recorded
 in AGENTS.md §1 and §5.2.
 
-Details easy to get wrong, inherited from upstream's code where upstream
-was self-consistent:
-- the session-gap comparison is strict ``<`` (a gap exactly equal to the
-  threshold starts a new session);
-- rounding is JS ``Math.round`` parity: half-up toward +infinity via
-  ``math.floor(x + 0.5)``, NOT Python's banker's ``round()``.
+Detail easy to get wrong, inherited from upstream's code where upstream was
+self-consistent: the session-gap comparison is strict ``<`` (a gap exactly
+equal to the threshold starts a new session).
+
+Hours are returned as unrounded floats; formatting/rounding is a display
+concern handled by the CLI layer.
 """
 
-import math
 from collections.abc import Iterable, Mapping
 from datetime import datetime
 
@@ -34,7 +33,7 @@ def estimate_hours(
     *,
     max_commit_diff_minutes: int,
     first_commit_add_minutes: int,
-) -> int:
+) -> float:
     """Estimate spent hours from one author's commit dates (AGENTS.md §5.2).
 
     The model, straightforwardly:
@@ -44,6 +43,8 @@ def estimate_hours(
     2. each session's duration is the time between its first and last commit;
     3. the estimate is the sum of session durations plus one
        ``first_commit_add_minutes`` warm-up credit per session.
+
+    Returns unrounded hours (float). Presentation/rounding is a display concern.
 
     Raises:
         AssertionError: if ``first_commit_add_minutes`` exceeds
@@ -62,8 +63,7 @@ def estimate_hours(
 
     sessions = _detect_sessions(sorted_dates, max_commit_diff_minutes)
     session_minutes = sum((session[-1] - session[0]).total_seconds() / 60 for session in sessions)
-    total_hours = (session_minutes + first_commit_add_minutes * len(sessions)) / 60
-    return round_half_up(total_hours)
+    return (session_minutes + first_commit_add_minutes * len(sessions)) / 60
 
 
 def _detect_sessions(
@@ -124,8 +124,3 @@ def estimate_work(
         total_hours=sum(author.hours for author in ordered),
         total_commits=len(commit_list),
     )
-
-
-def round_half_up(value: float) -> int:
-    """Round half-up toward +infinity (JS ``Math.round`` parity, §5.2)."""
-    return math.floor(value + 0.5)
