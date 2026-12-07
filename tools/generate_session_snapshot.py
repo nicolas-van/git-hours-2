@@ -44,6 +44,8 @@ DIFFICULTIES = [120, 120, 180, 60, 240, 300, 30, 1, 0]  # max_commit_diff values
 # breaks, duplicate timestamps, single commit, empty, half-up edges.
 BOUNDARY_SPECS: list[tuple[list[int], int, int]] = [
     ([0, 120 * 60], 120, 120),  # gap exactly at threshold: two sessions
+    ([0, 120 * 60], 120, 60),  # discriminating: "<" -> 2h, "<=" -> 3h
+    ([0, 60 * 60], 60, 30),  # discriminating: "<" -> 1h, "<=" -> 1.5h->2
     ([0, 119], 120, 120),  # seconds-long gap, rounds to the credit alone
     ([0, 121], 120, 120),
     ([0, 90 * 60, 150 * 60], 120, 120),  # session tail + break

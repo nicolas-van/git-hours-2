@@ -3253,6 +3253,24 @@
   {
    "seconds": [
     0,
+    7200
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 60,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    0,
+    3600
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 30,
+   "expected": 1
+  },
+  {
+   "seconds": [
+    0,
     119
    ],
    "max_commit_diff_minutes": 120,

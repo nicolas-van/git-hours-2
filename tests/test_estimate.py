@@ -54,11 +54,24 @@ class TestEstimateHours:
 
     def test_gap_exactly_at_threshold_breaks_session(self) -> None:
         # Strict "<" (upstream code, not its README): a 120-minute gap is NOT
-        # same-session -> two sessions, each credited -> 4 h.
-        hours = estimate.estimate_hours(
-            [at(10), at(12)], max_commit_diff_minutes=120, first_commit_add_minutes=120
+        # same-session -> two sessions, each credited. With credit differing
+        # from the gap length the two rules diverge, pinning "<" against a
+        # "<=" regression:  "<" -> 2 x 1 h credits = 2 h; "<=" -> 120 min +
+        # one 1 h credit = 3 h.
+        assert (
+            estimate.estimate_hours(
+                [at(10), at(12)], max_commit_diff_minutes=120, first_commit_add_minutes=60
+            )
+            == 2
         )
-        assert hours == 4
+        # Control where both rules agree (credit == gap length): 4 h either
+        # way - documents why discriminating cases must vary credit vs gap.
+        assert (
+            estimate.estimate_hours(
+                [at(10), at(12)], max_commit_diff_minutes=120, first_commit_add_minutes=120
+            )
+            == 4
+        )
 
     def test_gap_over_threshold_uses_credit_not_gap_time(self) -> None:
         # 200-min gap, d=120, a=60: two sessions x 1 h credit = 2 h.

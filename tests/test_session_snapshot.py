@@ -11,6 +11,7 @@ A failing case here means the behavior changed. If the change was intended
 tests), regenerate the snapshot and review its diff.
 """
 
+import itertools
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,7 +19,7 @@ from typing import TypedDict, cast
 
 import pytest
 
-from git_hours_2.estimate import estimate_hours, estimate_work
+from git_hours_2.estimate import estimate_hours, estimate_work, round_half_up
 from git_hours_2.gitrepo import Commit
 from git_hours_2.report import render_json
 
@@ -113,3 +114,40 @@ def test_grouping_matches_snapshot(case: _GroupCase) -> None:
     assert list(authors) == list(case["expected"]["authors"])
     assert authors == case["expected"]["authors"]
     assert document["total"] == case["expected"]["total"]
+
+
+def test_snapshot_corpus_would_detect_threshold_operator_flip() -> None:
+    """Tripwire-proof: the snapshot can actually pin the strict-`<` rule.
+
+    Re-runs the corpus through a locally simulated `<=" session rule; if
+    that hypothetical flip changed *no* outcome, the snapshot would be blind
+    to the regression. At least one case must diverge from the committed
+    (strict `<`) expectations - currently the hand-picked discriminating
+    boundary cases do.
+    """
+    diverging = 0
+    for case in SNAPSHOT["hours_cases"]:
+        if not case["seconds"]:
+            continue
+        dates = [
+            datetime.fromtimestamp(BASE_SECONDS + seconds, timezone.utc)
+            for seconds in case["seconds"]
+        ]
+        threshold = case["max_commit_diff_minutes"]
+        credit = case["first_commit_add_minutes"]
+        # Simulate the "<=" rule: gaps <= threshold merge into one session.
+        minutes = 0.0
+        sessions = 1
+        for previous, current in itertools.pairwise(dates):
+            gap = (current - previous).total_seconds() / 60
+            if gap <= threshold:
+                minutes += gap
+            else:
+                sessions += 1
+        flipped = round_half_up((minutes + credit * sessions) / 60)
+        if flipped != case["expected"]:
+            diverging += 1
+    assert diverging > 0, (
+        "snapshot corpus is blind to the '<' vs '<=' distinction at the "
+        "threshold; add discriminating boundary cases to the generator"
+    )
