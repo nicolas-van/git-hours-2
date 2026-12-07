@@ -34,7 +34,7 @@ author most likely spent coding there, derived from their commit timestamps.
 `git-hours-2` cannot know how long you worked on each commit — so it infers
 *coding sessions* from commit timing, per author:
 
-![Session accounting on a true time scale: each session is a 2 h warm-up credit bar ending at its first commit followed by its counted span; the 5 h gap between sessions comprises 3 uncounted hours plus the 2 credited as session 2's warm-up](https://raw.githubusercontent.com/nicolas-van/git-hours-2/main/assets/how-it-works.svg)
+![Session accounting on a true time scale: the author's five commits shown as dots with their exact times; each session is a 2 h warm-up credit bar ending at its first commit followed by its counted span; the 5 h gap between sessions comprises 3 uncounted hours plus the 2 credited as session 2's warm-up; total 420 min](https://raw.githubusercontent.com/nicolas-van/git-hours-2/main/assets/how-it-works.svg)
 
 1. **Sort each author's commits by time** and look at every gap between
    consecutive commits.

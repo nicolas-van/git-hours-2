@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" font-family="-apple-system,'Segoe UI',Roboto,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 264" font-family="-apple-system,'Segoe UI',Roboto,sans-serif">
   <!--
-    True time scale: 10 hours (07:00 -> 17:00) over x = 40 .. 740, i.e. 70 px/hour.
+    True time scale: 07:00 -> 17:00 mapped over x = 40 .. 740 (70 px/hour).
     07:00->40  09:00->180  09:40->227  10:15->268  13:15->478  15:15->618  17:00->740
   -->
   <defs>
@@ -10,86 +10,94 @@
     </pattern>
   </defs>
 
-  <rect width="780" height="270" fill="#ffffff"/>
-
-  <text x="40" y="20" font-size="12" fill="#111827">The credit pays for work that happened <tspan font-style="italic" fill="#b45309">before</tspan> a session's first commit — drawn, here, right where that time belongs:</text>
+  <rect width="780" height="264" fill="#ffffff"/>
 
   <!-- session brackets (credit + counted span together) -->
-  <path d="M40 76 v-12 h228 v12" fill="none" stroke="#2563eb" stroke-width="2.5"/>
-  <text x="154" y="56" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">session 1 · 195 min</text>
-  <path d="M478 76 v-12 h262 v12" fill="none" stroke="#059669" stroke-width="2.5"/>
-  <text x="609" y="56" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">session 2 · 225 min</text>
+  <path d="M40 56 v-12 h228 v12" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="154" y="36" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">session 1 · 195 min</text>
+  <path d="M478 56 v-12 h262 v12" fill="none" stroke="#059669" stroke-width="2.5"/>
+  <text x="609" y="36" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">session 2 · 225 min</text>
 
-  <!-- the accounting bars: 120 + 75 | gap | 120 + 105 -->
+  <!-- the accounting bars: credit 120 + counted 75 | gap 300 | credit 120 + counted 105 -->
   <g>
-    <rect x="40" y="84" width="140" height="30" fill="url(#warm)" stroke="#d97706" stroke-width="1.5"/>
-    <text x="110" y="103" font-size="11.5" fill="#92400e" text-anchor="middle" font-weight="600">credit: 2 h</text>
+    <rect x="40" y="70" width="140" height="30" fill="url(#warm)" stroke="#d97706" stroke-width="1.5"/>
+    <text x="110" y="89" font-size="11.5" fill="#92400e" text-anchor="middle" font-weight="600">credit: 2 h</text>
 
-    <rect x="180" y="84" width="88" height="30" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-    <text x="224" y="103" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="600">75 min</text>
+    <rect x="180" y="70" width="88" height="30" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="224" y="89" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="600">75 min</text>
 
-    <rect x="268" y="84" width="210" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.5"/>
-    <text x="373" y="103" font-size="11.5" fill="#6b7280" text-anchor="middle">3 h uncounted</text>
+    <rect x="268" y="70" width="210" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.5"/>
+    <text x="373" y="89" font-size="11.5" fill="#6b7280" text-anchor="middle">3 h uncounted</text>
 
-    <rect x="478" y="84" width="140" height="30" fill="url(#warm)" stroke="#d97706" stroke-width="1.5"/>
-    <text x="548" y="103" font-size="11.5" fill="#92400e" text-anchor="middle" font-weight="600">credit: 2 h</text>
+    <rect x="478" y="70" width="140" height="30" fill="url(#warm)" stroke="#d97706" stroke-width="1.5"/>
+    <text x="548" y="89" font-size="11.5" fill="#92400e" text-anchor="middle" font-weight="600">credit: 2 h</text>
 
-    <rect x="618" y="84" width="122" height="30" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
-    <text x="679" y="103" font-size="11.5" fill="#047857" text-anchor="middle" font-weight="600">105 min</text>
+    <rect x="618" y="70" width="122" height="30" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+    <text x="679" y="89" font-size="11.5" fill="#047857" text-anchor="middle" font-weight="600">105 min</text>
   </g>
 
-  <!-- light guides from segment borders down to the gap span -->
+  <!-- the full 5 h gap (from 10:15 to 15:15): 3 uncounted hours + 2 claimed as credit -->
   <g stroke="#e5e7eb" stroke-width="1">
-    <line x1="40" y1="114" x2="40" y2="150"/>
-    <line x1="180" y1="114" x2="180" y2="150"/>
-    <line x1="268" y1="114" x2="268" y2="122"/>
-    <line x1="478" y1="114" x2="478" y2="122"/>
-    <line x1="618" y1="114" x2="618" y2="122"/>
+    <line x1="268" y1="100" x2="268" y2="106"/>
+    <line x1="478" y1="100" x2="478" y2="106"/>
+    <line x1="618" y1="100" x2="618" y2="106"/>
   </g>
+  <line x1="268" y1="110" x2="618" y2="110" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="268" y1="105" x2="268" y2="115" stroke="#d97706" stroke-width="1.5"/>
+  <line x1="618" y1="105" x2="618" y2="115" stroke="#d97706" stroke-width="1.5"/>
+  <text x="443" y="130" font-size="11" fill="#d97706" text-anchor="middle">gap between sessions: 5 h — 3 h uncounted + 2 h credited as warm-up</text>
 
-  <!-- the full 5 h gap, of which the last 2 h are claimed by the credit -->
-  <line x1="268" y1="126" x2="618" y2="126" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <line x1="268" y1="121" x2="268" y2="131" stroke="#d97706" stroke-width="1.5"/>
-  <line x1="618" y1="121" x2="618" y2="131" stroke="#d97706" stroke-width="1.5"/>
-  <text x="443" y="146" font-size="11" fill="#d97706" text-anchor="middle">gap between sessions: 5 h — 3 h uncounted + 2 h credited as warm-up</text>
-
-  <!-- time axis -->
-  <line x1="40" y1="158" x2="745" y2="158" stroke="#9ca3af" stroke-width="2"/>
-  <path d="M745 158 l-10 -5 v10 z" fill="#9ca3af"/>
+  <!-- time axis (hour ticks) -->
+  <line x1="40" y1="142" x2="745" y2="142" stroke="#9ca3af" stroke-width="2"/>
+  <path d="M745 142 l-10 -5 v10 z" fill="#9ca3af"/>
   <g stroke="#9ca3af" stroke-width="1.5">
-    <line x1="40" y1="152" x2="40" y2="164"/>
-    <line x1="110" y1="154" x2="110" y2="162"/>
-    <line x1="180" y1="152" x2="180" y2="164"/>
-    <line x1="250" y1="154" x2="250" y2="162"/>
-    <line x1="320" y1="152" x2="320" y2="164"/>
-    <line x1="390" y1="154" x2="390" y2="162"/>
-    <line x1="460" y1="152" x2="460" y2="164"/>
-    <line x1="530" y1="154" x2="530" y2="162"/>
-    <line x1="600" y1="152" x2="600" y2="164"/>
-    <line x1="670" y1="154" x2="670" y2="162"/>
-    <line x1="740" y1="152" x2="740" y2="164"/>
+    <line x1="40" y1="136" x2="40" y2="148"/>
+    <line x1="110" y1="138" x2="110" y2="146"/>
+    <line x1="180" y1="136" x2="180" y2="148"/>
+    <line x1="250" y1="138" x2="250" y2="146"/>
+    <line x1="320" y1="136" x2="320" y2="148"/>
+    <line x1="390" y1="138" x2="390" y2="146"/>
+    <line x1="460" y1="136" x2="460" y2="148"/>
+    <line x1="530" y1="138" x2="530" y2="146"/>
+    <line x1="600" y1="136" x2="600" y2="148"/>
+    <line x1="670" y1="138" x2="670" y2="146"/>
+    <line x1="740" y1="136" x2="740" y2="148"/>
   </g>
-  <g font-size="11" fill="#6b7280" text-anchor="middle">
-    <text x="40" y="182">07:00</text>
-    <text x="180" y="182">09:00</text>
-    <text x="320" y="182">11:00</text>
-    <text x="460" y="182">13:00</text>
-    <text x="600" y="182">15:00</text>
-    <text x="740" y="182">17:00</text>
+  <text x="40" y="165" font-size="10" fill="#9ca3af" text-anchor="middle">07:00</text>
+
+  <!-- the commits, at their exact times -->
+  <g fill="#111827">
+    <circle cx="180" cy="142" r="6.5"/>
+    <circle cx="227" cy="142" r="6.5"/>
+    <circle cx="268" cy="142" r="6.5"/>
+    <circle cx="618" cy="142" r="6.5"/>
+    <circle cx="740" cy="142" r="6.5"/>
   </g>
 
-  <!-- the commits -->
-  <g fill="#111827">
-    <circle cx="180" cy="158" r="6"/>
-    <circle cx="227" cy="158" r="6"/>
-    <circle cx="268" cy="158" r="6"/>
-    <circle cx="618" cy="158" r="6"/>
-    <circle cx="740" cy="158" r="6"/>
+  <!-- commit time pills (staggered where commits are close together) -->
+  <g stroke="#9ca3af" stroke-width="1">
+    <line x1="180" y1="149" x2="180" y2="154"/>
+    <line x1="268" y1="149" x2="268" y2="154"/>
+    <line x1="618" y1="149" x2="618" y2="154"/>
+    <line x1="740" y1="149" x2="740" y2="154"/>
+    <line x1="227" y1="149" x2="227" y2="178"/>
+  </g>
+  <g font-size="11" text-anchor="middle">
+    <rect x="158" y="154" width="44" height="17" rx="8.5" fill="#f9fafb"/>
+    <text x="180" y="166" fill="#111827">09:00</text>
+    <rect x="246" y="154" width="44" height="17" rx="8.5" fill="#f9fafb"/>
+    <text x="268" y="166" fill="#111827">10:15</text>
+    <rect x="205" y="178" width="44" height="17" rx="8.5" fill="#f9fafb"/>
+    <text x="227" y="190" fill="#111827">09:40</text>
+    <rect x="596" y="154" width="44" height="17" rx="8.5" fill="#f9fafb"/>
+    <text x="618" y="166" fill="#111827">15:15</text>
+    <rect x="718" y="154" width="44" height="17" rx="8.5" fill="#f9fafb"/>
+    <text x="740" y="166" fill="#111827">17:00</text>
   </g>
 
   <!-- total -->
-  <rect x="204" y="210" width="372" height="28" rx="14" fill="#f3f4f6"/>
-  <text x="390" y="229" font-size="14" fill="#111827" text-anchor="middle" font-weight="600">2 h + 75 min + 2 h + 105 min = 420 min = 7 h</text>
+  <rect x="204" y="206" width="372" height="28" rx="14" fill="#f3f4f6"/>
+  <text x="390" y="225" font-size="14" fill="#111827" text-anchor="middle" font-weight="600">2 h + 75 min + 2 h + 105 min = 420 min = 7 h</text>
 
-  <text x="40" y="258" font-size="11" fill="#6b7280">five commits by one author, 09:00 to 17:00 · defaults: --max-commit-diff 120 min · --first-commit-add 120 min</text>
+  <text x="40" y="254" font-size="11" fill="#6b7280"><tspan fill="#111827" font-weight="700">&#9679;</tspan> = one of this author's five commits, exact times below · defaults: --max-commit-diff 120 · --first-commit-add 120</text>
 </svg>
