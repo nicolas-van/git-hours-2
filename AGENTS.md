@@ -235,10 +235,12 @@ Notes that are easy to get wrong:
 
 **Default output is human-readable text** (owner decision): a table of
 authors ordered by estimated hours descending (limited to 50), followed by a
-total line. Hours are formatted for readability in text mode only. Column
-padding counts terminal cells, not code points (East Asian Wide/Fullwidth
-characters are two cells), via stdlib `unicodedata` — no third-party
-dependency.
+total line. Hours are formatted for readability in text mode only, using
+**working units**: 1 work-day = 8 hours, 1 work-year = 250 work-days
+(2,000 h) — the owner-approved convention behind the `1y 26d`-style
+figures. Column padding counts terminal cells, not code points (East Asian
+Wide/Fullwidth characters are two cells), via stdlib `unicodedata` — no
+third-party dependency.
 
 **JSON mode (`-j`/`--json`) — deliberate structural deviation from upstream
 (owner decision, 2026-12-07):**

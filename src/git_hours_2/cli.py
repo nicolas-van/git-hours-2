@@ -251,7 +251,9 @@ def _display_width(text: str) -> int:
 def format_duration(hours: float) -> str:
     """Format an hour amount for human display (CLI-only presentation).
 
-    Rounds to the nearest minute for display; does not affect JSON/report data.
+    Working units (AGENTS.md §6, README): 1 work-day = 8 hours, 1 work-year
+    = 250 work-days (2,000 h). Rounds to the nearest minute for display;
+    does not affect JSON/report data.
     """
     total_minutes = max(0, round(hours * 60))
     minutes_per_hour = 60

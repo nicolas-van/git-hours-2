@@ -12,7 +12,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   estimated time, with a total line); use `-j`/`--json` for the
   machine-readable JSON document.
 - Hour values are no longer rounded in the report; the JSON carries exact
-  values, and the text view formats durations for readability.
+  values, and the text view formats durations in working units (1 work-day
+  = 8 h, 1 work-year = 250 work-days).
 - In JSON mode, the `total` object is replaced by top-level `totalHours` and
   `totalCommits` keys (breaking change).
 

@@ -8,8 +8,8 @@
 Estimate time spent on a git repository.
 
 Run it inside a git repository and it prints, as a human-readable table
-(or JSON with `--json`), how many hours each author most likely spent
-coding there, derived from their commit timestamps.
+(or JSON with `-j`), how many hours each author most likely spent coding
+there, derived from their commit timestamps.
 
 **For example, the effort hidden in [Vite](https://github.com/vitejs/vite)**
 (real run; author identities replaced, only the top five contributors
@@ -119,7 +119,10 @@ git-hours-2 --branch master
 ```
 
 The default table lists the biggest contributors first (top 50 shown) and
-ends with the total line, as in the Vite example above.
+ends with the total line, as in the Vite example above. Duration figures are
+counted in **working units**: a *work-day* is 8 hours and a *work-year* is
+250 work-days (2,000 hours) — the classic full-time schedule. Amounts under
+a day display as hours and minutes; JSON mode always reports plain hours.
 
 For machine use, `-j`/`--json` emits a JSON document with three top-level
 keys: `authors` (a map of author email to their name, estimated hours and
