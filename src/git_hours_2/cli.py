@@ -211,6 +211,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         # AGENTS.md §4: bad date values are usage errors (exit 2).
         print(f"git-hours-2: error: {exc}", file=sys.stderr)
         return 2
+    except gitrepo.GitHoursError as exc:
+        # AGENTS.md §4/§6: runtime errors get a clean one-line message, exit 1.
+        print(f"git-hours-2: error: {exc}", file=sys.stderr)
+        return 1
     except NotImplementedError as exc:
         print(f"git-hours-2: error: {exc}", file=sys.stderr)
         return 1

@@ -45,6 +45,14 @@ def test_scaffold_pipeline_reports_not_implemented(
     assert "not implemented" in captured.err
 
 
+def test_runtime_errors_exit_one(capsys: pytest.CaptureFixture[str]) -> None:
+    # AGENTS.md §4: path that is not a repository -> clean one-line error, exit 1.
+    assert cli.main(["-p", "/definitely-not-a-git-repo-dir-xyz123"]) == 1
+    captured = capsys.readouterr()
+    assert captured.err.startswith("git-hours-2: error:")
+    assert "not a git repository" in captured.err
+
+
 def test_invalid_since_is_a_usage_error(capsys: pytest.CaptureFixture[str]) -> None:
     # AGENTS.md §4: bad dates exit 2. Resolution happens after parsing, so this
     # is exercised through main(), not argparse types.
