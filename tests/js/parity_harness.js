@@ -31,7 +31,11 @@ const _ = {
   },
 };
 
-// ---- upstream estimateHours, verbatim (config assigned per case) ----
+// ---- upstream estimateHours with ONE documented deviation (see below) ----
+// Upstream credits first_commit_addition only to sessions CLOSED by a big
+// gap (k−1 per author), contradicting its own README/step-3 diagram ("the
+// first commit of a session" is compensated). We credit every session (k).
+// Everything else is verbatim; the deviation is the marked line.
 let config = {};
 function estimateHours(dates) {
   if (dates.length < 2) {
@@ -42,7 +46,7 @@ function estimateHours(dates) {
   const sortedDates = dates.sort((a, b) => a - b);
   const allButLast = _.take(sortedDates, sortedDates.length - 1);
 
-  const totalHours = _.reduce(
+  let totalHours = _.reduce(
     allButLast,
     (hours, date, index) => {
       const nextDate = sortedDates[index + 1];
@@ -61,6 +65,7 @@ function estimateHours(dates) {
     0
   );
 
+  totalHours += config.firstCommitAdditionInMinutes / 60; // deviation: every session credited
   return Math.round(totalHours);
 }
 

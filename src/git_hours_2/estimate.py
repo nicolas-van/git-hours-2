@@ -1,13 +1,15 @@
 """Work-time estimation — the core algorithm (AGENTS.md §5.2).
 
-Reproduces upstream `estimateHours`/`groupBy` logic from `src/index.js`
-(commit c589eea) bit-for-bit, including two details easy to get wrong:
-
-- the session-gap comparison is strict ``<`` (upstream code, despite the
-  README wording "smaller or equal"): a gap exactly equal to the threshold
-  ENDS the session and charges ``first_commit_add`` instead;
-- rounding is JS ``Math.round`` parity: half-up toward +infinity via
-  ``math.floor(x + 0.5)``, NOT Python's banker's ``round()``.
+Mirrors upstream `estimateHours`/`groupBy` from `src/index.js` (commit
+c589eea) bit-for-bit — including the strict ``<`` session-gap comparison
+(contradicting upstream's README wording "smaller or equal"; the code wins)
+and JS ``Math.round`` parity via ``math.floor(x + 0.5)`` — with exactly ONE
+documented deviation (owner decision, 2026-12-07): **every coding session**
+receives the ``first_commit_add`` credit for the invisible warm-up before
+its first commit. Upstream's code credits only sessions *closed* by a big
+gap (k-1 per author), contradicting upstream's own README and step-3
+diagram, which describe the credit as belonging to "the first commit of a
+session". We implement the documented intent: k credits per author.
 """
 
 import itertools
@@ -28,9 +30,12 @@ def estimate_hours(
     """Estimate spent hours from one author's commit dates (AGENTS.md §5.2).
 
     Pairs each commit with its successor in ascending time order: a gap
-    strictly under the threshold counts as same-session time; a larger gap
-    credits the blunt ``first_commit_add_minutes`` estimate for the earlier
-    commit (the session's invisible start). The last commit never bills.
+    strictly under the threshold counts as same-session work; a larger gap
+    closes the session and opens the next (the gap itself never counts).
+    Every session — including the first one of the history — is then
+    credited ``first_commit_add_minutes`` for its invisible warm-up. Fewer
+    than two commits yields 0 (upstream's special case kept: too little
+    signal to see session edges at all). The last commit never bills.
     """
     sorted_dates = sorted(dates)
     if len(sorted_dates) < 2:
@@ -42,6 +47,11 @@ def estimate_hours(
             total += diff_minutes / 60
         else:
             total += first_commit_add_minutes / 60
+    # DOCUMENTED DEVIATION from upstream: credit every session, not just the
+    # ones closed by a gap (upstream's k-1); upstream's own README describes
+    # ours. Applied as the same float operation on the same accumulator so
+    # the JS reference and the parity goldens stay bit-for-bit everywhere.
+    total += first_commit_add_minutes / 60
     return round_half_up(total)
 
 

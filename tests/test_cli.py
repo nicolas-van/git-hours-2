@@ -58,12 +58,12 @@ def test_end_to_end_json_output(make_repo: MakeRepo, capsys: pytest.CaptureFixtu
     parsed = json.loads(capsys.readouterr().out)
     assert parsed == {
         # hours ascending inside "authors": Bob (single commit, 0h) before
-        # Alice (10->11 same session, 1h); totals separate (§6).
+        # Alice (10->11 same session: 1 h gap + 2 h credit = 3 h) (§6).
         "authors": {
             "bob@example.com": {"name": "Bob", "hours": 0, "commits": 1},
-            "alice@example.com": {"name": "Alice", "hours": 1, "commits": 2},
+            "alice@example.com": {"name": "Alice", "hours": 3, "commits": 2},
         },
-        "total": {"hours": 1, "commits": 3},
+        "total": {"hours": 3, "commits": 3},
     }
 
 
@@ -105,9 +105,9 @@ def test_end_to_end_branch_merge_and_alias_options(
     assert parsed == {
         "authors": {
             "main@x.com": {"name": "Alt", "hours": 0, "commits": 1},
-            "alice@example.com": {"name": "Alice", "hours": 1, "commits": 2},
+            "alice@example.com": {"name": "Alice", "hours": 3, "commits": 2},
         },
-        "total": {"hours": 1, "commits": 3},
+        "total": {"hours": 3, "commits": 3},
     }
 
 
@@ -121,9 +121,9 @@ def test_end_to_end_since_window(make_repo: MakeRepo, capsys: pytest.CaptureFixt
     assert cli.main(["-p", str(repo.path), "--since", "2026-01-01"]) == 0
     parsed = json.loads(capsys.readouterr().out)
     assert parsed["total"]["commits"] == 2
-    # new1 -> new2 is a 150-minute gap (>= default 120): session break, so the
-    # default 120-minute first-commit addition applies: 2h.
-    assert parsed["authors"]["author@example.com"]["hours"] == 2
+    # new1 -> new2 is a 150-minute gap (>= default 120): closes one session
+    # and opens another; both are credited the default 2 h -> 4 h.
+    assert parsed["authors"]["author@example.com"]["hours"] == 4
 
 
 def test_runtime_errors_exit_one(capsys: pytest.CaptureFixture[str]) -> None:
