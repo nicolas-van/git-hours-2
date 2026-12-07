@@ -1,14 +1,15 @@
-// Golden-data generator: runs upstream git-hours logic verbatim and emits
-// test cases for the Python port. Requires Node; NOT used by CI — run manually
+// Golden-data generator: runs the corrected session-model reference (see
+// estimateHours below; grouping logic from upstream main()) and emits test
+// cases for the Python port. Requires Node; NOT used by CI — run manually
 // to regenerate tests/data/estimate_goldens.json:
 //
 //   node tests/js/parity_harness.js > tests/data/estimate_goldens.json
 //
-// The algorithm block below is copied unmodified from kimmobrunfeldt/git-hours
-// src/index.js @ c589eea5174ee6439b68b4b437e443e7b6e4bf7b (estimateHours and
-// the grouping code from main()), with lodash shims for take/reduce/groupBy/
-// map/sortBy/omit. Upstream receives Date objects built from integer-second
-// timestamps (git's native resolution), so all ms values here are x * 1000.
+// Lineage: kimmobrunfeldt/git-hours src/index.js @ c589eea5174ee6439b68b4b437e443e7b6e4bf7b
+// (README-described model; see AGENTS.md §5.2 for where upstream's own code
+// deviated from its docs and how we corrected it). Upstream receives Date
+// objects built from integer-second timestamps (git's native resolution),
+// so all ms values here are x * 1000.
 
 const _ = {
   take: (arr, n) => arr.slice(0, n),
@@ -31,41 +32,45 @@ const _ = {
   },
 };
 
-// ---- upstream estimateHours with ONE documented deviation (see below) ----
-// Upstream credits first_commit_addition only to sessions CLOSED by a big
-// gap (k−1 per author), contradicting its own README/step-3 diagram ("the
-// first commit of a session" is compensated). We credit every session (k).
-// Everything else is verbatim; the deviation is the marked line.
+// ---- reference session model (see AGENTS.md §5.2) ----
+// Implements the coding-session model as upstream's README/diagrams
+// describe it: sessions detected by strict "<" gaps, durations counted,
+// every session credited first_commit_addition_in_minutes. Upstream's
+// 2015-era code deviated from its own docs (k-1 credits; <2 commits -> 0),
+// so this function is NOT the verbatim upstream code — it is the corrected
+// reference, float-operation-ordered to match the Python implementation
+// bit-for-bit ((last-first)/1000/60 per session, sum, one division, round).
 let config = {};
 function estimateHours(dates) {
-  if (dates.length < 2) {
+  if (config.firstCommitAdditionInMinutes > config.maxCommitDiffInMinutes) {
+    throw new Error("first-commit-add must not exceed max-commit-diff");
+  }
+  if (dates.length === 0) {
     return 0;
   }
 
   // Oldest commit first, newest last
-  const sortedDates = dates.sort((a, b) => a - b);
-  const allButLast = _.take(sortedDates, sortedDates.length - 1);
+  const sortedDates = [...dates].sort((a, b) => a - b);
 
-  let totalHours = _.reduce(
-    allButLast,
-    (hours, date, index) => {
-      const nextDate = sortedDates[index + 1];
-      const diffInMinutes = (nextDate - date) / 1000 / 60;
+  // Detect sessions: a gap >= threshold starts a new one.
+  const sessions = [[sortedDates[0]]];
+  for (let i = 1; i < sortedDates.length; i += 1) {
+    const diffInMinutes = (sortedDates[i] - sortedDates[i - 1]) / 1000 / 60;
+    if (diffInMinutes < config.maxCommitDiffInMinutes) {
+      sessions[sessions.length - 1].push(sortedDates[i]);
+    } else {
+      sessions.push([sortedDates[i]]);
+    }
+  }
 
-      // Check if commits are counted to be in same coding session
-      if (diffInMinutes < config.maxCommitDiffInMinutes) {
-        return hours + diffInMinutes / 60;
-      }
+  // Session durations + one warm-up credit per session.
+  let sessionMinutes = 0;
+  for (const session of sessions) {
+    sessionMinutes += (session[session.length - 1] - session[0]) / 1000 / 60;
+  }
+  const totalHours =
+    (sessionMinutes + config.firstCommitAdditionInMinutes * sessions.length) / 60;
 
-      // The date difference is too big to be inside single coding session
-      // The work of first commit of a session cannot be seen in git history,
-      // so we make a blunt estimate of it
-      return hours + config.firstCommitAdditionInMinutes / 60;
-    },
-    0
-  );
-
-  totalHours += config.firstCommitAdditionInMinutes / 60; // deviation: every session credited
   return Math.round(totalHours);
 }
 
@@ -118,10 +123,11 @@ const cases = [];
 const random = rng(20261207);
 const BASE = 1767225600; // 2026-01-01T00:00:00Z in integer seconds
 
-// 220 random hour-estimation cases across option combos.
+// 220 random hour-estimation cases across valid option combos
+// (first-commit-add never exceeds max-commit-diff, §4/§5.2).
 for (let i = 0; i < 220; i += 1) {
-  const d = [120, 120, 60, 1, 0, 240][Math.floor(random() * 6)];
-  const a = [120, 300, 0, 45, 600][Math.floor(random() * 5)];
+  const d = [120, 120, 180, 60, 240, 300, 30, 1, 0][Math.floor(random() * 9)];
+  const a = Math.floor(random() * (d + 1));
   const n = 1 + Math.floor(random() * 14);
   let cursor = BASE + Math.floor(random() * 100000);
   const seconds = [cursor];
@@ -145,11 +151,11 @@ const boundarySpecs = [
   [[BASE, BASE + 121], 120, 120],
   [[BASE, BASE + 90 * 60, BASE + 150 * 60], 120, 120], // 0.5h session + break
   [[BASE, BASE + 150 * 60, BASE + 151 * 60], 120, 120], // break + 1min session tail
-  [[BASE, BASE + 30 * 60], 120, 300],
+  [[BASE, BASE + 30 * 60], 300, 300], // 30min session with big credit: 5.5 -> half-up
   [[BASE, BASE], 120, 120],
-  [[BASE], 120, 120],
-  [[], 120, 120],
-  [[BASE, BASE + 24 * 3600, BASE + 48 * 3600], 60, 150],
+  [[BASE], 120, 120], // lone commit: one zero-length credited session
+  [[], 120, 120], // no commits: no sessions
+  [[BASE, BASE + 24 * 3600, BASE + 48 * 3600], 150, 150], // 3 sessions, 2.5h each
 ];
 for (const [seconds, d, a] of boundarySpecs) {
   config = { maxCommitDiffInMinutes: d, firstCommitAdditionInMinutes: a };
@@ -178,7 +184,7 @@ for (let i = 0; i < 40; i += 1) {
   const useAliases = random() < 0.5;
   const aliases = useAliases ? { 'dup@x.com': 'a@x.com', '': 'empty@x.com' } : {};
   const d = [120, 60][Math.floor(random() * 2)];
-  const a = [120, 300][Math.floor(random() * 2)];
+  const a = Math.floor(random() * (d + 1)); // valid per §4 credit constraint
   groupCases.push({
     commits,
     email_aliases: aliases,

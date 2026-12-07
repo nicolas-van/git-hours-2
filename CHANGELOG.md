@@ -27,15 +27,24 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- Estimation: **every coding session now receives one `--first-commit-add`
-  credit** (documented deviation from upstream, which credits only sessions
-  closed by a big gap and thereby loses each author's first session warm-up,
-  contradicting its own README). Net effect: +`first-commit-add` once per
-  author with ≥2 commits; authors with a single commit still estimate 0 h.
-  Parity goldens regenerated from the upstream-derived reference including
-  the single marked deviation line.
+- Estimation rewritten as the **documented session model** (owner decision,
+  correcting upstream's minimalistic implementation, which contradicted its
+  own README/diagrams): sessions are detected from gaps (strict `<`
+  threshold kept), each session counts its first-to-last duration, and
+  **every** session receives one `--first-commit-add` warm-up credit —
+  including each author's first session and a lone commit's zero-length
+  session (upstream returned 0 hours there). Net difference vs. upstream's
+  code: exactly one credit per author. Verified on Vite's real history:
+  14,789 h vs. upstream's 11,925 h = +2 h x 1,432 authors, zero exceptions.
+- New CLI invariant: `--first-commit-add` must not exceed
+  `--max-commit-diff`; violations are refused as `UsageError` with exit 2
+  (and asserted in `estimate_hours` for programmatic misuse). Help text
+  and README document the pairing (`-a 300` examples now require `-d 300`).
+- Parity goldens regenerated from the JS reference, which now implements
+  the same session model with identical float operation order (they pin
+  both implementations against each other, not against upstream's bug).
 - README example (Vite) re-estimated with the corrected algorithm:
-  12,611 h across 10,010 commits; "How it works" steps, notes, and the
+  14,789 h across 10,010 commits; "How it works" steps, notes, and the
   `assets/how-it-works.svg` diagram updated (work example now 420 min = 7 h).
 - Minimum supported Python lowered from 3.11 to **3.10** (`requires-python
   >=3.10`): the 3.11-only `datetime.UTC` alias was replaced by

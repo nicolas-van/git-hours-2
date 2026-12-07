@@ -27,7 +27,7 @@ examples:
       $ git-hours-2 --max-commit-diff 240
 
   Developer works 5 hours before the first commit of a day:
-      $ git-hours-2 --first-commit-add 300
+      $ git-hours-2 --first-commit-add 300 --max-commit-diff 300
 
   Work in the repository since yesterday:
       $ git-hours-2 --since yesterday
@@ -112,7 +112,8 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULTS.max_commit_diff_minutes,
         metavar="MINUTES",
         help="maximum difference in minutes between commits counted to one "
-        f"session. Default: {DEFAULTS.max_commit_diff_minutes}",
+        f"session. Default: {DEFAULTS.max_commit_diff_minutes} "
+        "(must be >= --first-commit-add)",
     )
     parser.add_argument(
         "-a",
@@ -121,7 +122,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULTS.first_commit_add_minutes,
         metavar="MINUTES",
         help="how many minutes first commit of session should add to total. "
-        f"Default: {DEFAULTS.first_commit_add_minutes}",
+        f"Default: {DEFAULTS.first_commit_add_minutes} (must be <= --max-commit-diff)",
     )
     parser.add_argument(
         "-s",
@@ -225,6 +226,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     """
     parser = build_parser()
     options = to_options(parser.parse_args(argv))
+    if options.first_commit_add_minutes > options.max_commit_diff_minutes:
+        # A warm-up credit larger than the session threshold is meaningless
+        # (it would value "invisible starts" above entire sessions).
+        parser.error(
+            "--first-commit-add must not exceed --max-commit-diff "
+            f"({options.first_commit_add_minutes} > {options.max_commit_diff_minutes})"
+        )
     try:
         output = _analyze(options)
     except dates.InvalidDateError as exc:

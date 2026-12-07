@@ -1,18 +1,26 @@
 """Work-time estimation — the core algorithm (AGENTS.md §5.2).
 
-Mirrors upstream `estimateHours`/`groupBy` from `src/index.js` (commit
-c589eea) bit-for-bit — including the strict ``<`` session-gap comparison
-(contradicting upstream's README wording "smaller or equal"; the code wins)
-and JS ``Math.round`` parity via ``math.floor(x + 0.5)`` — with exactly ONE
-documented deviation (owner decision, 2026-12-07): **every coding session**
-receives the ``first_commit_add`` credit for the invisible warm-up before
-its first commit. Upstream's code credits only sessions *closed* by a big
-gap (k-1 per author), contradicting upstream's own README and step-3
-diagram, which describe the credit as belonging to "the first commit of a
-session". We implement the documented intent: k credits per author.
+Implements the coding-session model exactly as upstream git-hours' README
+and diagrams describe it — detect sessions from commit gaps, count the
+sessions' durations, credit each session one ``--first-commit-add`` for the
+invisible warm-up before its first commit:
+
+    hours = (sum(session_durations) + first_commit_add * session_count) / 60
+
+Upstream's *implementation* was more minimalistic and, in places,
+contradicted its own documentation (it credited only sessions closed by a
+gap and returned 0 for single-commit authors). This port follows the
+documented intent; the deviations from upstream's literal code are recorded
+in AGENTS.md §1 and §5.2.
+
+Details easy to get wrong, inherited from upstream's code where upstream
+was self-consistent:
+- the session-gap comparison is strict ``<`` (a gap exactly equal to the
+  threshold starts a new session);
+- rounding is JS ``Math.round`` parity: half-up toward +infinity via
+  ``math.floor(x + 0.5)``, NOT Python's banker's ``round()``.
 """
 
-import itertools
 import math
 from collections.abc import Iterable, Mapping
 from datetime import datetime
@@ -29,30 +37,53 @@ def estimate_hours(
 ) -> int:
     """Estimate spent hours from one author's commit dates (AGENTS.md §5.2).
 
-    Pairs each commit with its successor in ascending time order: a gap
-    strictly under the threshold counts as same-session work; a larger gap
-    closes the session and opens the next (the gap itself never counts).
-    Every session — including the first one of the history — is then
-    credited ``first_commit_add_minutes`` for its invisible warm-up. Fewer
-    than two commits yields 0 (upstream's special case kept: too little
-    signal to see session edges at all). The last commit never bills.
+    The model, straightforwardly:
+    1. detect the coding *sessions* — consecutive commits whose mutual gaps
+       are strictly under ``max_commit_diff_minutes`` stay in one session; a
+       gap at or over it starts a new session;
+    2. each session's duration is the time between its first and last commit;
+    3. the estimate is the sum of session durations plus one
+       ``first_commit_add_minutes`` warm-up credit per session.
+
+    Raises:
+        AssertionError: if ``first_commit_add_minutes`` exceeds
+        ``max_commit_diff_minutes`` (rejected as usage error at the CLI
+        boundary; asserted here for programmatic misuse).
     """
     sorted_dates = sorted(dates)
-    if len(sorted_dates) < 2:
-        return 0
-    total = 0.0
-    for current, following in itertools.pairwise(sorted_dates):
-        diff_minutes = (following - current).total_seconds() / 60
-        if diff_minutes < max_commit_diff_minutes:
-            total += diff_minutes / 60
-        else:
-            total += first_commit_add_minutes / 60
-    # DOCUMENTED DEVIATION from upstream: credit every session, not just the
-    # ones closed by a gap (upstream's k-1); upstream's own README describes
-    # ours. Applied as the same float operation on the same accumulator so
-    # the JS reference and the parity goldens stay bit-for-bit everywhere.
-    total += first_commit_add_minutes / 60
-    return round_half_up(total)
+
+    # Invariant (enforced at the CLI boundary too, AGENTS.md §4): a credit
+    # larger than the session threshold would make "breaks" more generous
+    # than whole sessions - meaningless.
+    assert first_commit_add_minutes <= max_commit_diff_minutes, (
+        f"first_commit_add_minutes ({first_commit_add_minutes}) must not exceed "
+        f"max_commit_diff_minutes ({max_commit_diff_minutes})"
+    )
+
+    sessions = _detect_sessions(sorted_dates, max_commit_diff_minutes)
+    session_minutes = sum((session[-1] - session[0]).total_seconds() / 60 for session in sessions)
+    total_hours = (session_minutes + first_commit_add_minutes * len(sessions)) / 60
+    return round_half_up(total_hours)
+
+
+def _detect_sessions(
+    sorted_dates: list[datetime], max_commit_diff_minutes: int
+) -> list[tuple[datetime, ...]]:
+    """Group ascending commit dates into coding sessions (§5.2 step 1).
+
+    A gap of exactly ``max_commit_diff_minutes`` or more starts a new session
+    (strict ``<``, as upstream's code has always behaved). No commits at all
+    yields no sessions — emptiness needs no special case anywhere.
+    """
+    sessions: list[list[datetime]] = []
+    for date in sorted_dates:
+        if sessions:
+            gap_minutes = (date - sessions[-1][-1]).total_seconds() / 60
+            if gap_minutes < max_commit_diff_minutes:
+                sessions[-1].append(date)
+                continue
+        sessions.append([date])
+    return [tuple(session) for session in sessions]
 
 
 def estimate_work(

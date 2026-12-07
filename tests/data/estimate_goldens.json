@@ -16,8 +16,8 @@
     1767455512
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 85
+   "first_commit_add_minutes": 101,
+   "expected": 19
   },
   {
    "seconds": [
@@ -27,9 +27,9 @@
     1767313871,
     1767324664
    ],
-   "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 45,
-   "expected": 4
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 177,
+   "expected": 15
   },
   {
    "seconds": [
@@ -37,9 +37,9 @@
     1767267386,
     1767281292
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 15
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 46,
+   "expected": 2
   },
   {
    "seconds": [
@@ -51,9 +51,9 @@
     1767356027,
     1767377112
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 600,
-   "expected": 70
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 25,
+   "expected": 3
   },
   {
    "seconds": [
@@ -66,8 +66,8 @@
     1767441312
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 62
+   "first_commit_add_minutes": 106,
+   "expected": 12
   },
   {
    "seconds": [
@@ -85,9 +85,9 @@
     1767509475,
     1767512028
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 45,
-   "expected": 13
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -99,8 +99,8 @@
     1767299540
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
-   "expected": 12
+   "first_commit_add_minutes": 1,
+   "expected": 2
   },
   {
    "seconds": [
@@ -113,9 +113,9 @@
     1767364105,
     1767393976
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 45,
-   "expected": 6
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 186,
+   "expected": 19
   },
   {
    "seconds": [
@@ -129,9 +129,9 @@
     1767381784,
     1767404780
    ],
-   "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
-   "expected": 45
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 62,
+   "expected": 14
   },
   {
    "seconds": [
@@ -147,17 +147,17 @@
     1767527162,
     1767565531
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 600,
-   "expected": 93
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
     1767324909
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 0
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 168,
+   "expected": 3
   },
   {
    "seconds": [
@@ -175,9 +175,9 @@
     1767488864,
     1767503488
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
-   "expected": 24
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 0,
+   "expected": 2
   },
   {
    "seconds": [
@@ -194,9 +194,9 @@
     1767477458,
     1767480900
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 300,
-   "expected": 60
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -204,8 +204,8 @@
     1767323297
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 20
+   "first_commit_add_minutes": 102,
+   "expected": 3
   },
   {
    "seconds": [
@@ -215,7 +215,7 @@
     1767271945,
     1767301629
    ],
-   "max_commit_diff_minutes": 240,
+   "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
    "expected": 0
   },
@@ -224,7 +224,7 @@
     1767291741
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 1,
    "expected": 0
   },
   {
@@ -241,9 +241,9 @@
     1767467145,
     1767489651
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 120,
-   "expected": 22
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 46,
+   "expected": 13
   },
   {
    "seconds": [
@@ -262,9 +262,9 @@
     1767459828,
     1767468436
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 95
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 171,
+   "expected": 30
   },
   {
    "seconds": [
@@ -281,9 +281,9 @@
     1767482114,
     1767501995
    ],
-   "max_commit_diff_minutes": 240,
+   "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 10
+   "expected": 0
   },
   {
    "seconds": [
@@ -300,8 +300,8 @@
     1767497728
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
-   "expected": 19
+   "first_commit_add_minutes": 8,
+   "expected": 2
   },
   {
    "seconds": [
@@ -313,9 +313,9 @@
     1767416598,
     1767421805
    ],
-   "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 45,
-   "expected": 5
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 153,
+   "expected": 17
   },
   {
    "seconds": [
@@ -325,17 +325,17 @@
     1767425734,
     1767458305
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 600,
-   "expected": 50
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
   },
   {
    "seconds": [
     1767295971
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 100,
+   "expected": 2
   },
   {
    "seconds": [
@@ -354,9 +354,9 @@
     1767493685,
     1767498655
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 45,
-   "expected": 19
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -374,8 +374,8 @@
     1767532207
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 57
+   "first_commit_add_minutes": 31,
+   "expected": 8
   },
   {
    "seconds": [
@@ -387,9 +387,9 @@
     1767327670,
     1767338439
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 121,
+   "expected": 16
   },
   {
    "seconds": [
@@ -406,8 +406,8 @@
     1767432127
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 100
+   "first_commit_add_minutes": 109,
+   "expected": 18
   },
   {
    "seconds": [
@@ -416,9 +416,9 @@
     1767294579,
     1767324937
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 105,
+   "expected": 4
   },
   {
    "seconds": [
@@ -427,9 +427,9 @@
     1767340600,
     1767373896
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 120,
-   "expected": 8
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 42,
+   "expected": 6
   },
   {
    "seconds": [
@@ -443,9 +443,9 @@
     1767442966,
     1767466932
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 120,
-   "expected": 20
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -453,8 +453,8 @@
     1767325968
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 45,
-   "expected": 2
+   "first_commit_add_minutes": 44,
+   "expected": 1
   },
   {
    "seconds": [
@@ -467,9 +467,9 @@
     1767367072,
     1767393787
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 35
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 70,
+   "expected": 10
   },
   {
    "seconds": [
@@ -488,9 +488,9 @@
     1767565684,
     1767596668
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 122
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 154,
+   "expected": 33
   },
   {
    "seconds": [
@@ -504,9 +504,9 @@
     1767424809,
     1767454316
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 600,
-   "expected": 90
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 25,
+   "expected": 4
   },
   {
    "seconds": [
@@ -516,9 +516,9 @@
     1767367507,
     1767370555
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 120,
-   "expected": 10
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 2,
+   "expected": 0
   },
   {
    "seconds": [
@@ -536,9 +536,9 @@
     1767483073,
     1767499783
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 120,
-   "expected": 26
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -556,9 +556,9 @@
     1767501128,
     1767504995
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 15,
+   "expected": 3
   },
   {
    "seconds": [
@@ -568,17 +568,17 @@
     1767369056
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
-   "expected": 8
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
     1767244701,
     1767253800
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 10
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 36,
+   "expected": 3
   },
   {
    "seconds": [
@@ -593,8 +593,8 @@
     1767458384
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 82
+   "first_commit_add_minutes": 118,
+   "expected": 17
   },
   {
    "seconds": [
@@ -613,7 +613,7 @@
     1767494742
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 45,
+   "first_commit_add_minutes": 46,
    "expected": 10
   },
   {
@@ -628,9 +628,9 @@
     1767333472,
     1767342842
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 45,
-   "expected": 7
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 226,
+   "expected": 26
   },
   {
    "seconds": [
@@ -646,18 +646,18 @@
     1767504151,
     1767541349
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 45,
-   "expected": 8
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 192,
+   "expected": 36
   },
   {
    "seconds": [
     1767233774,
     1767270161
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 20
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 164,
+   "expected": 5
   },
   {
    "seconds": [
@@ -671,15 +671,15 @@
     1767390753,
     1767398909
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 80
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 157,
+   "expected": 21
   },
   {
    "seconds": [
     1767264422
    ],
-   "max_commit_diff_minutes": 240,
+   "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
    "expected": 0
   },
@@ -701,8 +701,8 @@
     1767593235
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
-   "expected": 27
+   "first_commit_add_minutes": 0,
+   "expected": 1
   },
   {
    "seconds": [
@@ -722,8 +722,8 @@
     1767524754
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 11
+   "first_commit_add_minutes": 96,
+   "expected": 22
   },
   {
    "seconds": [
@@ -731,8 +731,8 @@
     1767321585,
     1767357566
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 0,
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
    "expected": 0
   },
   {
@@ -745,8 +745,8 @@
     1767317942
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 23
+   "first_commit_add_minutes": 24,
+   "expected": 5
   },
   {
    "seconds": [
@@ -754,9 +754,9 @@
     1767289237,
     1767295234
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 120,
-   "expected": 6
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -771,9 +771,9 @@
     1767482474,
     1767485652
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 37
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 42,
+   "expected": 10
   },
   {
    "seconds": [
@@ -789,9 +789,9 @@
     1767469116,
     1767483128
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 600,
-   "expected": 110
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 253,
+   "expected": 42
   },
   {
    "seconds": [
@@ -800,9 +800,9 @@
     1767327631,
     1767361869
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 300,
-   "expected": 20
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 97,
+   "expected": 7
   },
   {
    "seconds": [
@@ -819,8 +819,8 @@
     1767494423
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
-   "expected": 20
+   "first_commit_add_minutes": 11,
+   "expected": 2
   },
   {
    "seconds": [
@@ -839,9 +839,9 @@
     1767453770,
     1767483444
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 600,
-   "expected": 104
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -850,9 +850,9 @@
     1767321504,
     1767329884
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 120,
-   "expected": 8
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 40,
+   "expected": 4
   },
   {
    "seconds": [
@@ -866,18 +866,18 @@
     1767376152,
     1767413641
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 120,
-   "expected": 18
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 2,
+   "expected": 0
   },
   {
    "seconds": [
     1767306591,
     1767333601
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 120,
-   "expected": 4
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -896,8 +896,8 @@
     1767512312
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 9
+   "first_commit_add_minutes": 94,
+   "expected": 19
   },
   {
    "seconds": [
@@ -916,9 +916,9 @@
     1767488792,
     1767502324
    ],
-   "max_commit_diff_minutes": 240,
+   "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 0,
-   "expected": 12
+   "expected": 0
   },
   {
    "seconds": [
@@ -933,7 +933,7 @@
     1767423305,
     1767423566
    ],
-   "max_commit_diff_minutes": 0,
+   "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 0,
    "expected": 0
   },
@@ -949,16 +949,16 @@
     1767370128
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 6
+   "first_commit_add_minutes": 75,
+   "expected": 8
   },
   {
    "seconds": [
     1767246453
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 0
+   "first_commit_add_minutes": 77,
+   "expected": 1
   },
   {
    "seconds": [
@@ -967,18 +967,18 @@
     1767305378,
     1767311296
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 17,
+   "expected": 1
   },
   {
    "seconds": [
     1767237038,
     1767262316
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 600,
-   "expected": 20
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
   },
   {
    "seconds": [
@@ -997,9 +997,9 @@
     1767547461,
     1767582642
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 16,
+   "expected": 4
   },
   {
    "seconds": [
@@ -1008,8 +1008,8 @@
     1767281472
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
-   "expected": 6
+   "first_commit_add_minutes": 16,
+   "expected": 1
   },
   {
    "seconds": [
@@ -1029,8 +1029,8 @@
     1767586647
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
-   "expected": 28
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1040,16 +1040,16 @@
     1767277410,
     1767303781
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 136,
+   "expected": 12
   },
   {
    "seconds": [
     1767295836
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 300,
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
    "expected": 0
   },
   {
@@ -1058,8 +1058,8 @@
     1767263730
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 20
+   "first_commit_add_minutes": 112,
+   "expected": 4
   },
   {
    "seconds": [
@@ -1077,9 +1077,9 @@
     1767484148,
     1767517856
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 600,
-   "expected": 130
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 216,
+   "expected": 42
   },
   {
    "seconds": [
@@ -1098,9 +1098,9 @@
     1767570892,
     1767576514
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 120,
-   "expected": 31
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1116,8 +1116,8 @@
     1767407266
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
-   "expected": 17
+   "first_commit_add_minutes": 0,
+   "expected": 1
   },
   {
    "seconds": [
@@ -1135,9 +1135,9 @@
     1767489455,
     1767495726
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 45,
-   "expected": 13
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1156,9 +1156,9 @@
     1767456756,
     1767482445
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 120,
-   "expected": 28
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 1,
+   "expected": 12
   },
   {
    "seconds": [
@@ -1174,8 +1174,8 @@
     1767363445
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 0,
-   "expected": 2
+   "first_commit_add_minutes": 53,
+   "expected": 7
   },
   {
    "seconds": [
@@ -1192,9 +1192,9 @@
     1767468664,
     1767485582
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 16,
+   "expected": 3
   },
   {
    "seconds": [
@@ -1206,9 +1206,9 @@
     1767351146,
     1767384760
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 120,
-   "expected": 14
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 4,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1227,8 +1227,8 @@
     1767481605
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 0,
-   "expected": 2
+   "first_commit_add_minutes": 70,
+   "expected": 14
   },
   {
    "seconds": [
@@ -1241,8 +1241,8 @@
     1767410970
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 5
+   "first_commit_add_minutes": 84,
+   "expected": 8
   },
   {
    "seconds": [
@@ -1259,9 +1259,9 @@
     1767437108,
     1767450337
    ],
-   "max_commit_diff_minutes": 240,
+   "max_commit_diff_minutes": 1,
    "first_commit_add_minutes": 0,
-   "expected": 13
+   "expected": 0
   },
   {
    "seconds": [
@@ -1279,8 +1279,8 @@
     1767502711
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 9
+   "first_commit_add_minutes": 75,
+   "expected": 14
   },
   {
    "seconds": [
@@ -1298,8 +1298,8 @@
     1767519016
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
-   "expected": 55
+   "first_commit_add_minutes": 17,
+   "expected": 3
   },
   {
    "seconds": [
@@ -1307,8 +1307,8 @@
     1767315956
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 45,
-   "expected": 2
+   "first_commit_add_minutes": 39,
+   "expected": 1
   },
   {
    "seconds": [
@@ -1319,8 +1319,8 @@
     1767415116
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 4
+   "first_commit_add_minutes": 77,
+   "expected": 6
   },
   {
    "seconds": [
@@ -1338,9 +1338,9 @@
     1767497466,
     1767504655
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 15,
+   "expected": 3
   },
   {
    "seconds": [
@@ -1349,9 +1349,9 @@
     1767317702,
     1767348845
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 300,
-   "expected": 20
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 88,
+   "expected": 7
   },
   {
    "seconds": [
@@ -1364,9 +1364,9 @@
     1767379752,
     1767401016
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 36
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 67,
+   "expected": 11
   },
   {
    "seconds": [
@@ -1375,9 +1375,9 @@
     1767334504,
     1767354644
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 600,
-   "expected": 40
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1385,8 +1385,8 @@
     1767279614
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 600,
-   "expected": 20
+   "first_commit_add_minutes": 54,
+   "expected": 2
   },
   {
    "seconds": [
@@ -1405,9 +1405,9 @@
     1767499468,
     1767502891
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 45,
-   "expected": 11
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 20,
+   "expected": 5
   },
   {
    "seconds": [
@@ -1420,8 +1420,8 @@
     1767448749
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 32
+   "first_commit_add_minutes": 32,
+   "expected": 5
   },
   {
    "seconds": [
@@ -1430,9 +1430,9 @@
     1767323863,
     1767329262
    ],
-   "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
-   "expected": 20
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 66,
+   "expected": 5
   },
   {
    "seconds": [
@@ -1451,18 +1451,18 @@
     1767515697,
     1767529866
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 300,
-   "expected": 70
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 78,
+   "expected": 23
   },
   {
    "seconds": [
     1767226971,
     1767238340
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 300,
-   "expected": 10
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 67,
+   "expected": 4
   },
   {
    "seconds": [
@@ -1478,16 +1478,16 @@
     1767407255
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 0,
-   "expected": 2
+   "first_commit_add_minutes": 60,
+   "expected": 10
   },
   {
    "seconds": [
     1767247807
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 600,
-   "expected": 0
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 265,
+   "expected": 4
   },
   {
    "seconds": [
@@ -1499,9 +1499,9 @@
     1767354699,
     1767373378
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 120,
-   "expected": 13
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1516,8 +1516,8 @@
     1767546871
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 600,
-   "expected": 90
+   "first_commit_add_minutes": 54,
+   "expected": 8
   },
   {
    "seconds": [
@@ -1533,9 +1533,9 @@
     1767407500,
     1767438740
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 154,
+   "expected": 28
   },
   {
    "seconds": [
@@ -1548,17 +1548,17 @@
     1767429929,
     1767443862
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 600,
-   "expected": 57
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
     1767250359
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 300,
-   "expected": 0
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 101,
+   "expected": 2
   },
   {
    "seconds": [
@@ -1576,9 +1576,9 @@
     1767511023,
     1767547787
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 600,
-   "expected": 114
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1589,9 +1589,9 @@
     1767371750,
     1767402542
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 120,
-   "expected": 12
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 36,
+   "expected": 7
   },
   {
    "seconds": [
@@ -1609,16 +1609,16 @@
     1767549920,
     1767555194
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 61
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 57,
+   "expected": 13
   },
   {
    "seconds": [
     1767280454
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 120,
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 8,
    "expected": 0
   },
   {
@@ -1629,8 +1629,8 @@
     1767376381
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
-   "expected": 7
+   "first_commit_add_minutes": 10,
+   "expected": 2
   },
   {
    "seconds": [
@@ -1644,9 +1644,9 @@
     1767464208,
     1767499493
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 120,
-   "expected": 19
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1658,9 +1658,9 @@
     1767436388,
     1767466088
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 300,
-   "expected": 35
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1673,8 +1673,8 @@
     1767364502
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "first_commit_add_minutes": 31,
+   "expected": 3
   },
   {
    "seconds": [
@@ -1682,9 +1682,9 @@
     1767293417,
     1767318509
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 120,
-   "expected": 6
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1695,9 +1695,9 @@
     1767316758,
     1767320594
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 120,
-   "expected": 10
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1707,8 +1707,8 @@
     1767358583
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 20
+   "first_commit_add_minutes": 35,
+   "expected": 2
   },
   {
    "seconds": [
@@ -1716,8 +1716,8 @@
     1767259575
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 20
+   "first_commit_add_minutes": 113,
+   "expected": 4
   },
   {
    "seconds": [
@@ -1730,9 +1730,9 @@
     1767439714,
     1767461260
    ],
-   "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
-   "expected": 35
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 80,
+   "expected": 10
   },
   {
    "seconds": [
@@ -1745,9 +1745,9 @@
     1767434213,
     1767444239
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 45,
-   "expected": 17
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1757,9 +1757,9 @@
     1767362327,
     1767366332
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 45,
-   "expected": 4
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 193,
+   "expected": 11
   },
   {
    "seconds": [
@@ -1768,7 +1768,7 @@
     1767289679
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 45,
+   "first_commit_add_minutes": 37,
    "expected": 2
   },
   {
@@ -1781,9 +1781,9 @@
     1767392124,
     1767407804
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 120,
-   "expected": 14
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 56,
+   "expected": 15
   },
   {
    "seconds": [
@@ -1796,16 +1796,16 @@
     1767289256,
     1767308085
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 300,
-   "expected": 27
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
     1767250374
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 22,
    "expected": 0
   },
   {
@@ -1813,9 +1813,9 @@
     1767271126,
     1767308508
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 45,
-   "expected": 2
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1832,8 +1832,8 @@
     1767471740
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
-   "expected": 19
+   "first_commit_add_minutes": 1,
+   "expected": 1
   },
   {
    "seconds": [
@@ -1847,8 +1847,8 @@
     1767458018
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 600,
-   "expected": 80
+   "first_commit_add_minutes": 59,
+   "expected": 8
   },
   {
    "seconds": [
@@ -1859,26 +1859,26 @@
     1767352915,
     1767373888
    ],
-   "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
-   "expected": 12
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 5,
+   "expected": 1
   },
   {
    "seconds": [
     1767264970,
     1767279613
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 10
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 38,
+   "expected": 1
   },
   {
    "seconds": [
     1767319012
    ],
-   "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 45,
-   "expected": 0
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 144,
+   "expected": 2
   },
   {
    "seconds": [
@@ -1886,9 +1886,9 @@
     1767276636,
     1767307690
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 30
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 172,
+   "expected": 9
   },
   {
    "seconds": [
@@ -1901,9 +1901,9 @@
     1767420348,
     1767455542
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 300,
-   "expected": 40
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 87,
+   "expected": 12
   },
   {
    "seconds": [
@@ -1922,9 +1922,9 @@
     1767586486,
     1767608754
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 600,
-   "expected": 140
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 224,
+   "expected": 45
   },
   {
    "seconds": [
@@ -1937,7 +1937,7 @@
     1767368781
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 45,
+   "first_commit_add_minutes": 46,
    "expected": 5
   },
   {
@@ -1949,9 +1949,9 @@
     1767348757,
     1767365351
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 300,
-   "expected": 30
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -1969,15 +1969,15 @@
     1767408482,
     1767432637
    ],
-   "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 0,
-   "expected": 1
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 124,
+   "expected": 22
   },
   {
    "seconds": [
     1767269912
    ],
-   "max_commit_diff_minutes": 240,
+   "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
    "expected": 0
   },
@@ -1995,9 +1995,9 @@
     1767419877,
     1767440257
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 101
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 174,
+   "expected": 30
   },
   {
    "seconds": [
@@ -2007,8 +2007,8 @@
     1767357850
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 0,
-   "expected": 1
+   "first_commit_add_minutes": 54,
+   "expected": 4
   },
   {
    "seconds": [
@@ -2021,9 +2021,9 @@
     1767318727,
     1767348714
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 8
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 119,
+   "expected": 15
   },
   {
    "seconds": [
@@ -2041,9 +2041,9 @@
     1767417968,
     1767454306
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 300,
-   "expected": 65
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 90,
+   "expected": 21
   },
   {
    "seconds": [
@@ -2054,9 +2054,9 @@
     1767397350,
     1767436234
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 300,
-   "expected": 30
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -2069,9 +2069,9 @@
     1767419836,
     1767426773
    ],
-   "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
-   "expected": 14
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 46,
+   "expected": 8
   },
   {
    "seconds": [
@@ -2088,9 +2088,9 @@
     1767407193,
     1767433210
    ],
-   "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
-   "expected": 46
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 77,
+   "expected": 16
   },
   {
    "seconds": [
@@ -2098,23 +2098,23 @@
     1767314458
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
-   "expected": 4
+   "first_commit_add_minutes": 14,
+   "expected": 0
   },
   {
    "seconds": [
     1767320956
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 120,
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
    "expected": 0
   },
   {
    "seconds": [
     1767302289
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 600,
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 29,
    "expected": 0
   },
   {
@@ -2129,8 +2129,8 @@
     1767501377
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "first_commit_add_minutes": 59,
+   "expected": 8
   },
   {
    "seconds": [
@@ -2149,9 +2149,9 @@
     1767517586,
     1767539922
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 300,
-   "expected": 70
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 8,
+   "expected": 2
   },
   {
    "seconds": [
@@ -2165,9 +2165,9 @@
     1767436757,
     1767456113
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 45,
-   "expected": 12
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -2186,8 +2186,8 @@
     1767542261
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 56
+   "first_commit_add_minutes": 43,
+   "expected": 9
   },
   {
    "seconds": [
@@ -2205,24 +2205,24 @@
     1767505771
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 95
+   "first_commit_add_minutes": 106,
+   "expected": 21
   },
   {
    "seconds": [
     1767319284
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 120,
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 5,
    "expected": 0
   },
   {
    "seconds": [
     1767245318
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 600,
-   "expected": 0
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 269,
+   "expected": 4
   },
   {
    "seconds": [
@@ -2238,8 +2238,8 @@
     1767402444
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 7
+   "first_commit_add_minutes": 88,
+   "expected": 12
   },
   {
    "seconds": [
@@ -2247,9 +2247,9 @@
     1767280906,
     1767310910
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 45,
-   "expected": 2
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -2266,9 +2266,9 @@
     1767497829,
     1767505002
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 45,
-   "expected": 15
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -2283,9 +2283,9 @@
     1767509957,
     1767536004
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 45,
-   "expected": 8
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 219,
+   "expected": 36
   },
   {
    "seconds": [
@@ -2299,9 +2299,9 @@
     1767392846,
     1767399652
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 300,
-   "expected": 28
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -2309,17 +2309,17 @@
     1767321928,
     1767333197
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 122,
+   "expected": 7
   },
   {
    "seconds": [
     1767280713
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 600,
-   "expected": 0
+   "first_commit_add_minutes": 49,
+   "expected": 1
   },
   {
    "seconds": [
@@ -2327,9 +2327,9 @@
     1767309600,
     1767322223
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 600,
-   "expected": 16
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -2337,8 +2337,8 @@
     1767333961,
     1767339125
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 0,
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
    "expected": 0
   },
   {
@@ -2347,9 +2347,9 @@
     1767275589,
     1767288715
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 120,
-   "expected": 6
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 1,
+   "expected": 0
   },
   {
    "seconds": [
@@ -2367,8 +2367,8 @@
     1767439220
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 8
+   "first_commit_add_minutes": 90,
+   "expected": 16
   },
   {
    "seconds": [
@@ -2380,9 +2380,9 @@
     1767294294,
     1767326886
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 45,
-   "expected": 8
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -2395,8 +2395,8 @@
     1767342765
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 0,
-   "expected": 1
+   "first_commit_add_minutes": 72,
+   "expected": 8
   },
   {
    "seconds": [
@@ -2406,8 +2406,8 @@
     1767359166
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 2
+   "first_commit_add_minutes": 93,
+   "expected": 5
   },
   {
    "seconds": [
@@ -2418,9 +2418,9 @@
     1767328074,
     1767350386
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 300,
-   "expected": 30
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -2435,9 +2435,9 @@
     1767429301,
     1767461466
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 42
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 59,
+   "expected": 10
   },
   {
    "seconds": [
@@ -2454,8 +2454,8 @@
     1767518449
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
-   "expected": 20
+   "first_commit_add_minutes": 2,
+   "expected": 1
   },
   {
    "seconds": [
@@ -2468,9 +2468,9 @@
     1767374278,
     1767380027
    ],
-   "max_commit_diff_minutes": 240,
+   "max_commit_diff_minutes": 0,
    "first_commit_add_minutes": 0,
-   "expected": 2
+   "expected": 0
   },
   {
    "seconds": [
@@ -2483,8 +2483,8 @@
     1767441182
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
-   "expected": 13
+   "first_commit_add_minutes": 17,
+   "expected": 4
   },
   {
    "seconds": [
@@ -2501,8 +2501,8 @@
     1767470614
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 102
+   "first_commit_add_minutes": 112,
+   "expected": 21
   },
   {
    "seconds": [
@@ -2517,9 +2517,9 @@
     1767507451,
     1767545855
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 120,
-   "expected": 20
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 29,
+   "expected": 6
   },
   {
    "seconds": [
@@ -2538,9 +2538,9 @@
     1767570730,
     1767597431
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 45,
-   "expected": 15
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
   },
   {
    "seconds": [
@@ -2556,8 +2556,8 @@
     1767492277
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 91
+   "first_commit_add_minutes": 98,
+   "expected": 15
   },
   {
    "seconds": [
@@ -2567,9 +2567,9 @@
     1767337700,
     1767375977
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 128,
+   "expected": 9
   },
   {
    "seconds": [
@@ -2578,17 +2578,17 @@
     1767266841
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 30
+   "first_commit_add_minutes": 98,
+   "expected": 5
   },
   {
    "seconds": [
     1767303209,
     1767318905
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 120,
-   "expected": 4
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 54,
+   "expected": 5
   },
   {
    "seconds": [
@@ -2601,9 +2601,9 @@
     1767365079,
     1767368302
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 120,
-   "expected": 16
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 22,
+   "expected": 12
   },
   {
    "seconds": [
@@ -2613,15 +2613,15 @@
     1767370030
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "first_commit_add_minutes": 28,
+   "expected": 2
   },
   {
    "seconds": [
     1767318238
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 300,
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 7,
    "expected": 0
   },
   {
@@ -2633,9 +2633,9 @@
     1767357089,
     1767389243
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 45,
-   "expected": 5
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 186,
+   "expected": 19
   },
   {
    "seconds": [
@@ -2646,9 +2646,9 @@
     1767317999,
     1767331811
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 22
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 52,
+   "expected": 5
   },
   {
    "seconds": [
@@ -2656,9 +2656,9 @@
     1767322547,
     1767351840
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
-   "expected": 15
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 57,
+   "expected": 3
   },
   {
    "seconds": [
@@ -2673,9 +2673,9 @@
     1767343283,
     1767345179
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 72
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 158,
+   "expected": 21
   },
   {
    "seconds": [
@@ -2683,8 +2683,8 @@
     1767275184
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 2
+   "first_commit_add_minutes": 80,
+   "expected": 3
   },
   {
    "seconds": [
@@ -2700,8 +2700,8 @@
     1767445467
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
-   "expected": 19
+   "first_commit_add_minutes": 20,
+   "expected": 4
   },
   {
    "seconds": [
@@ -2719,7 +2719,7 @@
     1767466805
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 45,
+   "first_commit_add_minutes": 46,
    "expected": 9
   },
   {
@@ -2727,8 +2727,8 @@
     1767234897
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 600,
-   "expected": 0
+   "first_commit_add_minutes": 52,
+   "expected": 1
   },
   {
    "seconds": [
@@ -2736,9 +2736,9 @@
     1767272843,
     1767283712
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 15,
+   "expected": 1
   },
   {
    "seconds": [
@@ -2748,9 +2748,9 @@
     1767315585,
     1767334352
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 600,
-   "expected": 50
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 294,
+   "expected": 25
   },
   {
    "seconds": [
@@ -2760,7 +2760,7 @@
     1767349566
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 45,
+   "first_commit_add_minutes": 43,
    "expected": 3
   },
   {
@@ -2771,9 +2771,9 @@
     1767365313,
     1767381946
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 14,
+   "expected": 1
   },
   {
    "seconds": [
@@ -2783,9 +2783,9 @@
     1767359523,
     1767377503
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 45,
-   "expected": 4
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 192,
+   "expected": 15
   },
   {
    "seconds": [
@@ -2804,8 +2804,8 @@
     1767542609
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 0,
-   "expected": 1
+   "first_commit_add_minutes": 24,
+   "expected": 6
   },
   {
    "seconds": [
@@ -2820,17 +2820,17 @@
     1767409689
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
-   "expected": 17
+   "first_commit_add_minutes": 6,
+   "expected": 2
   },
   {
    "seconds": [
     1767284257,
     1767308872
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 120,
-   "expected": 4
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 4,
+   "expected": 0
   },
   {
    "seconds": [
@@ -2848,8 +2848,8 @@
     1767478235
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 84
+   "first_commit_add_minutes": 110,
+   "expected": 19
   },
   {
    "seconds": [
@@ -2857,16 +2857,16 @@
     1767244041,
     1767275950
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 2
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 142,
+   "expected": 7
   },
   {
    "seconds": [
     1767232168
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 3,
    "expected": 0
   },
   {
@@ -2881,8 +2881,8 @@
     1767362897
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 0,
-   "expected": 2
+   "first_commit_add_minutes": 59,
+   "expected": 8
   },
   {
    "seconds": [
@@ -2900,8 +2900,8 @@
     1767426935
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
-   "expected": 19
+   "first_commit_add_minutes": 3,
+   "expected": 1
   },
   {
    "seconds": [
@@ -2910,9 +2910,9 @@
     1767352892,
     1767358158
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 45,
-   "expected": 3
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -2927,8 +2927,8 @@
     1767387142
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
-   "expected": 15
+   "first_commit_add_minutes": 17,
+   "expected": 3
   },
   {
    "seconds": [
@@ -2940,9 +2940,9 @@
     1767377180,
     1767414001
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 600,
-   "expected": 70
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 173,
+   "expected": 20
   },
   {
    "seconds": [
@@ -2959,9 +2959,9 @@
     1767492419,
     1767520812
    ],
-   "max_commit_diff_minutes": 240,
-   "first_commit_add_minutes": 300,
-   "expected": 56
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -2975,8 +2975,8 @@
     1767455483
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 600,
-   "expected": 71
+   "first_commit_add_minutes": 48,
+   "expected": 7
   },
   {
    "seconds": [
@@ -2995,9 +2995,9 @@
     1767480156,
     1767497015
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 45,
-   "expected": 11
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 21,
+   "expected": 5
   },
   {
    "seconds": [
@@ -3012,16 +3012,16 @@
     1767384167,
     1767418942
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 45,
-   "expected": 8
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 21,
+   "expected": 4
   },
   {
    "seconds": [
     1767233954
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 300,
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 8,
    "expected": 0
   },
   {
@@ -3039,9 +3039,9 @@
     1767430274,
     1767459058
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 45,
-   "expected": 9
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 19,
+   "expected": 4
   },
   {
    "seconds": [
@@ -3053,9 +3053,9 @@
     1767454059,
     1767492979
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 120,
-   "expected": 14
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -3066,8 +3066,8 @@
     1767317686
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 4
+   "first_commit_add_minutes": 80,
+   "expected": 7
   },
   {
    "seconds": [
@@ -3086,9 +3086,9 @@
     1767468843,
     1767481443
    ],
-   "max_commit_diff_minutes": 1,
-   "first_commit_add_minutes": 300,
-   "expected": 70
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 111,
+   "expected": 31
   },
   {
    "seconds": [
@@ -3102,9 +3102,9 @@
     1767410956,
     1767411003
    ],
-   "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
-   "expected": 14
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 21,
+   "expected": 11
   },
   {
    "seconds": [
@@ -3115,8 +3115,8 @@
     1767373390
    ],
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 600,
-   "expected": 50
+   "first_commit_add_minutes": 58,
+   "expected": 5
   },
   {
    "seconds": [
@@ -3128,9 +3128,9 @@
     1767415731,
     1767455648
    ],
-   "max_commit_diff_minutes": 0,
-   "first_commit_add_minutes": 300,
-   "expected": 35
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
   },
   {
    "seconds": [
@@ -3147,9 +3147,9 @@
     1767518692,
     1767555520
    ],
-   "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 0,
-   "expected": 0
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 79,
+   "expected": 17
   },
   {
    "seconds": [
@@ -3166,8 +3166,8 @@
     1767539332
    ],
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 45,
-   "expected": 9
+   "first_commit_add_minutes": 94,
+   "expected": 18
   },
   {
    "seconds": [
@@ -3221,7 +3221,7 @@
     1767225600,
     1767227400
    ],
-   "max_commit_diff_minutes": 120,
+   "max_commit_diff_minutes": 300,
    "first_commit_add_minutes": 300,
    "expected": 6
   },
@@ -3240,7 +3240,7 @@
    ],
    "max_commit_diff_minutes": 120,
    "first_commit_add_minutes": 120,
-   "expected": 0
+   "expected": 2
   },
   {
    "seconds": [],
@@ -3254,7 +3254,7 @@
     1767312000,
     1767398400
    ],
-   "max_commit_diff_minutes": 60,
+   "max_commit_diff_minutes": 150,
    "first_commit_add_minutes": 150,
    "expected": 8
   }
@@ -3358,30 +3358,30 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 53,
    "expected": {
     "unknown": {
      "name": "Name-12",
-     "hours": 4,
+     "hours": 2,
      "commits": 2
     },
     "c@x.com": {
      "name": "Name-1",
-     "hours": 6,
+     "hours": 3,
      "commits": 3
-    },
-    "b@x.com": {
-     "name": "Name-0",
-     "hours": 9,
-     "commits": 5
     },
     "a@x.com": {
      "name": "Name-3",
-     "hours": 10,
+     "hours": 4,
+     "commits": 5
+    },
+    "b@x.com": {
+     "name": "Name-0",
+     "hours": 5,
      "commits": 5
     },
     "total": {
-     "hours": 29,
+     "hours": 14,
      "commits": 15
     }
    }
@@ -3436,12 +3436,17 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 4,
    "expected": {
     "unknown": {
      "name": "Name-0",
      "hours": 0,
      "commits": 1
+    },
+    "a@x.com": {
+     "name": "Name-1",
+     "hours": 0,
+     "commits": 4
     },
     "c@x.com": {
      "name": "Name-3",
@@ -3453,13 +3458,8 @@
      "hours": 0,
      "commits": 1
     },
-    "a@x.com": {
-     "name": "Name-1",
-     "hours": 8,
-     "commits": 4
-    },
     "total": {
-     "hours": 8,
+     "hours": 0,
      "commits": 7
     }
    }
@@ -3502,8 +3502,13 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 11,
    "expected": {
+    "a@x.com": {
+     "name": "Name-0",
+     "hours": 0,
+     "commits": 2
+    },
     "c@x.com": {
      "name": "Name-1",
      "hours": 0,
@@ -3519,13 +3524,8 @@
      "hours": 0,
      "commits": 1
     },
-    "a@x.com": {
-     "name": "Name-0",
-     "hours": 4,
-     "commits": 2
-    },
     "total": {
-     "hours": 4,
+     "hours": 0,
      "commits": 5
     }
    }
@@ -3547,20 +3547,20 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 53,
    "expected": {
     "unknown": {
      "name": "Name-0",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "dup@x.com": {
      "name": "Name-1",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "total": {
-     "hours": 0,
+     "hours": 2,
      "commits": 2
     }
    }
@@ -3645,30 +3645,30 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 53,
    "expected": {
     "c@x.com": {
      "name": "Name-0",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "unknown": {
      "name": "Name-2",
-     "hours": 10,
+     "hours": 2,
      "commits": 2
-    },
-    "b@x.com": {
-     "name": "Name-5",
-     "hours": 16,
-     "commits": 4
     },
     "a@x.com": {
      "name": "Name-1",
-     "hours": 25,
+     "hours": 4,
      "commits": 5
     },
+    "b@x.com": {
+     "name": "Name-5",
+     "hours": 4,
+     "commits": 4
+    },
     "total": {
-     "hours": 51,
+     "hours": 11,
      "commits": 12
     }
    }
@@ -3705,20 +3705,20 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 8,
    "expected": {
     "a@x.com": {
      "name": "Name-0",
-     "hours": 4,
+     "hours": 0,
      "commits": 2
     },
     "c@x.com": {
      "name": "Name-2",
-     "hours": 4,
+     "hours": 0,
      "commits": 2
     },
     "total": {
-     "hours": 8,
+     "hours": 0,
      "commits": 4
     }
    }
@@ -3734,15 +3734,15 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 44,
    "expected": {
     "a@x.com": {
      "name": "Name-0",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "total": {
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     }
    }
@@ -3860,35 +3860,35 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 92,
    "expected": {
     "dup@x.com": {
      "name": "Name-5",
-     "hours": 0,
+     "hours": 2,
      "commits": 1
-    },
-    "a@x.com": {
-     "name": "Name-7",
-     "hours": 13,
-     "commits": 6
     },
     "c@x.com": {
      "name": "Name-0",
-     "hours": 15,
+     "hours": 5,
      "commits": 3
     },
     "unknown": {
      "name": "Name-2",
-     "hours": 15,
+     "hours": 5,
      "commits": 3
+    },
+    "a@x.com": {
+     "name": "Name-7",
+     "hours": 6,
+     "commits": 6
     },
     "b@x.com": {
      "name": "Name-1",
-     "hours": 22,
+     "hours": 8,
      "commits": 5
     },
     "total": {
-     "hours": 65,
+     "hours": 26,
      "commits": 18
     }
    }
@@ -3922,25 +3922,25 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 109,
    "expected": {
     "c@x.com": {
      "name": "Name-2",
-     "hours": 0,
+     "hours": 2,
      "commits": 1
     },
     "a@x.com": {
      "name": "Name-3",
-     "hours": 0,
+     "hours": 2,
      "commits": 1
     },
     "unknown": {
      "name": "Name-0",
-     "hours": 10,
+     "hours": 4,
      "commits": 2
     },
     "total": {
-     "hours": 10,
+     "hours": 8,
      "commits": 4
     }
    }
@@ -4004,30 +4004,30 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 4,
    "expected": {
+    "unknown": {
+     "name": "Name-0",
+     "hours": 0,
+     "commits": 2
+    },
+    "dup@x.com": {
+     "name": "Name-1",
+     "hours": 0,
+     "commits": 2
+    },
+    "c@x.com": {
+     "name": "Name-4",
+     "hours": 0,
+     "commits": 4
+    },
     "b@x.com": {
      "name": "Name-6",
      "hours": 0,
      "commits": 1
     },
-    "dup@x.com": {
-     "name": "Name-1",
-     "hours": 2,
-     "commits": 2
-    },
-    "unknown": {
-     "name": "Name-0",
-     "hours": 4,
-     "commits": 2
-    },
-    "c@x.com": {
-     "name": "Name-4",
-     "hours": 8,
-     "commits": 4
-    },
     "total": {
-     "hours": 14,
+     "hours": 0,
      "commits": 9
     }
    }
@@ -4085,25 +4085,25 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 20,
    "expected": {
     "a@x.com": {
      "name": "Name-0",
-     "hours": 4,
+     "hours": 1,
      "commits": 2
     },
     "b@x.com": {
      "name": "Name-1",
-     "hours": 6,
+     "hours": 1,
      "commits": 3
     },
     "c@x.com": {
      "name": "Name-2",
-     "hours": 6,
+     "hours": 1,
      "commits": 3
     },
     "total": {
-     "hours": 16,
+     "hours": 3,
      "commits": 8
     }
    }
@@ -4125,7 +4125,7 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 10,
    "expected": {
     "b@x.com": {
      "name": "Name-0",
@@ -4268,35 +4268,35 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 31,
    "expected": {
     "b@x.com": {
      "name": "Name-8",
-     "hours": 10,
+     "hours": 1,
      "commits": 3
     },
     "a@x.com": {
      "name": "Name-17",
-     "hours": 10,
+     "hours": 1,
      "commits": 2
     },
     "c@x.com": {
      "name": "Name-3",
-     "hours": 15,
+     "hours": 2,
      "commits": 3
     },
     "dup@x.com": {
      "name": "Name-0",
-     "hours": 16,
+     "hours": 3,
      "commits": 5
     },
     "unknown": {
      "name": "Name-1",
-     "hours": 31,
+     "hours": 4,
      "commits": 7
     },
     "total": {
-     "hours": 82,
+     "hours": 11,
      "commits": 20
     }
    }
@@ -4339,25 +4339,25 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 32,
    "expected": {
     "unknown": {
      "name": "Name-0",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "a@x.com": {
      "name": "Name-1",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "b@x.com": {
      "name": "Name-2",
-     "hours": 15,
+     "hours": 2,
      "commits": 3
     },
     "total": {
-     "hours": 15,
+     "hours": 4,
      "commits": 5
     }
    }
@@ -4481,35 +4481,35 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 35,
    "expected": {
     "dup@x.com": {
      "name": "Name-9",
-     "hours": 10,
+     "hours": 1,
      "commits": 2
-    },
-    "a@x.com": {
-     "name": "Name-1",
-     "hours": 15,
-     "commits": 3
     },
     "unknown": {
      "name": "Name-0",
-     "hours": 20,
+     "hours": 2,
      "commits": 4
     },
-    "b@x.com": {
-     "name": "Name-3",
-     "hours": 20,
-     "commits": 5
+    "a@x.com": {
+     "name": "Name-1",
+     "hours": 2,
+     "commits": 3
     },
     "c@x.com": {
      "name": "Name-2",
-     "hours": 25,
+     "hours": 3,
+     "commits": 5
+    },
+    "b@x.com": {
+     "name": "Name-3",
+     "hours": 3,
      "commits": 5
     },
     "total": {
-     "hours": 90,
+     "hours": 11,
      "commits": 19
     }
    }
@@ -4618,25 +4618,25 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 27,
    "expected": {
+    "a@x.com": {
+     "name": "Name-2",
+     "hours": 2,
+     "commits": 6
+    },
     "c@x.com": {
      "name": "Name-3",
-     "hours": 8,
+     "hours": 2,
      "commits": 4
     },
     "b@x.com": {
      "name": "Name-0",
-     "hours": 10,
-     "commits": 6
-    },
-    "a@x.com": {
-     "name": "Name-2",
-     "hours": 10,
+     "hours": 3,
      "commits": 6
     },
     "total": {
-     "hours": 28,
+     "hours": 7,
      "commits": 16
     }
    }
@@ -4745,30 +4745,30 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 15,
    "expected": {
+    "a@x.com": {
+     "name": "Name-1",
+     "hours": 1,
+     "commits": 4
+    },
     "c@x.com": {
      "name": "Name-5",
-     "hours": 6,
+     "hours": 1,
      "commits": 3
     },
     "unknown": {
      "name": "Name-6",
-     "hours": 6,
+     "hours": 1,
      "commits": 4
     },
     "b@x.com": {
      "name": "Name-0",
-     "hours": 8,
+     "hours": 2,
      "commits": 5
     },
-    "a@x.com": {
-     "name": "Name-1",
-     "hours": 8,
-     "commits": 4
-    },
     "total": {
-     "hours": 28,
+     "hours": 5,
      "commits": 16
     }
    }
@@ -4859,30 +4859,30 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 115,
    "expected": {
     "unknown": {
      "name": "Name-0",
-     "hours": 12,
+     "hours": 6,
      "commits": 4
-    },
-    "a@x.com": {
-     "name": "Name-6",
-     "hours": 12,
-     "commits": 3
     },
     "c@x.com": {
      "name": "Name-2",
-     "hours": 15,
+     "hours": 6,
      "commits": 3
     },
     "b@x.com": {
      "name": "Name-4",
-     "hours": 15,
+     "hours": 6,
+     "commits": 3
+    },
+    "a@x.com": {
+     "name": "Name-6",
+     "hours": 6,
      "commits": 3
     },
     "total": {
-     "hours": 54,
+     "hours": 24,
      "commits": 13
     }
    }
@@ -5000,35 +5000,35 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 55,
    "expected": {
     "c@x.com": {
      "name": "Name-6",
-     "hours": 10,
+     "hours": 2,
      "commits": 2
     },
     "b@x.com": {
      "name": "Name-7",
-     "hours": 10,
+     "hours": 2,
      "commits": 2
     },
     "a@x.com": {
      "name": "Name-0",
-     "hours": 20,
+     "hours": 4,
      "commits": 4
     },
     "unknown": {
      "name": "Name-2",
-     "hours": 20,
+     "hours": 4,
      "commits": 4
     },
     "dup@x.com": {
      "name": "Name-1",
-     "hours": 21,
+     "hours": 5,
      "commits": 6
     },
     "total": {
-     "hours": 81,
+     "hours": 17,
      "commits": 18
     }
    }
@@ -5116,35 +5116,35 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 54,
    "expected": {
-    "unknown": {
-     "name": "Name-2",
-     "hours": 6,
-     "commits": 2
-    },
     "b@x.com": {
      "name": "Name-0",
-     "hours": 10,
+     "hours": 2,
      "commits": 2
     },
     "c@x.com": {
      "name": "Name-1",
-     "hours": 10,
+     "hours": 2,
+     "commits": 2
+    },
+    "unknown": {
+     "name": "Name-2",
+     "hours": 2,
      "commits": 2
     },
     "dup@x.com": {
      "name": "Name-3",
-     "hours": 15,
+     "hours": 3,
      "commits": 3
     },
     "a@x.com": {
      "name": "Name-6",
-     "hours": 20,
+     "hours": 4,
      "commits": 4
     },
     "total": {
-     "hours": 61,
+     "hours": 13,
      "commits": 13
     }
    }
@@ -5211,8 +5211,13 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 6,
    "expected": {
+    "b@x.com": {
+     "name": "Name-0",
+     "hours": 0,
+     "commits": 2
+    },
     "c@x.com": {
      "name": "Name-6",
      "hours": 0,
@@ -5223,18 +5228,13 @@
      "hours": 0,
      "commits": 1
     },
-    "b@x.com": {
-     "name": "Name-0",
-     "hours": 4,
-     "commits": 2
-    },
     "a@x.com": {
      "name": "Name-2",
-     "hours": 8,
+     "hours": 2,
      "commits": 5
     },
     "total": {
-     "hours": 12,
+     "hours": 2,
      "commits": 9
     }
    }
@@ -5334,35 +5334,35 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 115,
    "expected": {
     "a@x.com": {
      "name": "Name-8",
-     "hours": 10,
+     "hours": 4,
      "commits": 2
     },
     "c@x.com": {
      "name": "Name-0",
-     "hours": 11,
+     "hours": 5,
      "commits": 3
     },
     "b@x.com": {
      "name": "Name-4",
-     "hours": 11,
+     "hours": 5,
      "commits": 3
     },
     "unknown": {
      "name": "Name-3",
-     "hours": 15,
+     "hours": 6,
      "commits": 3
     },
     "dup@x.com": {
      "name": "Name-2",
-     "hours": 20,
+     "hours": 8,
      "commits": 4
     },
     "total": {
-     "hours": 67,
+     "hours": 28,
      "commits": 15
     }
    }
@@ -5423,30 +5423,30 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 10,
    "expected": {
+    "a@x.com": {
+     "name": "Name-1",
+     "hours": 0,
+     "commits": 2
+    },
+    "unknown": {
+     "name": "Name-4",
+     "hours": 0,
+     "commits": 2
+    },
     "b@x.com": {
      "name": "Name-5",
      "hours": 0,
      "commits": 1
     },
-    "a@x.com": {
-     "name": "Name-1",
-     "hours": 4,
-     "commits": 2
-    },
-    "unknown": {
-     "name": "Name-4",
-     "hours": 4,
-     "commits": 2
-    },
     "c@x.com": {
      "name": "Name-0",
-     "hours": 6,
+     "hours": 1,
      "commits": 3
     },
     "total": {
-     "hours": 14,
+     "hours": 1,
      "commits": 8
     }
    }
@@ -5519,25 +5519,25 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 18,
    "expected": {
     "b@x.com": {
      "name": "Name-0",
-     "hours": 4,
+     "hours": 1,
      "commits": 2
-    },
-    "c@x.com": {
-     "name": "Name-3",
-     "hours": 6,
-     "commits": 4
     },
     "a@x.com": {
      "name": "Name-1",
-     "hours": 8,
+     "hours": 1,
+     "commits": 4
+    },
+    "c@x.com": {
+     "name": "Name-3",
+     "hours": 1,
      "commits": 4
     },
     "total": {
-     "hours": 18,
+     "hours": 3,
      "commits": 10
     }
    }
@@ -5649,35 +5649,35 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 9,
    "expected": {
     "dup@x.com": {
      "name": "Name-1",
      "hours": 0,
      "commits": 1
     },
-    "b@x.com": {
-     "name": "Name-8",
-     "hours": 4,
-     "commits": 3
-    },
     "unknown": {
      "name": "Name-7",
-     "hours": 6,
+     "hours": 0,
      "commits": 3
     },
     "c@x.com": {
      "name": "Name-0",
-     "hours": 10,
+     "hours": 1,
      "commits": 5
     },
     "a@x.com": {
      "name": "Name-2",
-     "hours": 10,
+     "hours": 1,
      "commits": 5
     },
+    "b@x.com": {
+     "name": "Name-8",
+     "hours": 1,
+     "commits": 3
+    },
     "total": {
-     "hours": 30,
+     "hours": 3,
      "commits": 17
     }
    }
@@ -5711,7 +5711,7 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 28,
    "expected": {
     "unknown": {
      "name": "Name-0",
@@ -5725,11 +5725,11 @@
     },
     "b@x.com": {
      "name": "Name-1",
-     "hours": 4,
+     "hours": 1,
      "commits": 2
     },
     "total": {
-     "hours": 4,
+     "hours": 1,
      "commits": 4
     }
    }
@@ -5811,30 +5811,30 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 45,
    "expected": {
-    "b@x.com": {
-     "name": "Name-2",
-     "hours": 10,
-     "commits": 2
-    },
-    "unknown": {
-     "name": "Name-0",
-     "hours": 11,
-     "commits": 4
-    },
     "a@x.com": {
      "name": "Name-1",
-     "hours": 11,
+     "hours": 2,
      "commits": 3
+    },
+    "b@x.com": {
+     "name": "Name-2",
+     "hours": 2,
+     "commits": 2
     },
     "c@x.com": {
      "name": "Name-3",
-     "hours": 15,
+     "hours": 2,
      "commits": 3
     },
+    "unknown": {
+     "name": "Name-0",
+     "hours": 3,
+     "commits": 4
+    },
     "total": {
-     "hours": 47,
+     "hours": 9,
      "commits": 12
     }
    }
@@ -5898,30 +5898,30 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 115,
    "expected": {
     "dup@x.com": {
      "name": "Name-7",
-     "hours": 0,
+     "hours": 2,
      "commits": 1
     },
     "c@x.com": {
      "name": "Name-0",
-     "hours": 10,
+     "hours": 4,
      "commits": 2
     },
     "b@x.com": {
      "name": "Name-3",
-     "hours": 10,
+     "hours": 4,
      "commits": 2
     },
     "unknown": {
      "name": "Name-1",
-     "hours": 11,
+     "hours": 5,
      "commits": 4
     },
     "total": {
-     "hours": 31,
+     "hours": 15,
      "commits": 9
     }
    }
@@ -5961,25 +5961,25 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 34,
    "expected": {
     "dup@x.com": {
      "name": "Name-0",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "b@x.com": {
      "name": "Name-1",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "c@x.com": {
      "name": "Name-2",
-     "hours": 6,
+     "hours": 2,
      "commits": 3
     },
     "total": {
-     "hours": 6,
+     "hours": 4,
      "commits": 5
     }
    }
@@ -6040,30 +6040,30 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 42,
    "expected": {
     "b@x.com": {
      "name": "Name-2",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "c@x.com": {
      "name": "Name-6",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "a@x.com": {
      "name": "Name-0",
-     "hours": 15,
+     "hours": 2,
      "commits": 3
     },
     "unknown": {
      "name": "Name-1",
-     "hours": 15,
+     "hours": 2,
      "commits": 3
     },
     "total": {
-     "hours": 30,
+     "hours": 6,
      "commits": 8
     }
    }
@@ -6115,30 +6115,30 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 43,
    "expected": {
     "c@x.com": {
      "name": "Name-2",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "b@x.com": {
      "name": "Name-4",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "dup@x.com": {
      "name": "Name-6",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "a@x.com": {
      "name": "Name-0",
-     "hours": 16,
+     "hours": 3,
      "commits": 4
     },
     "total": {
-     "hours": 16,
+     "hours": 6,
      "commits": 7
     }
    }
@@ -6193,30 +6193,30 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 49,
    "expected": {
     "c@x.com": {
      "name": "Name-0",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "unknown": {
      "name": "Name-1",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "b@x.com": {
      "name": "Name-3",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "a@x.com": {
      "name": "Name-2",
-     "hours": 16,
+     "hours": 3,
      "commits": 4
     },
     "total": {
-     "hours": 16,
+     "hours": 6,
      "commits": 7
     }
    }
@@ -6301,30 +6301,30 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 45,
    "expected": {
     "b@x.com": {
      "name": "Name-3",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "unknown": {
      "name": "Name-8",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "c@x.com": {
      "name": "Name-0",
-     "hours": 25,
+     "hours": 4,
      "commits": 5
     },
     "a@x.com": {
      "name": "Name-1",
-     "hours": 25,
+     "hours": 4,
      "commits": 5
     },
     "total": {
-     "hours": 50,
+     "hours": 10,
      "commits": 12
     }
    }
@@ -6400,35 +6400,35 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 93,
    "expected": {
     "unknown": {
      "name": "Name-0",
-     "hours": 0,
+     "hours": 2,
      "commits": 1
     },
     "c@x.com": {
      "name": "Name-1",
-     "hours": 0,
+     "hours": 2,
      "commits": 1
     },
     "a@x.com": {
      "name": "Name-9",
-     "hours": 0,
+     "hours": 2,
      "commits": 1
     },
     "dup@x.com": {
      "name": "Name-4",
-     "hours": 7,
+     "hours": 4,
      "commits": 4
     },
     "b@x.com": {
      "name": "Name-2",
-     "hours": 16,
+     "hours": 5,
      "commits": 4
     },
     "total": {
-     "hours": 23,
+     "hours": 15,
      "commits": 11
     }
    }
@@ -6552,35 +6552,35 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 111,
    "expected": {
     "c@x.com": {
      "name": "Name-1",
-     "hours": 10,
+     "hours": 4,
      "commits": 2
     },
     "unknown": {
      "name": "Name-3",
-     "hours": 12,
+     "hours": 5,
      "commits": 3
     },
     "dup@x.com": {
      "name": "Name-0",
-     "hours": 15,
+     "hours": 6,
      "commits": 5
     },
     "a@x.com": {
      "name": "Name-5",
-     "hours": 15,
+     "hours": 6,
      "commits": 3
     },
     "b@x.com": {
      "name": "Name-8",
-     "hours": 16,
+     "hours": 7,
      "commits": 6
     },
     "total": {
-     "hours": 68,
+     "hours": 28,
      "commits": 19
     }
    }
@@ -6647,30 +6647,30 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 119,
    "expected": {
     "b@x.com": {
      "name": "Name-1",
-     "hours": 0,
+     "hours": 2,
      "commits": 1
     },
     "c@x.com": {
      "name": "Name-0",
-     "hours": 10,
+     "hours": 4,
      "commits": 2
     },
     "unknown": {
      "name": "Name-3",
-     "hours": 10,
+     "hours": 4,
      "commits": 2
     },
     "a@x.com": {
      "name": "Name-5",
-     "hours": 20,
+     "hours": 8,
      "commits": 4
     },
     "total": {
-     "hours": 40,
+     "hours": 18,
      "commits": 9
     }
    }
@@ -6710,30 +6710,30 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 120,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 53,
    "expected": {
     "c@x.com": {
      "name": "Name-1",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "b@x.com": {
      "name": "Name-2",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "a@x.com": {
      "name": "Name-3",
-     "hours": 0,
+     "hours": 1,
      "commits": 1
     },
     "dup@x.com": {
      "name": "Name-0",
-     "hours": 4,
+     "hours": 2,
      "commits": 2
     },
     "total": {
-     "hours": 4,
+     "hours": 5,
      "commits": 5
     }
    }
@@ -6776,25 +6776,25 @@
     "": "empty@x.com"
    },
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 30,
    "expected": {
-    "c@x.com": {
-     "name": "Name-4",
-     "hours": 0,
-     "commits": 1
-    },
     "a@x.com": {
      "name": "Name-0",
-     "hours": 10,
+     "hours": 1,
      "commits": 2
     },
     "unknown": {
      "name": "Name-2",
-     "hours": 10,
+     "hours": 1,
      "commits": 2
     },
+    "c@x.com": {
+     "name": "Name-4",
+     "hours": 1,
+     "commits": 1
+    },
     "total": {
-     "hours": 20,
+     "hours": 3,
      "commits": 5
     }
    }
@@ -6870,30 +6870,30 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 300,
+   "first_commit_add_minutes": 55,
    "expected": {
     "b@x.com": {
      "name": "Name-1",
-     "hours": 10,
+     "hours": 2,
      "commits": 2
     },
     "c@x.com": {
      "name": "Name-0",
-     "hours": 15,
+     "hours": 3,
      "commits": 3
     },
     "dup@x.com": {
      "name": "Name-2",
-     "hours": 15,
+     "hours": 3,
      "commits": 3
     },
     "a@x.com": {
      "name": "Name-4",
-     "hours": 15,
+     "hours": 3,
      "commits": 3
     },
     "total": {
-     "hours": 55,
+     "hours": 11,
      "commits": 11
     }
    }
@@ -7011,35 +7011,35 @@
    ],
    "email_aliases": {},
    "max_commit_diff_minutes": 60,
-   "first_commit_add_minutes": 120,
+   "first_commit_add_minutes": 6,
    "expected": {
+    "unknown": {
+     "name": "Name-0",
+     "hours": 0,
+     "commits": 2
+    },
     "dup@x.com": {
      "name": "Name-2",
      "hours": 0,
      "commits": 1
     },
-    "unknown": {
-     "name": "Name-0",
-     "hours": 4,
-     "commits": 2
-    },
     "c@x.com": {
      "name": "Name-6",
-     "hours": 6,
+     "hours": 0,
      "commits": 3
-    },
-    "a@x.com": {
-     "name": "Name-3",
-     "hours": 7,
-     "commits": 5
     },
     "b@x.com": {
      "name": "Name-1",
-     "hours": 13,
+     "hours": 1,
      "commits": 7
     },
+    "a@x.com": {
+     "name": "Name-3",
+     "hours": 1,
+     "commits": 5
+    },
     "total": {
-     "hours": 30,
+     "hours": 2,
      "commits": 18
     }
    }

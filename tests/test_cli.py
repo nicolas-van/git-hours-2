@@ -57,13 +57,13 @@ def test_end_to_end_json_output(make_repo: MakeRepo, capsys: pytest.CaptureFixtu
     assert cli.main(["-p", str(repo.path)]) == 0
     parsed = json.loads(capsys.readouterr().out)
     assert parsed == {
-        # hours ascending inside "authors": Bob (single commit, 0h) before
-        # Alice (10->11 same session: 1 h gap + 2 h credit = 3 h) (§6).
+        # hours ascending inside "authors": Bob (lone commit, one credited
+        # 2 h session) before Alice (10->11 same session: 1 h gap + 2 h = 3 h).
         "authors": {
-            "bob@example.com": {"name": "Bob", "hours": 0, "commits": 1},
+            "bob@example.com": {"name": "Bob", "hours": 2, "commits": 1},
             "alice@example.com": {"name": "Alice", "hours": 3, "commits": 2},
         },
-        "total": {"hours": 3, "commits": 3},
+        "total": {"hours": 5, "commits": 3},
     }
 
 
@@ -104,10 +104,10 @@ def test_end_to_end_branch_merge_and_alias_options(
     # main2's alt@x.com author is aliased to main@x.com.
     assert parsed == {
         "authors": {
-            "main@x.com": {"name": "Alt", "hours": 0, "commits": 1},
+            "main@x.com": {"name": "Alt", "hours": 2, "commits": 1},
             "alice@example.com": {"name": "Alice", "hours": 3, "commits": 2},
         },
-        "total": {"hours": 3, "commits": 3},
+        "total": {"hours": 5, "commits": 3},
     }
 
 
@@ -153,6 +153,8 @@ def test_invalid_since_is_a_usage_error(capsys: pytest.CaptureFixture[str]) -> N
         ["-e", "=main@example.com"],
         ["-e", "other@example.com="],
         ["--unknown-flag"],
+        ["-a", "300"],
+        ["--first-commit-add", "121", "--max-commit-diff", "120"],
     ],
 )
 def test_usage_errors_exit_two(argv: Sequence[str], capsys: pytest.CaptureFixture[str]) -> None:
@@ -163,6 +165,25 @@ def test_usage_errors_exit_two(argv: Sequence[str], capsys: pytest.CaptureFixtur
     envelope: dict[str, dict[str, str]] = json.loads(capsys.readouterr().err)
     assert envelope["error"]["type"] == "UsageError"
     assert envelope["error"]["message"]
+
+
+def test_credit_may_equal_threshold_but_not_exceed(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    captured: dict[str, Options] = {}
+
+    def fake_analyze(options: Options) -> str:
+        captured["options"] = options
+        return "{}"
+
+    monkeypatch.setattr(cli, "_analyze", fake_analyze)
+    assert cli.main(["-a", "120", "-d", "120"]) == 0  # equal: allowed
+    assert captured["options"].first_commit_add_minutes == 120
+    with pytest.raises(SystemExit) as excinfo:
+        cli.main(["-a", "120", "-d", "119"])  # 120 > 119: refused
+    assert excinfo.value.code == 2
+    envelope: dict[str, dict[str, str]] = json.loads(capsys.readouterr().err)
+    assert "--first-commit-add must not exceed --max-commit-diff" in envelope["error"]["message"]
 
 
 def test_defaults_produce_upstream_option_values(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -188,7 +209,7 @@ def test_all_flags_parse_into_options(monkeypatch: pytest.MonkeyPatch) -> None:
     code = cli.main(
         [
             "-d",
-            "240",
+            "360",
             "--first-commit-add=300",
             "-s",
             "yesterday",
@@ -208,7 +229,7 @@ def test_all_flags_parse_into_options(monkeypatch: pytest.MonkeyPatch) -> None:
     )
     assert code == 0
     assert captured["options"] == Options(
-        max_commit_diff_minutes=240,
+        max_commit_diff_minutes=360,
         first_commit_add_minutes=300,
         since="yesterday",
         until="2015-01-31",

@@ -13,14 +13,18 @@ bindings) which fails to build/install on modern Node versions, and its whole
 toolchain (Node 14, `np`, old eslint) is no longer maintained.
 
 The reimplementation must be a **faithful equivalent**: same CLI parameters and
-default values, same report content structure semantics (estimates, grouping,
-ordering) — with two owner-approved structural/behavioral deviations, recorded
-in §5.2 and §6: (1) the JSON nests per-author entries under an `authors` key
-instead of mixing them with `total` at top level; (2) every coding session is
-credited `--first-commit-add`, fixing upstream's k−1 credit bug that
-contradicted its own documentation. Apart from those, the work-time detection
-algorithm follows upstream bit-for-bit. All of this in clean, typed, tested,
-dependency-light Python.
+default values, same report structure semantics (estimates, grouping,
+ordering) — with owner-approved deviations, recorded in §5.2 and §6: (1) the
+JSON nests per-author entries under an `authors` key instead of mixing them
+with `total` at top level; (2) the estimation follows the *session model*
+that upstream's README and diagrams describe — every session (including a
+lone commit's) receives one `--first-commit-add` credit — correcting
+upstream's accumulator code, which credited only gap-closed sessions and
+zeroed single-commit authors; (3) `--first-commit-add <= --max-commit-diff`
+is a hard constraint (§4). Everything else — strict `<` thresholds, alias
+grouping, half-up rounding, per-author totals — follows upstream
+bit-for-bit, pinned by JS-reference goldens. All of this in clean, typed,
+tested, dependency-light Python.
 
 **No public API product.** The original was never designed as an importable
 library: its `package.json` declared a `main` entry, but the module exported
@@ -107,8 +111,8 @@ usage: git-hours-2 [-h] [-V] [-d MINUTES] [-a MINUTES] [-s DATE] [-u DATE]
 
 | Option | Dest | Default | Semantics |
 | --- | --- | --- | --- |
-| `-d`, `--max-commit-diff` | int minutes | `120` | Max gap between subsequent commits still counted as the same coding session. Must be a non-negative integer; invalid → usage error (exit 2). |
-| `-a`, `--first-commit-add` | int minutes | `120` | Hours credited for the first commit of a session (whose prior work is invisible). Non-negative integer. |
+| `-d`, `--max-commit-diff` | int minutes | `120` | Max gap between subsequent commits still counted as the same coding session. Must be a non-negative integer; invalid → usage error (exit 2). Must be >= `--first-commit-add` (cross-option check → UsageError exit 2). |
+| `-a`, `--first-commit-add` | int minutes | `120` | Warm-up minutes credited per detected session (§5.2). Non-negative integer; must be <= `--max-commit-diff` (else UsageError exit 2). |
 | `-s`, `--since` | date keyword | `always` | One of `always`, `today`, `yesterday`, `thisweek`, `lastweek`, or `YYYY-MM-DD` / `YYYY-MM-DDTHH:MM[:SS]`. Inclusive-ish filter lower bound (see §5.3). |
 | `-u`, `--until` | date keyword | `always` | Same keyword set as `--since`. |
 | `-e`, `--email` | `OTHER=MAIN` alias | none | Repeatable (`action="append"`). Commits authored by `OTHER` are grouped under `MAIN`. Malformed value → usage error (exit 2). |
@@ -171,50 +175,46 @@ overrides git with a ~2.56 PPA build.)
    subject `startswith("Merge ")`. These filters happen **before** grouping —
    a commit outside the window contributes nothing to any session.
 
-### 5.2 Grouping & hour estimation
+### 5.2 Grouping & hour estimation (the session model)
 
-Group commits by author email: apply the `-e` alias map (`OTHER → MAIN`), missing
-email → `"unknown"`. Per group, sort author dates ascending (epoch seconds), then:
+Group commits by author email: apply the `-e` alias map (`OTHER → MAIN`),
+missing email → `"unknown"`. Per group, sort dates ascending, then the
+model as documented (owner-approved 2026-12-07, superseding upstream's
+accumulator code wherever they disagree):
 
 ```
-if len(dates) < 2: return 0 hours
-total = 0.0
-sessions = 1
-for each date except the last:
-    diff_minutes = (next - date) / 60
-    if diff_minutes < max_commit_diff_minutes:   # STRICT less-than, as in upstream code
-        total += diff_minutes / 60               # same session: count the gap
-    else:
-        sessions += 1
-        total += first_commit_add_minutes / 60   # close one session (credited),
-                                                 # open the next (credited too)
-total += first_commit_add_minutes / 60           # owner-approved deviation:
-                                                 # credit EVERY session (k), not
-                                                 # upstream's closed-only (k-1)
-return round_half_up(total)                      # int
+assert first_commit_add_minutes <= max_commit_diff_minutes  # CLI refuses too (§4)
+
+sessions = split ascending dates wherever a gap >= max_commit_diff_minutes
+           # strict "<" keeps gaps inside a session; no commits -> no sessions
+session_minutes = sum(last - first for each session)   # 0 for a lone commit
+hours = (session_minutes + first_commit_add_minutes * len(sessions)) / 60
+return round_half_up(hours)   # math.floor(x + 0.5), JS Math.round parity
 ```
 
 Notes that are easy to get wrong:
 
 - Upstream README says "smaller **or equal**"; the upstream **code** uses `<`
-  (a gap exactly equal to the threshold ends the session). Follow the code: `<`.
-- **Session credit deviation (owner decision, 2026-12-07):** upstream credits
-  `first_commit_add` only to sessions *closed* by a big gap — k sessions
-  become k−1 credits, so each author's very first session is never credited,
-  contradicting upstream's own README/diagrams ("the work of the first commit
-  of a session cannot be seen"). We credit every session (k credits when
-  len(dates) >= 2; the <2-commit special case still returns 0). Net effect on
-  results: exactly one extra `first_commit_add` per author with >=2 commits —
-  verified on Vite's history (343 of 1432 authors, +686 h total). The
-  deviation is applied as the same float operation on the same accumulator as
-  the JS reference, and parity goldens are generated from the reference code
-  *including* the marked deviation line (tests/js/parity_harness.js).
-- The **last** commit of each group never directly contributes.
-- Rounding is per-author, then totals sum the *already rounded* per-author hours.
-- Use `math.floor(x + 0.5)` to reproduce JS `Math.round` (half-up toward +∞),
-  **not** Python's banker's `round()`.
-- Hour diffs are computed on epoch timestamps, so commit timezone offsets don't
-  matter (§5.3 date bounds are local-time, though).
+  (a gap exactly equal to the threshold starts a new session). Follow the
+  code: `<`.
+- **Every session gets exactly one `first_commit_add` credit** — including
+  each author's first session and a lone commit's zero-length session
+  (upstream's code credited only gap-closed sessions, k-1, and returned 0
+  for single-commit authors; that contradicted its own README/diagrams and
+  is treated as the bug it is). Net difference vs. upstream's code: exactly
+  one `first_commit_add` per author, verified on Vite's real history
+  (14,789 h vs. 11,925 h = +2 h x 1,432 authors, zero exceptions).
+- **Constraint** `--first-commit-add <= --max-commit-diff` (an invisible
+  warm-up may not outweigh a whole session): enforced at the CLI as
+  UsageError exit 2 (AGENTS §4) and asserted in `estimate_hours`.
+- The **last** commit of each group never bills directly; time after the
+  last commit is never counted (session durations stop at the commit).
+- Rounding is per-author, then totals sum the *already rounded* hours.
+- Hour arithmetic is float, in the same operation order as the JS reference
+  (`tests/js/parity_harness.js`), which implements this model too — the
+  parity goldens pin both implementations against each other.
+- Durations are computed on epoch timestamps, so commit timezone offsets
+  don't matter (§5.3 date bounds are local-time, though).
 
 ### 5.3 Date window
 
@@ -264,9 +264,14 @@ here) is treated as name `""`, email `"unknown"`.
 - Repo detection quirk: upstream needed you to be in the repo root *unless* `-p`
   was given; ours resolves `-p` properly.
 - **Session-credit bug**: upstream's `estimateHours` credits
-  `first_commit_add` only to sessions closed by a big gap (k−1 credits per
-  author), contradicting its README/step-3 diagram; each author's first
-  session's warm-up is lost. We credit every session (see §5.2 deviation).
+  `first_commit_add` only to sessions closed by a big gap (k-1 credits per
+  author) and returns 0 for single-commit authors, contradicting its own
+  README/step-3 diagram; each author's first session's warm-up is lost. We
+  implement the documented session model (see §5.2): every session — lone
+  commits included — is credited once.
+- **`--first-commit-add` > `--max-commit-diff`**: silently nonsensical
+  upstream; we refuse it at the CLI (UsageError exit 2) and assert it in
+  the pure function.
 
 ## 8. Repository layout
 

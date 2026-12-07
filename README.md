@@ -22,11 +22,11 @@ commits):
     "...": { "name": "...", "hours": 1386, "commits": 1910 },
     "...": { "name": "...", "hours": 2210, "commits": 1528 }
   },
-  "total": { "hours": 12611, "commits": 10010 }
+  "total": { "hours": 14789, "commits": 10010 }
 }
 ```
 
-About **six and a half years of full-time work** went into the build tool you
+**More than five years of full-time work** went into the build tool you
 `npm install` without thinking. Run `git-hours-2` on your own repo and see.
 
 > **Note on accuracy:** the figures are heuristics based on commit timing.
@@ -49,10 +49,10 @@ run that idea today:
   gets its warm-up credit (see below; the original's code missed each
   author's very first session, contradicting its own documentation).
 - **Built to be trusted.** The algorithm is pinned by golden tests generated
-  from the original's own code (verbatim except the single documented fix),
-  and cross-checked on Vite's 10,010-commit history, where the difference
-  against the original is *exactly* +2 h per author with ≥2 commits — no
-  drift, no surprises.
+  from an independent JS reference, and cross-checked on Vite's 10,010-commit
+  history, where the difference against the original is *exactly*
+  `--first-commit-add` for every one of its 1,432 authors — no exceptions,
+  no surprises.
 
 ## How it works
 
@@ -69,17 +69,19 @@ run that idea today:
    new one; the gap itself never counts.
 4. **Every session receives one fixed warm-up credit**
    (`--first-commit-add`, default 120 min) — nobody commits while they work,
-   so the lead-up to a session's first commit is invisible in git. The last
-   commit never bills, and an author with fewer than two commits counts as 0 h
-   (no session edges are visible at all). Hours are rounded per author, then
-   summed.
+   so the lead-up to a session's first commit is invisible in git. Even a
+   lone commit forms a (zero-length) session and is credited; the last
+   commit never bills directly, and time after it stays invisible. Hours
+   are rounded per author, then summed. The credit may never exceed the
+   threshold itself (`-a` ≤ `-d`) — an invisible warm-up should not be worth
+   more than a full session.
 
-> **A note on the original.** git-hours' own README and diagrams describe this
-> per-session credit, but its implementation only credited sessions *closed*
-> by a gap — every author's first session lost its warm-up. We follow the
-> documented intent: this is the one place where our numbers intentionally
-> differ from the original (it adds exactly one `--first-commit-add` per
-> author with two or more commits).
+> **A note on the original.** git-hours' own README and diagrams describe
+> this sessions-first model with a credit per session, but its
+> implementation only credited sessions *closed* by a gap (losing every
+> author's first warm-up) and returned 0 for authors with a single commit.
+> We implement the documented model; against upstream's code our numbers
+> differ by exactly one `--first-commit-add` per author, and nothing else.
 
 A repo where people commit constantly is measured mostly by the gaps between
 commits; a repo of rare, big commits is measured by the warm-up estimates.
@@ -116,8 +118,10 @@ options:
   -V, --version                  output the version number
   -d, --max-commit-diff MINUTES  maximum difference in minutes between commits
                                  counted to one session. Default: 120
+                                 (must be >= --first-commit-add)
   -a, --first-commit-add MINUTES how many minutes first commit of session
                                  should add to total. Default: 120
+                                 (must be <= --max-commit-diff)
   -s, --since DATE               analyze data since certain date.
                                  [always|yesterday|today|lastweek|thisweek|yyyy-mm-dd]
                                  Default: always
@@ -136,7 +140,7 @@ Examples:
 
 ```bash
 git-hours-2 --max-commit-diff 240    # developers pause up to 4h between commits
-git-hours-2 --first-commit-add 300   # ~5h worked before a day's first commit
+git-hours-2 --first-commit-add 60    # ~1 h of warm-up work before a session's first commit
 git-hours-2 --since yesterday
 git-hours-2 --since 2015-01-31
 git-hours-2 --branch master

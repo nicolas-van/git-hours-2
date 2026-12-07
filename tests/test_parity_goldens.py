@@ -1,12 +1,11 @@
-"""Parity tests against goldens generated from upstream-derived JS.
+"""Golden tests for the estimation algorithm (AGENTS.md §5.2, §9).
 
 The goldens in tests/data/estimate_goldens.json were produced by
-tests/js/parity_harness.js, which runs upstream git-hours `estimateHours`
-and the `main()` grouping logic (commit c589eea) with EXACTLY ONE marked
-deviation (credit-every-session, AGENTS.md §5.2). Everything else — strict
-"<", float accumulation order, half-up rounding, grouping, ordering,
-totals — is bit-for-bit upstream, pinned for 230 hour cases and 40
-grouping scenarios including output key ordering.
+tests/js/parity_harness.js: an independent JS implementation of the
+documented session model (sessions + per-session credit), float-ordered to
+match the Python one. They pin behavior for 230 hour cases (220 random + 10
+boundary) and 40 grouping scenarios including output key ordering, guarding
+that both implementations of the model agree down to the last rounding edge.
 """
 
 import json
