@@ -41,8 +41,9 @@ clones there are not permanent; this document is the durable record).
 - **uv** manages everything: `pyproject.toml` + `uv.lock`, `uv_build` as build
   backend, `uv run ...` for all dev commands, `uv publish` for releases.
 - **GitHub Actions CI**: lint + pyright + pytest/coverage on a
-  Python 3.11 / 3.12 / 3.13 / 3.14 matrix (ubuntu-latest; a `git` binary is
-  preinstalled there and is required for the functional tests).
+  Python 3.11 / 3.12 / 3.13 / 3.14 matrix, **pinned to `ubuntu-22.04`**
+  runners: their older system git (~2.34) is deliberately part of the
+  validation. Keep the pin unless the minimum-supported-git decision changes.
 - **Tests + coverage**: `pytest` + `pytest-cov` (coverage.py), `--cov-fail-under`
   gate, results uploaded/reportable in CI.
 - **PyPI deployment** under the distribution name **`git-hours-2`**, via a release
@@ -58,7 +59,7 @@ clones there are not permanent; this document is the durable record).
 | PyPI package (distribution) name | `git-hours-2` |
 | Import package | `git_hours_2` (avoids shadowing the old PyPI `git-hours` port) |
 | Console script | `git-hours-2` (flags are the upstream-compatible part; a distinct binary avoids clobbering other `git-hours` installs) |
-| Version | start at `0.1.0`, in `git_hours_2.__init__.__version__`, single source of truth read by `pyproject.toml` dynamically; `--version` prints it |
+| Version | start at `0.1.0`, declared once in `pyproject.toml` (uv_build has no dynamic-version support); exposed at runtime as `git_hours_2.__version__` via `importlib.metadata`; `-V/--version` prints it |
 | License | MIT (upstream is MIT; keep attribution note in README) |
 | Build backend | `uv_build` |
 | Runtime deps | none — shell out to the `git` executable via `subprocess` |
@@ -112,6 +113,10 @@ unknown branch), `2` usage/argument error.
 ## 5. Algorithm contract (must match upstream exactly)
 
 ### 5.1 Commit collection
+
+**Minimum supported git: 2.15** (for `rev-parse --is-shallow-repository`). CI is
+pinned to ubuntu-22.04, which validates everything against git ~2.34; do not use
+newer git plumbing without raising the floor and recording it here.
 
 1. Refuse shallow repositories (upstream checks `.git/shallow`; we use
    `git rev-parse --is-shallow-repository` **on the resolved `-p` path** — fixes
@@ -207,10 +212,10 @@ git-hours-2/
 ├── pyproject.toml             ← project metadata, uv_build, ruff, pyright, pytest, coverage config
 ├── uv.lock
 ├── .github/workflows/
-│   ├── ci.yml                 ← lint + pyright + pytest/coverage, matrix 3.11–3.14
-│   └── release.yml            ← on tag v*: uv build + uv publish to PyPI
+│   ├── ci.yml                 ← lint + pyright + pytest/coverage, matrix 3.11–3.14 on ubuntu-22.04
+│   └── release.yml            ← on tag v*: uv build + uv publish to PyPI (trusted publishing)
 ├── src/git_hours_2/
-│   ├── __init__.py            ← __version__ (single source of truth)
+│   ├── __init__.py            ← __version__ (read from pyproject metadata via importlib)
 │   ├── __main__.py            ← python -m git_hours_2
 │   ├── cli.py                 ← argparse parsing → Options; main(argv) entry point
 │   ├── options.py             ← frozen dataclass Options + defaults
@@ -224,6 +229,7 @@ git-hours-2/
     ├── test_dates.py          ← keyword resolution (frozen clock), strict parsing
     ├── test_gitrepo.py        ← parsing of git output; real mini-repos in tmp_path
     ├── test_report.py         ← grouping/alias/order/total/JSON shape
+    ├── test_options.py        ← CLI defaults table (§4) + Options frozen
     └── test_cli.py            ← end-to-end via main(argv) + real temp git repos; exit codes
 ```
 
@@ -277,8 +283,10 @@ uv build && uv publish               # local build / release (normally via tag i
 ## 12. Status & next steps
 
 - [x] Study upstream (`src/index.js` @ `c589eea`), capture CLI/algorithm/output contracts (this file).
-- [ ] Scaffold: `pyproject.toml`, `src/`, `tests/`, workflows, README, LICENSE, uv init/lock.
-- [ ] Core: `gitrepo.py`, `estimate.py`, `report.py`, `dates.py`, `cli.py`.
-- [ ] CI green: lint, pyright strict, pytest+coverage matrix.
+- [x] Scaffold: `pyproject.toml` (uv_build, ruff, pyright strict, pytest+cov gate 90),
+      `src/`, `tests/`, CI + release workflows, README, LICENSE, `.gitignore`,
+      `.python-version`, uv.lock. CLI parses all §4 flags; pipeline modules are stubs.
+- [ ] CI green on GitHub for the scaffold push (matrix on ubuntu-22.04).
+- [ ] Core: `gitrepo.py`, `estimate.py`, `report.py`, `dates.py`, then wire `cli.py`.
 - [ ] v0.1.0 tag → PyPI release of `git-hours-2`.
 - [ ] Post-release: compare output against original expectations on a real repo (e.g. re-run upstream logic in JS or check README's bootstrap figure qualitatively).

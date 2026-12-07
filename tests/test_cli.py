@@ -1,0 +1,224 @@
+"""CLI tests: argument surface, exit codes, pipeline wiring over stubs."""
+
+import json
+import shutil
+import subprocess
+import sys
+from collections.abc import Sequence
+from datetime import UTC, datetime
+
+import pytest
+
+from git_hours_2 import __version__, cli
+from git_hours_2.gitrepo import Commit
+from git_hours_2.options import DEFAULTS, Options
+from git_hours_2.report import AuthorWork, WorkReport
+
+
+def test_help_exits_zero(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as excinfo:
+        cli.main(["--help"])
+    assert excinfo.value.code == 0
+    captured = capsys.readouterr()
+    assert "usage: git-hours-2" in captured.out
+    assert "--max-commit-diff" in captured.out
+    assert "git-hours-2 --since yesterday" in captured.out
+
+
+@pytest.mark.parametrize("flag", ["-V", "--version"])
+def test_version_prints_package_version(flag: str, capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as excinfo:
+        cli.main([flag])
+    assert excinfo.value.code == 0
+    assert __version__ in capsys.readouterr().out
+
+
+def test_scaffold_pipeline_reports_not_implemented(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # Until the engine lands, valid arguments must fail cleanly: exit 1 and a
+    # "git-hours-2: error:" line on stderr (AGENTS.md §4, §6).
+    assert cli.main([]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.startswith("git-hours-2: error:")
+    assert "not implemented" in captured.err
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["-d", "-1"],
+        ["-d", "abc"],
+        ["-a", "-5"],
+        ["-m", "maybe"],
+        ["-e", "bogus"],
+        ["-e", "=main@example.com"],
+        ["-e", "other@example.com="],
+        ["--unknown-flag"],
+    ],
+)
+def test_usage_errors_exit_two(argv: Sequence[str], capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as excinfo:
+        cli.main(list(argv))
+    assert excinfo.value.code == 2
+    assert "usage:" in capsys.readouterr().err
+
+
+def test_defaults_produce_upstream_option_values(monkeypatch: pytest.MonkeyPatch) -> None:
+    captured: dict[str, Options] = {}
+
+    def fake_analyze(options: Options) -> str:
+        captured["options"] = options
+        return "{}"
+
+    monkeypatch.setattr(cli, "_analyze", fake_analyze)
+    assert cli.main([]) == 0
+    assert captured["options"] == DEFAULTS
+
+
+def test_all_flags_parse_into_options(monkeypatch: pytest.MonkeyPatch) -> None:
+    captured: dict[str, Options] = {}
+
+    def fake_analyze(options: Options) -> str:
+        captured["options"] = options
+        return "{}"
+
+    monkeypatch.setattr(cli, "_analyze", fake_analyze)
+    code = cli.main(
+        [
+            "-d",
+            "240",
+            "--first-commit-add=300",
+            "-s",
+            "yesterday",
+            "-u",
+            "2015-01-31",
+            "-e",
+            "a@x.com=b@y.com",
+            "--email",
+            " c@x.com = d@y.com ",
+            "-m",
+            "False",
+            "-p",
+            "/tmp/repo",
+            "--branch",
+            "main",
+        ]
+    )
+    assert code == 0
+    assert captured["options"] == Options(
+        max_commit_diff_minutes=240,
+        first_commit_add_minutes=300,
+        since="yesterday",
+        until="2015-01-31",
+        merge_request=False,
+        path="/tmp/repo",
+        branch="main",
+        email_aliases={"a@x.com": "b@y.com", "c@x.com": "d@y.com"},
+    )
+
+
+def test_analyze_wires_options_through_pipeline_modules(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    morning = datetime(2026, 12, 7, 8, 0, tzinfo=UTC)
+    resolved_bounds: list[str] = []
+    collect_kwargs: dict[str, object] = {}
+    estimate_kwargs: dict[str, object] = {}
+
+    def fake_resolve_bound(value: str, *, now: datetime | None = None) -> datetime | None:
+        resolved_bounds.append(value)
+        return morning if value == "yesterday" else None
+
+    def fake_collect_commits(
+        path: str,
+        *,
+        branch: str | None = None,
+        since: datetime | None = None,
+        until: datetime | None = None,
+        include_merges: bool = True,
+    ) -> tuple[Commit, ...]:
+        collect_kwargs.update(
+            path=path, branch=branch, since=since, until=until, include_merges=include_merges
+        )
+        return ()
+
+    def fake_estimate_work(
+        commits: tuple[Commit, ...],
+        *,
+        max_commit_diff_minutes: int,
+        first_commit_add_minutes: int,
+        email_aliases: dict[str, str],
+    ) -> WorkReport:
+        estimate_kwargs.update(
+            commits=commits,
+            max_commit_diff_minutes=max_commit_diff_minutes,
+            first_commit_add_minutes=first_commit_add_minutes,
+            email_aliases=email_aliases,
+        )
+        return WorkReport(
+            authors=(AuthorWork("me@x.com", "Me", 3, 5),), total_hours=3, total_commits=5
+        )
+
+    monkeypatch.setattr(cli.dates, "resolve_date_bound", fake_resolve_bound)
+    monkeypatch.setattr(cli.gitrepo, "collect_commits", fake_collect_commits)
+    monkeypatch.setattr(cli.estimate, "estimate_work", fake_estimate_work)
+
+    code = cli.main(
+        [
+            "-s",
+            "yesterday",
+            "-u",
+            "always",
+            "-p",
+            "/tmp/repo",
+            "-b",
+            "dev",
+            "-m",
+            "false",
+            "-e",
+            "a@x=b@y",
+        ]
+    )
+    assert code == 0
+    # Both bounds are resolved, commits are collected, work is estimated, and
+    # the rendered JSON (real report.py code) is printed.
+    assert resolved_bounds == ["yesterday", "always"]
+    assert collect_kwargs == {
+        "path": "/tmp/repo",
+        "branch": "dev",
+        "since": morning,
+        "until": None,
+        "include_merges": False,
+    }
+    assert estimate_kwargs["commits"] == ()
+    assert estimate_kwargs["max_commit_diff_minutes"] == DEFAULTS.max_commit_diff_minutes
+    assert estimate_kwargs["first_commit_add_minutes"] == DEFAULTS.first_commit_add_minutes
+    assert estimate_kwargs["email_aliases"] == {"a@x": "b@y"}
+
+    printed = json.loads(capsys.readouterr().out)
+    assert printed == {
+        "me@x.com": {"name": "Me", "hours": 3, "commits": 5},
+        "total": {"hours": 3, "commits": 5},
+    }
+
+
+def test_module_entry_point_runs() -> None:
+    result = subprocess.run(
+        [sys.executable, "-m", "git_hours_2", "--version"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0
+    assert __version__ in result.stdout
+
+
+@pytest.mark.skipif(shutil.which("git-hours-2") is None, reason="console script not installed")
+def test_installed_console_script_runs() -> None:
+    result = subprocess.run(
+        ["git-hours-2", "--version"], capture_output=True, text=True, check=False
+    )
+    assert result.returncode == 0
+    assert __version__ in result.stdout

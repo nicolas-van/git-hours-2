@@ -1,0 +1,80 @@
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "git-hours-2"
+version = "0.1.0"
+description = "Estimate time spent on a git repository"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+  { name = "Nicolas Vanhoren", email = "nicolas.vanhoren@gmail.com" },
+]
+keywords = ["git", "time", "spent", "tracking", "clock", "hours", "repository"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = []
+
+[project.scripts]
+git-hours-2 = "git_hours_2.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/nicolas-van/git-hours-2"
+Repository = "https://github.com/nicolas-van/git-hours-2"
+Issues = "https://github.com/nicolas-van/git-hours-2/issues"
+
+[dependency-groups]
+dev = [
+  "pyright>=1.1.390",
+  "pytest-cov>=5.0",
+  "pytest>=8.3",
+  "ruff>=0.9",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 99
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # isort
+  "UP",  # pyupgrade
+  "B",   # flake8-bugbear
+  "SIM", # flake8-simplify
+  "RSE", # flake8-raise
+  "C4",  # flake8-comprehensions
+  "PTH", # flake8-use-pathlib
+  "RET", # flake8-return
+  "RUF", # ruff-specific rules
+]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "strict"
+pythonVersion = "3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+  "-ra",
+  "--cov=git_hours_2",
+  "--cov-report=term-missing",
+  "--cov-fail-under=90",
+]

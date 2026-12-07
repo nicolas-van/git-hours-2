@@ -1,0 +1,214 @@
+"""Command-line interface (AGENTS.md §4).
+
+argparse equivalent of upstream commander.js usage, with identical flag names,
+short options, and default values. Deliberate divergences (required option
+values, validated inputs) are documented in AGENTS.md §4 and §7.
+
+The analysis pipeline calls module stubs today; only argument parsing is real.
+"""
+
+import argparse
+import sys
+from collections.abc import Sequence
+
+from git_hours_2 import __version__, dates, estimate, gitrepo, report
+from git_hours_2.options import DEFAULTS, Options
+
+_EPILOG = """\
+examples:
+  Estimate hours of the current project:
+      $ git-hours-2
+
+  Repository where developers commit more seldom (4h = 240min between commits):
+      $ git-hours-2 --max-commit-diff 240
+
+  Developer works 5 hours before the first commit of a day:
+      $ git-hours-2 --first-commit-add 300
+
+  Work in the repository since yesterday:
+      $ git-hours-2 --since yesterday
+
+  Work since a specific date:
+      $ git-hours-2 --since 2015-01-31
+
+  Work on the "master" branch only:
+      $ git-hours-2 --branch master
+
+For more details, visit https://github.com/nicolas-van/git-hours-2
+"""
+
+
+def _non_negative_int(raw: str) -> int:
+    """argparse type: a non-negative integer number of minutes."""
+    try:
+        value = int(raw)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"expected an integer, got {raw!r}") from None
+    if value < 0:
+        raise argparse.ArgumentTypeError(f"expected a non-negative integer, got {value}")
+    return value
+
+
+def _bool_value(raw: str) -> bool:
+    """argparse type: 'true'/'false' (case-insensitive), like upstream -m."""
+    lowered = raw.strip().lower()
+    if lowered == "true":
+        return True
+    if lowered == "false":
+        return False
+    raise argparse.ArgumentTypeError(f"expected 'true' or 'false', got {raw!r}")
+
+
+def _email_alias(raw: str) -> tuple[str, str]:
+    """argparse type: an ``OTHER=MAIN`` email alias pair."""
+    other, separator, email_main = raw.partition("=")
+    other, email_main = other.strip(), email_main.strip()
+    if not separator or not other or not email_main:
+        raise argparse.ArgumentTypeError(f"expected emailOther=emailMain, got {raw!r}")
+    return other, email_main
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Create the argparse parser mirroring the upstream CLI contract (§4)."""
+    parser = argparse.ArgumentParser(
+        prog="git-hours-2",
+        description="Estimate time spent on a git repository.",
+        epilog=_EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "-V",
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
+        help="output the version number",
+    )
+    parser.add_argument(
+        "-d",
+        "--max-commit-diff",
+        type=_non_negative_int,
+        default=DEFAULTS.max_commit_diff_minutes,
+        metavar="MINUTES",
+        help="maximum difference in minutes between commits counted to one "
+        f"session. Default: {DEFAULTS.max_commit_diff_minutes}",
+    )
+    parser.add_argument(
+        "-a",
+        "--first-commit-add",
+        type=_non_negative_int,
+        default=DEFAULTS.first_commit_add_minutes,
+        metavar="MINUTES",
+        help="how many minutes first commit of session should add to total. "
+        f"Default: {DEFAULTS.first_commit_add_minutes}",
+    )
+    parser.add_argument(
+        "-s",
+        "--since",
+        type=str,
+        default=DEFAULTS.since,
+        metavar="DATE",
+        help="analyze data since certain date. "
+        "[always|yesterday|today|lastweek|thisweek|yyyy-mm-dd] "
+        f"Default: {DEFAULTS.since}",
+    )
+    parser.add_argument(
+        "-u",
+        "--until",
+        type=str,
+        default=DEFAULTS.until,
+        metavar="DATE",
+        help="analyze data until certain date. "
+        "[always|yesterday|today|lastweek|thisweek|yyyy-mm-dd] "
+        f"Default: {DEFAULTS.until}",
+    )
+    parser.add_argument(
+        "-e",
+        "--email",
+        type=_email_alias,
+        action="append",
+        default=None,
+        metavar="emailOther=emailMain",
+        help="group person by email address. Default: none (repeatable)",
+    )
+    parser.add_argument(
+        "-m",
+        "--merge-request",
+        type=_bool_value,
+        default=DEFAULTS.merge_request,
+        metavar="true|false",
+        help=f"include merge requests into calculation. Default: {DEFAULTS.merge_request}",
+    )
+    parser.add_argument(
+        "-p",
+        "--path",
+        type=str,
+        default=DEFAULTS.path,
+        metavar="GIT_REPO",
+        help=f"git repository to analyze. Default: {DEFAULTS.path}",
+    )
+    parser.add_argument(
+        "-b",
+        "--branch",
+        type=str,
+        default=DEFAULTS.branch,
+        metavar="BRANCH",
+        help=f"analyze only data on the specified branch. Default: {DEFAULTS.branch}",
+    )
+    return parser
+
+
+def to_options(args: argparse.Namespace) -> Options:
+    """Convert parsed argparse values into an immutable `Options` snapshot."""
+    aliases: dict[str, str] = dict(args.email) if args.email else {}
+    return Options(
+        max_commit_diff_minutes=args.max_commit_diff,
+        first_commit_add_minutes=args.first_commit_add,
+        since=args.since,
+        until=args.until,
+        merge_request=args.merge_request,
+        path=args.path,
+        branch=args.branch,
+        email_aliases=aliases,
+    )
+
+
+def _analyze(options: Options) -> str:
+    """Run the pipeline for parsed options and return the JSON document to print.
+
+    Every callee is a scaffold stub today (raises NotImplementedError); the
+    wiring itself mirrors AGENTS.md §5.
+    """
+    since = dates.resolve_date_bound(options.since)
+    until = dates.resolve_date_bound(options.until)
+    commits = gitrepo.collect_commits(
+        options.path,
+        branch=options.branch,
+        since=since,
+        until=until,
+        include_merges=options.merge_request,
+    )
+    work = estimate.estimate_work(
+        commits,
+        max_commit_diff_minutes=options.max_commit_diff_minutes,
+        first_commit_add_minutes=options.first_commit_add_minutes,
+        email_aliases=options.email_aliases,
+    )
+    return report.render_json(work)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """CLI entry point; returns the process exit code (AGENTS.md §4).
+
+    Exit codes: 0 success, 1 runtime error (incl. "not implemented yet" during
+    the scaffold phase), 2 usage/argument error (raised by argparse as
+    SystemExit).
+    """
+    parser = build_parser()
+    options = to_options(parser.parse_args(argv))
+    try:
+        output = _analyze(options)
+    except NotImplementedError as exc:
+        print(f"git-hours-2: error: {exc}", file=sys.stderr)
+        return 1
+    print(output)
+    return 0
