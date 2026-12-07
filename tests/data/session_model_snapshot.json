@@ -1,0 +1,7760 @@
+{
+ "seed": 20261207,
+ "note": "regenerate with: uv run python tools/generate_session_snapshot.py",
+ "hours_cases": [
+  {
+   "seconds": [
+    91895,
+    101256,
+    122801
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 26,
+   "expected": 3
+  },
+  {
+   "seconds": [
+    10988
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 76,
+   "expected": 1
+  },
+  {
+   "seconds": [
+    77663,
+    98560,
+    108231,
+    143426,
+    178603,
+    193455,
+    194201,
+    207312,
+    233840,
+    262417,
+    270684,
+    284461,
+    297833
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 77,
+   "expected": 16
+  },
+  {
+   "seconds": [
+    77867,
+    108988,
+    140940,
+    158338,
+    184628,
+    193001,
+    211319,
+    230392,
+    246891,
+    250439,
+    256607
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 24,
+   "expected": 5
+  },
+  {
+   "seconds": [
+    22170,
+    24032
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 73,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    16016,
+    49760,
+    50528,
+    75328,
+    101029,
+    105167,
+    115730,
+    121135,
+    154682,
+    187353,
+    199149
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 23,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    64442,
+    89496,
+    99277,
+    105106,
+    108866,
+    146953
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 41,
+   "expected": 5
+  },
+  {
+   "seconds": [
+    72619,
+    88498,
+    125406,
+    147044,
+    152462,
+    162609,
+    182941,
+    187888,
+    213886,
+    232631,
+    240860,
+    249291,
+    274145,
+    282120
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 149,
+   "expected": 32
+  },
+  {
+   "seconds": [
+    61174,
+    72488,
+    93815,
+    130498,
+    166840,
+    176677,
+    178913,
+    190546,
+    200257,
+    235352
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    85168,
+    93463,
+    132389,
+    143546,
+    157467,
+    193917,
+    212339
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 91,
+   "expected": 11
+  },
+  {
+   "seconds": [
+    87837,
+    110915,
+    112685,
+    131069,
+    155330,
+    182939,
+    192839,
+    218161,
+    247605,
+    286331
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    4955,
+    16233,
+    18780,
+    26572,
+    42840,
+    61972
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 93,
+   "expected": 8
+  },
+  {
+   "seconds": [
+    61753,
+    94237,
+    120420,
+    130805,
+    156184,
+    159513,
+    190388
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    80716,
+    120440
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 1,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    18295
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 37,
+   "expected": 1
+  },
+  {
+   "seconds": [
+    47245,
+    69819,
+    90959,
+    102499
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 16,
+   "expected": 1
+  },
+  {
+   "seconds": [
+    68818,
+    71737,
+    95229,
+    112665,
+    129171,
+    149963
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 106,
+   "expected": 10
+  },
+  {
+   "seconds": [
+    42972,
+    63386
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 135,
+   "expected": 5
+  },
+  {
+   "seconds": [
+    99464,
+    103409,
+    106764,
+    111851,
+    121649,
+    142526,
+    149178,
+    154208,
+    183255,
+    190141,
+    216933,
+    221474,
+    246896,
+    284547
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 29,
+   "expected": 7
+  },
+  {
+   "seconds": [
+    44326,
+    84093,
+    114797,
+    134282,
+    166890,
+    173956,
+    180990,
+    188189,
+    211238,
+    231620,
+    236320,
+    259948
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 17,
+   "expected": 3
+  },
+  {
+   "seconds": [
+    91415,
+    100397,
+    119984,
+    123480,
+    152128,
+    173219,
+    204099,
+    242228,
+    248403,
+    279750,
+    295767,
+    321560,
+    324036,
+    359821
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 83,
+   "expected": 23
+  },
+  {
+   "seconds": [
+    1727,
+    2567,
+    37385,
+    50512,
+    65035,
+    72831,
+    93751,
+    109851,
+    131228,
+    160800,
+    161993,
+    200946,
+    230776,
+    266282
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    35613,
+    71163,
+    95159,
+    111652,
+    127181,
+    155225,
+    169258,
+    186045,
+    188337,
+    219830,
+    247718
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    45107,
+    72363
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 210,
+   "expected": 7
+  },
+  {
+   "seconds": [
+    10583,
+    25604
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 49,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    21907,
+    46763,
+    67406,
+    103884,
+    121289,
+    127041,
+    138750,
+    144672,
+    172837,
+    212299,
+    212575
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 5,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    18120,
+    38995,
+    78387,
+    116331,
+    123700,
+    131779,
+    146990,
+    161030,
+    162352,
+    162921,
+    195662,
+    198403
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    93783,
+    125097,
+    127612,
+    165326
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 54,
+   "expected": 3
+  },
+  {
+   "seconds": [
+    52070,
+    54693,
+    78898,
+    108714,
+    120599,
+    159632,
+    193560,
+    195921,
+    230112,
+    258731,
+    278898
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 42,
+   "expected": 8
+  },
+  {
+   "seconds": [
+    88742,
+    93458,
+    105907,
+    130207,
+    143987,
+    157810,
+    167923,
+    170546,
+    202767,
+    212126
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 34,
+   "expected": 7
+  },
+  {
+   "seconds": [
+    51487,
+    89163
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 4,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    5704,
+    6372,
+    31036,
+    61291,
+    71094,
+    105200,
+    124279,
+    143841,
+    167311
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 206,
+   "expected": 27
+  },
+  {
+   "seconds": [
+    71742,
+    94247,
+    125658,
+    152089,
+    186856,
+    199356,
+    211447,
+    230650,
+    245551,
+    264755
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    12271,
+    28037
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 99,
+   "expected": 6
+  },
+  {
+   "seconds": [
+    28929,
+    40388
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 150,
+   "expected": 6
+  },
+  {
+   "seconds": [
+    9220,
+    48368,
+    67607,
+    101043,
+    116160,
+    148324,
+    185116,
+    201359,
+    226805,
+    255256,
+    292097,
+    303029,
+    307397
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 97,
+   "expected": 21
+  },
+  {
+   "seconds": [
+    49586,
+    68105,
+    76766,
+    96845,
+    120517,
+    130262,
+    165792,
+    191869,
+    208668,
+    240944,
+    279019,
+    292302
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 177,
+   "expected": 35
+  },
+  {
+   "seconds": [
+    33389,
+    39240,
+    74311,
+    99857,
+    117731,
+    122769,
+    128730,
+    153113,
+    159286,
+    186093,
+    199272,
+    228962,
+    230025
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    88990,
+    95994,
+    117707,
+    133379,
+    169490,
+    202822,
+    219517,
+    231619
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 47,
+   "expected": 7
+  },
+  {
+   "seconds": [
+    74449
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 7,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    96709,
+    107598,
+    132520
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 11,
+   "expected": 1
+  },
+  {
+   "seconds": [
+    62155,
+    69634,
+    98164,
+    108970,
+    134976,
+    137912,
+    139140,
+    160745,
+    186924,
+    211626,
+    223434
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 5,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    48057,
+    67779,
+    95922,
+    132152,
+    140464,
+    140588,
+    153809
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 67,
+   "expected": 7
+  },
+  {
+   "seconds": [
+    94567,
+    113338,
+    121957,
+    145614,
+    185268,
+    212913,
+    223252,
+    235981,
+    250325,
+    283234
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 92,
+   "expected": 15
+  },
+  {
+   "seconds": [
+    66897,
+    94781,
+    129567,
+    152262,
+    178263,
+    215214,
+    235519,
+    264173
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    31664,
+    46081,
+    52225,
+    62235,
+    89696
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 130,
+   "expected": 11
+  },
+  {
+   "seconds": [
+    78348,
+    82286,
+    103391,
+    126947,
+    165372,
+    198584,
+    212175,
+    226075,
+    238712,
+    274316,
+    301932,
+    329509,
+    336616
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 284,
+   "expected": 52
+  },
+  {
+   "seconds": [
+    68416,
+    76250,
+    84353,
+    87750,
+    97593,
+    129669,
+    166988,
+    194831,
+    204947,
+    218027,
+    233089
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 8,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    45492,
+    49324,
+    72618,
+    87671,
+    99491,
+    124589,
+    154441,
+    183629,
+    220113,
+    238817,
+    259918,
+    271603,
+    304594,
+    326395
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 14,
+   "expected": 3
+  },
+  {
+   "seconds": [
+    89474,
+    110646,
+    120281
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    8221,
+    18240,
+    47590,
+    68193,
+    104509,
+    134499,
+    150277,
+    181126,
+    219830,
+    249857,
+    264096,
+    299041,
+    316675
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    87585,
+    108978,
+    134619,
+    153454
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    62504
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    55458,
+    84803,
+    110214,
+    110521,
+    142796,
+    169083,
+    173670,
+    174310,
+    210748,
+    212975,
+    242083,
+    279917
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 197,
+   "expected": 28
+  },
+  {
+   "seconds": [
+    63437,
+    90759,
+    105978,
+    129588,
+    165948,
+    202768,
+    232753,
+    243577,
+    257726,
+    274077,
+    278623,
+    278724
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 27,
+   "expected": 6
+  },
+  {
+   "seconds": [
+    61840,
+    101191,
+    113742,
+    128613,
+    139251
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 66,
+   "expected": 6
+  },
+  {
+   "seconds": [
+    61807,
+    86538,
+    105443,
+    125568,
+    162043,
+    183942,
+    195403,
+    212264,
+    222480,
+    248499,
+    268152,
+    284493
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    24896,
+    52314,
+    73757,
+    79305
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 161,
+   "expected": 10
+  },
+  {
+   "seconds": [
+    67584,
+    80163,
+    115251,
+    150619,
+    153700,
+    184149,
+    190963,
+    202582,
+    217914,
+    256476
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 160,
+   "expected": 25
+  },
+  {
+   "seconds": [
+    21292,
+    59580,
+    72355,
+    85831,
+    88109,
+    91271,
+    111931,
+    126053,
+    163310,
+    203144
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 42,
+   "expected": 7
+  },
+  {
+   "seconds": [
+    87474,
+    98054,
+    113045,
+    142755,
+    180887,
+    184181,
+    213485,
+    236926
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 11,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    87519,
+    96377,
+    108662,
+    137853,
+    143660,
+    167206,
+    194212,
+    208241,
+    232405,
+    249287
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 36,
+   "expected": 9
+  },
+  {
+   "seconds": [
+    42762,
+    72216,
+    72915,
+    99138,
+    100387,
+    113359,
+    122216,
+    137130,
+    154069
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 97,
+   "expected": 13
+  },
+  {
+   "seconds": [
+    43999,
+    76251,
+    103312,
+    110935,
+    142642,
+    178354
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 195,
+   "expected": 18
+  },
+  {
+   "seconds": [
+    14265,
+    34830,
+    38594,
+    67610,
+    71956,
+    91415,
+    118304,
+    138025,
+    143259
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    88437,
+    113929,
+    149377
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    55056,
+    75498,
+    100415,
+    126721,
+    159018,
+    176333,
+    204590,
+    233758,
+    245852,
+    262541,
+    270782
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 89,
+   "expected": 16
+  },
+  {
+   "seconds": [
+    28702,
+    46545,
+    66080,
+    88802,
+    124797,
+    162753,
+    164963,
+    197502,
+    216692,
+    241446,
+    257981,
+    270954
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 25,
+   "expected": 5
+  },
+  {
+   "seconds": [
+    10953,
+    20420,
+    53772,
+    83141,
+    95799,
+    108624
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 108,
+   "expected": 15
+  },
+  {
+   "seconds": [
+    39427,
+    76582,
+    82330,
+    111970,
+    140756,
+    168535,
+    173887,
+    206601,
+    213100,
+    226733,
+    236524,
+    237111
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    42387,
+    73152,
+    83835,
+    114437,
+    143003,
+    176184,
+    190972,
+    220724,
+    248722,
+    280141
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 118,
+   "expected": 20
+  },
+  {
+   "seconds": [
+    82223,
+    107368,
+    112730,
+    152023,
+    173946,
+    196221,
+    198358,
+    228740,
+    257808,
+    271180,
+    311112,
+    336189,
+    349943,
+    361834
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    42946,
+    60182,
+    67803
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 140,
+   "expected": 9
+  },
+  {
+   "seconds": [
+    62066,
+    74578,
+    80958,
+    96334,
+    110574,
+    137234,
+    151480,
+    190872,
+    230685
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 1,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    91818,
+    114795,
+    124328,
+    149861,
+    152978,
+    172721,
+    211089,
+    219618,
+    248024
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 145,
+   "expected": 20
+  },
+  {
+   "seconds": [
+    31961,
+    47034,
+    78636
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    98714,
+    112043,
+    136847,
+    157122
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 67,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    40748,
+    48453,
+    70558,
+    71388
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 52,
+   "expected": 3
+  },
+  {
+   "seconds": [
+    2453,
+    11299,
+    42484,
+    80617,
+    120558,
+    148015,
+    170859,
+    191153,
+    207827,
+    231859,
+    260756,
+    298700,
+    301581,
+    317412
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 182,
+   "expected": 40
+  },
+  {
+   "seconds": [
+    93569,
+    109699,
+    129956,
+    148024,
+    152079,
+    161310,
+    193553,
+    215272,
+    242175,
+    253726,
+    287585
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 87,
+   "expected": 16
+  },
+  {
+   "seconds": [
+    70481,
+    78203,
+    89600,
+    119292,
+    143610,
+    168447,
+    207645,
+    210306,
+    232006,
+    235874,
+    269256
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 79,
+   "expected": 14
+  },
+  {
+   "seconds": [
+    91741,
+    92373,
+    106398,
+    135267,
+    148792,
+    159606,
+    179010,
+    209649,
+    209989,
+    246576,
+    282833,
+    301428,
+    325288,
+    346494
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    88971,
+    102601,
+    114429,
+    133104,
+    161784,
+    169804,
+    203962
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 18,
+   "expected": 10
+  },
+  {
+   "seconds": [
+    77446,
+    83150,
+    87034,
+    94138,
+    124235,
+    141524,
+    152500,
+    174552,
+    192068,
+    219633,
+    249134
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 13,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    60520,
+    81731,
+    104843,
+    137112,
+    137524,
+    166631,
+    167903,
+    195795,
+    218557,
+    257416,
+    266978,
+    306948,
+    337275,
+    338730
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    72954,
+    106655,
+    139833,
+    158246,
+    161474,
+    186383,
+    222097
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 72,
+   "expected": 8
+  },
+  {
+   "seconds": [
+    21009,
+    35542,
+    70888,
+    73093,
+    74871,
+    110063
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 94,
+   "expected": 7
+  },
+  {
+   "seconds": [
+    63896,
+    98824,
+    106432,
+    115228
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 4,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    14055,
+    45500,
+    52377,
+    72713,
+    94752
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 150,
+   "expected": 12
+  },
+  {
+   "seconds": [
+    54641,
+    77880,
+    78902,
+    92854,
+    110646,
+    135587,
+    143411,
+    177150,
+    191112,
+    208106,
+    235426
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 24,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    32461
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    80727,
+    95509,
+    121107,
+    140489,
+    158837,
+    176983,
+    188971,
+    189117,
+    226863,
+    261213,
+    294859,
+    303089
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 13,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    45795,
+    54070
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 4,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    21251,
+    43352,
+    81215
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 181,
+   "expected": 9
+  },
+  {
+   "seconds": [
+    9388,
+    22921,
+    54026,
+    55161,
+    69265,
+    106220,
+    126486,
+    162811,
+    191387,
+    207787,
+    244150,
+    258243
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 37,
+   "expected": 7
+  },
+  {
+   "seconds": [
+    56636,
+    61456,
+    72132,
+    109858,
+    130400,
+    143493,
+    149471,
+    176669,
+    206073
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    19115,
+    51851,
+    82743,
+    100417,
+    106291,
+    117218
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 77,
+   "expected": 8
+  },
+  {
+   "seconds": [
+    20827,
+    35836,
+    56407,
+    69993,
+    73149,
+    74909,
+    94551,
+    112037,
+    133379
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 18,
+   "expected": 7
+  },
+  {
+   "seconds": [
+    24573,
+    48029,
+    65386,
+    78545,
+    92923,
+    131280,
+    163693,
+    197870,
+    230568
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 59,
+   "expected": 9
+  },
+  {
+   "seconds": [
+    92011,
+    112278,
+    115777,
+    143390,
+    164394,
+    187403,
+    197875,
+    206762,
+    216924,
+    233810
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 21,
+   "expected": 16
+  },
+  {
+   "seconds": [
+    22332,
+    62074,
+    69680,
+    107382,
+    146921
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 22,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    54525,
+    74611,
+    95438,
+    129343,
+    138561,
+    138835
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 83,
+   "expected": 7
+  },
+  {
+   "seconds": [
+    38480,
+    46806,
+    58448,
+    64915,
+    85663,
+    89801,
+    92400,
+    120267
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 52,
+   "expected": 8
+  },
+  {
+   "seconds": [
+    81027,
+    90039,
+    129389,
+    139572,
+    173219,
+    179635,
+    203480,
+    238737,
+    251793,
+    261127,
+    282375,
+    305040
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 126,
+   "expected": 27
+  },
+  {
+   "seconds": [
+    75139,
+    76331,
+    85594
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    72416,
+    72748,
+    85214,
+    96444,
+    126490,
+    155359,
+    165107,
+    191226,
+    230324,
+    243384,
+    261919,
+    297962
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 121,
+   "expected": 27
+  },
+  {
+   "seconds": [
+    10496,
+    10645
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 18,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    12123,
+    34962,
+    66046,
+    76206,
+    95508,
+    103671,
+    122939,
+    156208,
+    180222
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 35,
+   "expected": 5
+  },
+  {
+   "seconds": [
+    45410,
+    71595,
+    74858,
+    93949,
+    107057
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    22620,
+    47604,
+    67515,
+    68463,
+    106457
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 116,
+   "expected": 8
+  },
+  {
+   "seconds": [
+    48718,
+    76333,
+    88799
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 38,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    28232,
+    46248,
+    66822,
+    88714,
+    89480,
+    105542,
+    110719
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 156,
+   "expected": 15
+  },
+  {
+   "seconds": [
+    21240
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 294,
+   "expected": 5
+  },
+  {
+   "seconds": [
+    42783,
+    54708,
+    73478,
+    82472,
+    106372,
+    106960,
+    116381,
+    120601,
+    139494,
+    158046,
+    161703
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 158,
+   "expected": 23
+  },
+  {
+   "seconds": [
+    9152,
+    46237,
+    80473,
+    112776
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    94905
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 17,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    983
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 56,
+   "expected": 1
+  },
+  {
+   "seconds": [
+    46891,
+    86480,
+    95229,
+    96844,
+    131186,
+    148450,
+    183668,
+    213115,
+    223227,
+    247385
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 152,
+   "expected": 23
+  },
+  {
+   "seconds": [
+    35673,
+    65950,
+    73489,
+    89729,
+    129233,
+    136906,
+    155815,
+    183886,
+    202347,
+    218886,
+    247229,
+    285777,
+    306871
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    9338,
+    18888,
+    21493,
+    21781,
+    48053,
+    75843,
+    110654,
+    123635
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 104,
+   "expected": 12
+  },
+  {
+   "seconds": [
+    88502,
+    118462,
+    146216,
+    165581
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 57,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    51022,
+    84523,
+    99015,
+    114359,
+    146476,
+    183468,
+    220083,
+    224894,
+    233771,
+    249714,
+    256494
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 28,
+   "expected": 5
+  },
+  {
+   "seconds": [
+    55114,
+    71658,
+    89219,
+    117616,
+    129279,
+    145725,
+    155090,
+    186140,
+    211277,
+    246423,
+    260857,
+    294192
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 283,
+   "expected": 52
+  },
+  {
+   "seconds": [
+    39007,
+    76401
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    80606,
+    106449,
+    142274,
+    176707,
+    186323,
+    221594
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 16,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    42139,
+    62893,
+    96868,
+    131952,
+    153878,
+    174414,
+    206457,
+    230186,
+    241559,
+    254856,
+    286335,
+    314335,
+    347613,
+    379579
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 9,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    13545,
+    23137,
+    62270,
+    73193,
+    73206,
+    104515
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 36,
+   "expected": 3
+  },
+  {
+   "seconds": [
+    66305,
+    102773,
+    106449
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 91,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    23346,
+    55371,
+    63218,
+    78969,
+    109460,
+    131280,
+    138972,
+    155899
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 133,
+   "expected": 22
+  },
+  {
+   "seconds": [
+    90510,
+    105527,
+    116736,
+    131279,
+    148181,
+    170177,
+    202487,
+    205346,
+    212620,
+    233289,
+    254759,
+    258970,
+    283631,
+    306715
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 31,
+   "expected": 8
+  },
+  {
+   "seconds": [
+    82928,
+    84009
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 25,
+   "expected": 1
+  },
+  {
+   "seconds": [
+    63030,
+    88283,
+    114066,
+    143066,
+    156153
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 229,
+   "expected": 19
+  },
+  {
+   "seconds": [
+    10492,
+    19450,
+    49910,
+    83713
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 266,
+   "expected": 16
+  },
+  {
+   "seconds": [
+    76874,
+    89320
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    3492,
+    37898,
+    39343,
+    58186,
+    94141,
+    128478,
+    157545
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    31762,
+    60633,
+    82213,
+    122191,
+    138005,
+    147586,
+    155258,
+    189848,
+    205158
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 132,
+   "expected": 20
+  },
+  {
+   "seconds": [
+    91805,
+    124124,
+    154054,
+    191356,
+    193001,
+    204877,
+    209608
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 15,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    65087,
+    85876,
+    105420,
+    111891,
+    132805,
+    159369,
+    190554,
+    194542,
+    226925,
+    255309,
+    262173,
+    288851
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 52,
+   "expected": 13
+  },
+  {
+   "seconds": [
+    78827,
+    82189,
+    118537,
+    129755
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    30646,
+    30730
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 132,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    66371,
+    88659,
+    108922,
+    111605,
+    137757,
+    173430,
+    199716
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 68,
+   "expected": 8
+  },
+  {
+   "seconds": [
+    79163,
+    106082,
+    135308,
+    157334
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 33,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    4770,
+    12475,
+    48993,
+    50812
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    76859,
+    113698,
+    114450,
+    131545,
+    134461,
+    167925
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    48539,
+    85309
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 96,
+   "expected": 3
+  },
+  {
+   "seconds": [
+    27761,
+    41291,
+    45537,
+    81512,
+    88102,
+    97949,
+    124043,
+    132890,
+    168577
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 15,
+   "expected": 9
+  },
+  {
+   "seconds": [
+    6761,
+    31215,
+    41092,
+    44008,
+    77307,
+    77877,
+    103328,
+    124302
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 17,
+   "expected": 3
+  },
+  {
+   "seconds": [
+    43105,
+    51209
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 122,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    24723,
+    63242,
+    76270,
+    92070,
+    131937,
+    159863,
+    198265,
+    224737
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 284,
+   "expected": 36
+  },
+  {
+   "seconds": [
+    21318,
+    45516,
+    63835,
+    76308,
+    86322,
+    98657,
+    126710,
+    143918,
+    147671,
+    177391,
+    210395,
+    250117,
+    272380
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 222,
+   "expected": 45
+  },
+  {
+   "seconds": [
+    19091,
+    57908,
+    75757,
+    83443,
+    103735,
+    126284,
+    126993,
+    130628,
+    144812,
+    163640,
+    200459,
+    228267,
+    253464,
+    275820
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 83,
+   "expected": 19
+  },
+  {
+   "seconds": [
+    48773,
+    57737,
+    67675,
+    93691,
+    99846,
+    125038,
+    149580,
+    155141,
+    160119,
+    178496,
+    211198,
+    214688
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 166,
+   "expected": 27
+  },
+  {
+   "seconds": [
+    62856,
+    87633,
+    123411,
+    150857,
+    168007,
+    206937,
+    223972,
+    241756,
+    263693,
+    287649,
+    323902,
+    332337,
+    343801,
+    348603
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 102,
+   "expected": 35
+  },
+  {
+   "seconds": [
+    63362,
+    68819
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 177,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    37410,
+    52994,
+    58019,
+    91768,
+    106301,
+    138262,
+    170380,
+    171763,
+    191633,
+    202292,
+    202919
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 176,
+   "expected": 25
+  },
+  {
+   "seconds": [
+    82661,
+    88581,
+    128238,
+    163382,
+    176838,
+    177259,
+    179686,
+    216717,
+    253488
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 30,
+   "expected": 5
+  },
+  {
+   "seconds": [
+    86321,
+    88256,
+    91063,
+    110911,
+    116629,
+    118269,
+    143443,
+    182366,
+    190561,
+    195680
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 24,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    53680,
+    57412,
+    93195,
+    131074,
+    159995,
+    170924,
+    185375,
+    198248,
+    219711,
+    247734,
+    269651,
+    290152,
+    320902
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    41772,
+    73906,
+    87334,
+    98209,
+    110744,
+    125549,
+    157349,
+    161803,
+    174116,
+    208599,
+    239100,
+    262813,
+    291926,
+    293383
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 90,
+   "expected": 20
+  },
+  {
+   "seconds": [
+    38710,
+    72716,
+    108544,
+    128942,
+    148062
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    66967,
+    78746,
+    112471,
+    133958,
+    156208,
+    174620,
+    193134,
+    219895,
+    229058,
+    249372,
+    289068,
+    298687
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 50,
+   "expected": 10
+  },
+  {
+   "seconds": [
+    51790,
+    67186,
+    88290,
+    89359,
+    108568,
+    118587,
+    139255
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 19,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    81276,
+    106894,
+    143806,
+    149741,
+    172516,
+    192262,
+    230469,
+    254221,
+    257705,
+    265368,
+    276864,
+    303901,
+    304495
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 128,
+   "expected": 24
+  },
+  {
+   "seconds": [
+    17924,
+    26355,
+    52606,
+    60021,
+    80600,
+    86183,
+    110675,
+    117099,
+    148463,
+    177642,
+    208937,
+    241611
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    46361,
+    66425,
+    82844,
+    112211,
+    147854
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 59,
+   "expected": 5
+  },
+  {
+   "seconds": [
+    2737,
+    23195,
+    48618,
+    79145,
+    80360,
+    119982,
+    155940,
+    195758,
+    212909,
+    230424,
+    238996,
+    242228,
+    257160
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 26,
+   "expected": 6
+  },
+  {
+   "seconds": [
+    99159,
+    120850,
+    149469,
+    172425,
+    181523,
+    203539,
+    235530,
+    263908,
+    300482,
+    335624,
+    372634
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 46,
+   "expected": 8
+  },
+  {
+   "seconds": [
+    67174,
+    68083
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 42,
+   "expected": 1
+  },
+  {
+   "seconds": [
+    31353
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    57494,
+    89883,
+    92043,
+    127952,
+    133762,
+    135082,
+    154444,
+    192225,
+    207379,
+    213662,
+    235303,
+    246592,
+    284319
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 146,
+   "expected": 27
+  },
+  {
+   "seconds": [
+    59788
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    32116,
+    70877,
+    105592,
+    140231,
+    154904,
+    184299,
+    185197
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 135,
+   "expected": 14
+  },
+  {
+   "seconds": [
+    71014,
+    106200,
+    110543,
+    123838,
+    128950,
+    151982,
+    163492,
+    172818,
+    173427,
+    196441,
+    215779,
+    248925
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    90309,
+    121549,
+    154091,
+    180253,
+    194920,
+    233710,
+    266583,
+    272105,
+    308413,
+    341577,
+    378013,
+    403677,
+    433972
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 107,
+   "expected": 23
+  },
+  {
+   "seconds": [
+    47874,
+    63154,
+    82711,
+    99461,
+    103825
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 169,
+   "expected": 12
+  },
+  {
+   "seconds": [
+    67938,
+    90718,
+    115438,
+    122019,
+    141409,
+    143050,
+    173081,
+    188475,
+    203474,
+    226931,
+    246823,
+    247403,
+    259806,
+    281315
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 182,
+   "expected": 36
+  },
+  {
+   "seconds": [
+    25963,
+    54716,
+    71030,
+    73370,
+    104844,
+    105792,
+    137684,
+    150673,
+    156626
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 114,
+   "expected": 14
+  },
+  {
+   "seconds": [
+    20645,
+    25494,
+    53795,
+    87154,
+    89838,
+    115511,
+    130873,
+    169404,
+    171390
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    477,
+    3289,
+    27653
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    66670,
+    96665,
+    114233,
+    127447,
+    137648,
+    147728,
+    155970,
+    171794,
+    202193,
+    219944,
+    242772,
+    272917,
+    290082,
+    305890
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 24,
+   "expected": 6
+  },
+  {
+   "seconds": [
+    13305,
+    44716,
+    76296,
+    84083,
+    102152,
+    111120,
+    116674,
+    142666,
+    175542,
+    214403
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 67,
+   "expected": 14
+  },
+  {
+   "seconds": [
+    78926,
+    87172,
+    95005,
+    102512,
+    105184,
+    112015,
+    118036,
+    137854,
+    163570,
+    191793
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 16,
+   "expected": 6
+  },
+  {
+   "seconds": [
+    81424,
+    98227,
+    100567,
+    120126
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 20,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    66312,
+    86486,
+    103709,
+    117574,
+    124472,
+    143913,
+    177080,
+    213083,
+    237087,
+    241483
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 114,
+   "expected": 18
+  },
+  {
+   "seconds": [
+    47405
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 105,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    56856,
+    75890,
+    101260,
+    125357,
+    149560,
+    164005,
+    185896,
+    223516,
+    249252,
+    276257,
+    314093
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 242,
+   "expected": 44
+  },
+  {
+   "seconds": [
+    58264,
+    80758,
+    106816,
+    133025
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 149,
+   "expected": 10
+  },
+  {
+   "seconds": [
+    10116,
+    46890
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 79,
+   "expected": 3
+  },
+  {
+   "seconds": [
+    9714,
+    34386,
+    56096,
+    68696,
+    106916,
+    133869,
+    167812
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 202,
+   "expected": 24
+  },
+  {
+   "seconds": [
+    82681
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 83,
+   "expected": 1
+  },
+  {
+   "seconds": [
+    38647,
+    59516
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 8,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    70715,
+    83316,
+    95518,
+    103528,
+    105287,
+    117749,
+    122416,
+    151729,
+    183309,
+    195300,
+    211166
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 206,
+   "expected": 32
+  },
+  {
+   "seconds": [
+    56290,
+    86722,
+    109317,
+    147556,
+    148771,
+    169475,
+    197244,
+    230395,
+    250714
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 65,
+   "expected": 9
+  },
+  {
+   "seconds": [
+    91583,
+    131101,
+    165572,
+    197926,
+    201184,
+    209741,
+    219179,
+    258246
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    82533,
+    106744,
+    129979,
+    156830,
+    162659,
+    197760,
+    202517,
+    229829,
+    269279
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    83107
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 158,
+   "expected": 3
+  },
+  {
+   "seconds": [
+    80948,
+    102024,
+    136062,
+    160644
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 216,
+   "expected": 14
+  },
+  {
+   "seconds": [
+    89854,
+    93572,
+    123542,
+    128211,
+    158675,
+    177594,
+    187029,
+    212112,
+    250606,
+    284080,
+    286783,
+    299012,
+    327791
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 5,
+   "expected": 1
+  },
+  {
+   "seconds": [
+    98223,
+    115070,
+    120231,
+    120644
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    49106,
+    74976,
+    113235,
+    150545,
+    186685,
+    219953,
+    239034,
+    250242
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 43,
+   "expected": 6
+  },
+  {
+   "seconds": [
+    30594,
+    56746,
+    60901,
+    98748,
+    131487,
+    136396,
+    138846,
+    141590,
+    160560,
+    183850,
+    211184,
+    228739,
+    266780,
+    280491
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 49,
+   "expected": 12
+  },
+  {
+   "seconds": [
+    5465,
+    42430,
+    73818,
+    90251,
+    107551,
+    127484,
+    143175,
+    150782,
+    154400,
+    168607,
+    172967
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    86791,
+    99027,
+    136675,
+    150934,
+    178393,
+    200672,
+    200790,
+    219882,
+    245234,
+    272442
+   ],
+   "max_commit_diff_minutes": 240,
+   "first_commit_add_minutes": 185,
+   "expected": 29
+  },
+  {
+   "seconds": [
+    32745,
+    48670,
+    75152,
+    83693,
+    118540,
+    126335,
+    148880,
+    153559,
+    166562,
+    206099,
+    206219,
+    211139
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 26,
+   "expected": 5
+  },
+  {
+   "seconds": [
+    60617,
+    88452,
+    111250,
+    111532,
+    118428,
+    133512,
+    138098
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 61,
+   "expected": 7
+  },
+  {
+   "seconds": [
+    82017
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 89,
+   "expected": 1
+  },
+  {
+   "seconds": [
+    21024,
+    44457,
+    74576,
+    79821,
+    88106
+   ],
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 47,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    78385,
+    88521,
+    116389,
+    137156,
+    151058,
+    174749,
+    178767,
+    188515
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 1,
+   "expected": 1
+  },
+  {
+   "seconds": [
+    58953,
+    73387,
+    89197,
+    113764,
+    151061
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 70,
+   "expected": 6
+  },
+  {
+   "seconds": [
+    17336,
+    38688,
+    54998,
+    78793,
+    117980,
+    143618,
+    155663,
+    179080
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    71499,
+    85447,
+    87938,
+    110182,
+    134381,
+    171476,
+    206518,
+    245852,
+    256764,
+    270244,
+    295989,
+    304748,
+    328872
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 169,
+   "expected": 36
+  },
+  {
+   "seconds": [
+    22129,
+    42229,
+    81531,
+    112622,
+    136270,
+    162886,
+    174977,
+    190795
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    82839,
+    108670
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    56489,
+    64594,
+    99226,
+    122486,
+    123827,
+    143388
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 75,
+   "expected": 7
+  },
+  {
+   "seconds": [
+    28172,
+    60460,
+    64776,
+    81219,
+    86846,
+    120963,
+    154942,
+    193475
+   ],
+   "max_commit_diff_minutes": 30,
+   "first_commit_add_minutes": 1,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    39417,
+    42585,
+    50122,
+    70830,
+    103713,
+    114765,
+    143803
+   ],
+   "max_commit_diff_minutes": 1,
+   "first_commit_add_minutes": 1,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    53067,
+    85631,
+    120053
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 65,
+   "expected": 3
+  },
+  {
+   "seconds": [
+    61680,
+    62484,
+    68442,
+    103387,
+    141321,
+    178579,
+    184858,
+    222753,
+    237063,
+    240669,
+    249008,
+    253771,
+    259225
+   ],
+   "max_commit_diff_minutes": 180,
+   "first_commit_add_minutes": 2,
+   "expected": 10
+  },
+  {
+   "seconds": [
+    72881,
+    90956,
+    121604,
+    139349,
+    174955,
+    176292,
+    195304,
+    212643,
+    227096,
+    264692,
+    273114,
+    294587,
+    331633,
+    357541
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 96,
+   "expected": 21
+  },
+  {
+   "seconds": [
+    23737,
+    53282,
+    87195,
+    99540,
+    129258,
+    143525,
+    145898,
+    167739,
+    172382
+   ],
+   "max_commit_diff_minutes": 0,
+   "first_commit_add_minutes": 0,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    0,
+    7200
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 120,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    0,
+    119
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 120,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    0,
+    121
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 120,
+   "expected": 2
+  },
+  {
+   "seconds": [
+    0,
+    5400,
+    9000
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 120,
+   "expected": 5
+  },
+  {
+   "seconds": [
+    0,
+    9000,
+    9060
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 120,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    0,
+    1800
+   ],
+   "max_commit_diff_minutes": 300,
+   "first_commit_add_minutes": 300,
+   "expected": 6
+  },
+  {
+   "seconds": [
+    0,
+    60,
+    86400
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 120,
+   "expected": 4
+  },
+  {
+   "seconds": [
+    0
+   ],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 120,
+   "expected": 2
+  },
+  {
+   "seconds": [],
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 120,
+   "expected": 0
+  },
+  {
+   "seconds": [
+    0,
+    86400,
+    172800
+   ],
+   "max_commit_diff_minutes": 150,
+   "first_commit_add_minutes": 150,
+   "expected": 8
+  }
+ ],
+ "group_cases": [
+  {
+   "commits": [
+    {
+     "sha": "sha0-0",
+     "seconds": 72746,
+     "email": "b@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha0-1",
+     "seconds": 42302,
+     "email": "b@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha0-2",
+     "seconds": 49930,
+     "email": "a@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha0-3",
+     "seconds": 31379,
+     "email": "c@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha0-4",
+     "seconds": 69013,
+     "email": "c@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha0-5",
+     "seconds": 35002,
+     "email": "",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha0-6",
+     "seconds": 77170,
+     "email": "dup@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha0-7",
+     "seconds": 47877,
+     "email": "c@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha0-8",
+     "seconds": 68054,
+     "email": "dup@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha0-9",
+     "seconds": 55031,
+     "email": "",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha0-10",
+     "seconds": 10262,
+     "email": "a@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha0-11",
+     "seconds": 91417,
+     "email": "c@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha0-12",
+     "seconds": 8834,
+     "email": "b@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha0-13",
+     "seconds": 47182,
+     "email": "b@x.com",
+     "name": "Name-13"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 80,
+   "expected": {
+    "authors": {
+     "a@x.com": {
+      "name": "Name-2",
+      "hours": 3,
+      "commits": 2
+     },
+     "unknown": {
+      "name": "Name-5",
+      "hours": 3,
+      "commits": 2
+     },
+     "dup@x.com": {
+      "name": "Name-6",
+      "hours": 3,
+      "commits": 2
+     },
+     "b@x.com": {
+      "name": "Name-0",
+      "hours": 5,
+      "commits": 4
+     },
+     "c@x.com": {
+      "name": "Name-3",
+      "hours": 5,
+      "commits": 4
+     }
+    },
+    "total": {
+     "hours": 19,
+     "commits": 14
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha1-0",
+     "seconds": 99796,
+     "email": "b@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha1-1",
+     "seconds": 71894,
+     "email": "b@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha1-2",
+     "seconds": 49341,
+     "email": "b@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha1-3",
+     "seconds": 39614,
+     "email": "dup@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha1-4",
+     "seconds": 27049,
+     "email": "b@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha1-5",
+     "seconds": 76416,
+     "email": "a@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha1-6",
+     "seconds": 74356,
+     "email": "c@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha1-7",
+     "seconds": 8225,
+     "email": "dup@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha1-8",
+     "seconds": 91938,
+     "email": "b@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha1-9",
+     "seconds": 36576,
+     "email": "",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha1-10",
+     "seconds": 3024,
+     "email": "",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha1-11",
+     "seconds": 45020,
+     "email": "",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha1-12",
+     "seconds": 37527,
+     "email": "",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha1-13",
+     "seconds": 38778,
+     "email": "a@x.com",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha1-14",
+     "seconds": 89955,
+     "email": "b@x.com",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha1-15",
+     "seconds": 28025,
+     "email": "dup@x.com",
+     "name": "Name-15"
+    },
+    {
+     "sha": "sha1-16",
+     "seconds": 58159,
+     "email": "c@x.com",
+     "name": "Name-16"
+    },
+    {
+     "sha": "sha1-17",
+     "seconds": 45212,
+     "email": "a@x.com",
+     "name": "Name-17"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 13,
+   "expected": {
+    "authors": {
+     "c@x.com": {
+      "name": "Name-6",
+      "hours": 0,
+      "commits": 2
+     },
+     "unknown": {
+      "name": "Name-9",
+      "hours": 1,
+      "commits": 4
+     },
+     "b@x.com": {
+      "name": "Name-0",
+      "hours": 2,
+      "commits": 6
+     },
+     "a@x.com": {
+      "name": "Name-3",
+      "hours": 3,
+      "commits": 6
+     }
+    },
+    "total": {
+     "hours": 6,
+     "commits": 18
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha2-0",
+     "seconds": 25643,
+     "email": "dup@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha2-1",
+     "seconds": 57194,
+     "email": "a@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha2-2",
+     "seconds": 57540,
+     "email": "",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha2-3",
+     "seconds": 13136,
+     "email": "b@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha2-4",
+     "seconds": 592,
+     "email": "c@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha2-5",
+     "seconds": 72989,
+     "email": "c@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha2-6",
+     "seconds": 8238,
+     "email": "c@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha2-7",
+     "seconds": 51396,
+     "email": "a@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha2-8",
+     "seconds": 44614,
+     "email": "c@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha2-9",
+     "seconds": 42929,
+     "email": "dup@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha2-10",
+     "seconds": 80814,
+     "email": "dup@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha2-11",
+     "seconds": 56899,
+     "email": "dup@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha2-12",
+     "seconds": 93463,
+     "email": "a@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha2-13",
+     "seconds": 27258,
+     "email": "b@x.com",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha2-14",
+     "seconds": 4562,
+     "email": "dup@x.com",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha2-15",
+     "seconds": 48927,
+     "email": "",
+     "name": "Name-15"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 49,
+   "expected": {
+    "authors": {
+     "unknown": {
+      "name": "Name-2",
+      "hours": 2,
+      "commits": 2
+     },
+     "b@x.com": {
+      "name": "Name-3",
+      "hours": 2,
+      "commits": 2
+     },
+     "a@x.com": {
+      "name": "Name-1",
+      "hours": 3,
+      "commits": 3
+     },
+     "c@x.com": {
+      "name": "Name-4",
+      "hours": 3,
+      "commits": 4
+     },
+     "dup@x.com": {
+      "name": "Name-0",
+      "hours": 4,
+      "commits": 5
+     }
+    },
+    "total": {
+     "hours": 14,
+     "commits": 16
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha3-0",
+     "seconds": 71645,
+     "email": "a@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha3-1",
+     "seconds": 2761,
+     "email": "dup@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha3-2",
+     "seconds": 90176,
+     "email": "a@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha3-3",
+     "seconds": 14858,
+     "email": "dup@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha3-4",
+     "seconds": 16767,
+     "email": "dup@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha3-5",
+     "seconds": 96751,
+     "email": "b@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha3-6",
+     "seconds": 37830,
+     "email": "dup@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha3-7",
+     "seconds": 1364,
+     "email": "b@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha3-8",
+     "seconds": 37266,
+     "email": "dup@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha3-9",
+     "seconds": 70813,
+     "email": "b@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha3-10",
+     "seconds": 76313,
+     "email": "c@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha3-11",
+     "seconds": 66794,
+     "email": "",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha3-12",
+     "seconds": 52928,
+     "email": "a@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha3-13",
+     "seconds": 34208,
+     "email": "",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha3-14",
+     "seconds": 70536,
+     "email": "a@x.com",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha3-15",
+     "seconds": 47062,
+     "email": "c@x.com",
+     "name": "Name-15"
+    },
+    {
+     "sha": "sha3-16",
+     "seconds": 39235,
+     "email": "c@x.com",
+     "name": "Name-16"
+    },
+    {
+     "sha": "sha3-17",
+     "seconds": 31368,
+     "email": "",
+     "name": "Name-17"
+    },
+    {
+     "sha": "sha3-18",
+     "seconds": 81086,
+     "email": "",
+     "name": "Name-18"
+    },
+    {
+     "sha": "sha3-19",
+     "seconds": 88745,
+     "email": "c@x.com",
+     "name": "Name-19"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 41,
+   "expected": {
+    "authors": {
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 2,
+      "commits": 4
+     },
+     "b@x.com": {
+      "name": "Name-5",
+      "hours": 2,
+      "commits": 3
+     },
+     "dup@x.com": {
+      "name": "Name-1",
+      "hours": 3,
+      "commits": 5
+     },
+     "c@x.com": {
+      "name": "Name-10",
+      "hours": 3,
+      "commits": 4
+     },
+     "unknown": {
+      "name": "Name-11",
+      "hours": 3,
+      "commits": 4
+     }
+    },
+    "total": {
+     "hours": 13,
+     "commits": 20
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha4-0",
+     "seconds": 27327,
+     "email": "a@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha4-1",
+     "seconds": 1869,
+     "email": "c@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha4-2",
+     "seconds": 17019,
+     "email": "b@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha4-3",
+     "seconds": 27092,
+     "email": "dup@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha4-4",
+     "seconds": 32280,
+     "email": "b@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha4-5",
+     "seconds": 56460,
+     "email": "b@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha4-6",
+     "seconds": 75729,
+     "email": "dup@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha4-7",
+     "seconds": 60202,
+     "email": "dup@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha4-8",
+     "seconds": 1188,
+     "email": "",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha4-9",
+     "seconds": 80050,
+     "email": "dup@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha4-10",
+     "seconds": 80997,
+     "email": "a@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha4-11",
+     "seconds": 31339,
+     "email": "dup@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha4-12",
+     "seconds": 76151,
+     "email": "",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha4-13",
+     "seconds": 44736,
+     "email": "b@x.com",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha4-14",
+     "seconds": 64388,
+     "email": "b@x.com",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha4-15",
+     "seconds": 86082,
+     "email": "a@x.com",
+     "name": "Name-15"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 45,
+   "expected": {
+    "authors": {
+     "c@x.com": {
+      "name": "Name-1",
+      "hours": 1,
+      "commits": 1
+     },
+     "unknown": {
+      "name": "Name-8",
+      "hours": 2,
+      "commits": 2
+     },
+     "b@x.com": {
+      "name": "Name-2",
+      "hours": 4,
+      "commits": 5
+     },
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 5,
+      "commits": 8
+     }
+    },
+    "total": {
+     "hours": 12,
+     "commits": 16
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha5-0",
+     "seconds": 64586,
+     "email": "c@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha5-1",
+     "seconds": 19471,
+     "email": "c@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha5-2",
+     "seconds": 27922,
+     "email": "",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha5-3",
+     "seconds": 50225,
+     "email": "c@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha5-4",
+     "seconds": 66542,
+     "email": "c@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha5-5",
+     "seconds": 42507,
+     "email": "c@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha5-6",
+     "seconds": 96368,
+     "email": "b@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha5-7",
+     "seconds": 54133,
+     "email": "",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha5-8",
+     "seconds": 71545,
+     "email": "b@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha5-9",
+     "seconds": 83982,
+     "email": "",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha5-10",
+     "seconds": 99228,
+     "email": "",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha5-11",
+     "seconds": 48548,
+     "email": "a@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha5-12",
+     "seconds": 79148,
+     "email": "",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha5-13",
+     "seconds": 29219,
+     "email": "b@x.com",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha5-14",
+     "seconds": 35373,
+     "email": "b@x.com",
+     "name": "Name-14"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 22,
+   "expected": {
+    "authors": {
+     "a@x.com": {
+      "name": "Name-11",
+      "hours": 0,
+      "commits": 1
+     },
+     "c@x.com": {
+      "name": "Name-0",
+      "hours": 2,
+      "commits": 5
+     },
+     "unknown": {
+      "name": "Name-2",
+      "hours": 3,
+      "commits": 5
+     },
+     "b@x.com": {
+      "name": "Name-6",
+      "hours": 3,
+      "commits": 4
+     }
+    },
+    "total": {
+     "hours": 8,
+     "commits": 15
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha6-0",
+     "seconds": 26656,
+     "email": "dup@x.com",
+     "name": "Name-0"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 118,
+   "expected": {
+    "authors": {
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 2,
+      "commits": 1
+     }
+    },
+    "total": {
+     "hours": 2,
+     "commits": 1
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha7-0",
+     "seconds": 70764,
+     "email": "a@x.com",
+     "name": "Name-0"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 114,
+   "expected": {
+    "authors": {
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 2,
+      "commits": 1
+     }
+    },
+    "total": {
+     "hours": 2,
+     "commits": 1
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha8-0",
+     "seconds": 61159,
+     "email": "dup@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha8-1",
+     "seconds": 5981,
+     "email": "dup@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha8-2",
+     "seconds": 67661,
+     "email": "dup@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha8-3",
+     "seconds": 99763,
+     "email": "dup@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha8-4",
+     "seconds": 30386,
+     "email": "c@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha8-5",
+     "seconds": 20646,
+     "email": "b@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha8-6",
+     "seconds": 97175,
+     "email": "c@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha8-7",
+     "seconds": 37109,
+     "email": "dup@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha8-8",
+     "seconds": 13236,
+     "email": "dup@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha8-9",
+     "seconds": 47295,
+     "email": "",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha8-10",
+     "seconds": 16411,
+     "email": "c@x.com",
+     "name": "Name-10"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 27,
+   "expected": {
+    "authors": {
+     "b@x.com": {
+      "name": "Name-5",
+      "hours": 0,
+      "commits": 1
+     },
+     "unknown": {
+      "name": "Name-9",
+      "hours": 0,
+      "commits": 1
+     },
+     "c@x.com": {
+      "name": "Name-4",
+      "hours": 1,
+      "commits": 3
+     },
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 4,
+      "commits": 6
+     }
+    },
+    "total": {
+     "hours": 5,
+     "commits": 11
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha9-0",
+     "seconds": 53342,
+     "email": "",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha9-1",
+     "seconds": 76396,
+     "email": "dup@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha9-2",
+     "seconds": 82526,
+     "email": "a@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha9-3",
+     "seconds": 1771,
+     "email": "b@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha9-4",
+     "seconds": 84713,
+     "email": "",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha9-5",
+     "seconds": 12844,
+     "email": "c@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha9-6",
+     "seconds": 69844,
+     "email": "",
+     "name": "Name-6"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 7,
+   "expected": {
+    "authors": {
+     "unknown": {
+      "name": "Name-0",
+      "hours": 0,
+      "commits": 3
+     },
+     "a@x.com": {
+      "name": "Name-1",
+      "hours": 0,
+      "commits": 2
+     },
+     "b@x.com": {
+      "name": "Name-3",
+      "hours": 0,
+      "commits": 1
+     },
+     "c@x.com": {
+      "name": "Name-5",
+      "hours": 0,
+      "commits": 1
+     }
+    },
+    "total": {
+     "hours": 0,
+     "commits": 7
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha10-0",
+     "seconds": 54774,
+     "email": "",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha10-1",
+     "seconds": 11306,
+     "email": "dup@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha10-2",
+     "seconds": 43883,
+     "email": "b@x.com",
+     "name": "Name-2"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 27,
+   "expected": {
+    "authors": {
+     "unknown": {
+      "name": "Name-0",
+      "hours": 0,
+      "commits": 1
+     },
+     "a@x.com": {
+      "name": "Name-1",
+      "hours": 0,
+      "commits": 1
+     },
+     "b@x.com": {
+      "name": "Name-2",
+      "hours": 0,
+      "commits": 1
+     }
+    },
+    "total": {
+     "hours": 0,
+     "commits": 3
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha11-0",
+     "seconds": 99609,
+     "email": "c@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha11-1",
+     "seconds": 95422,
+     "email": "",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha11-2",
+     "seconds": 19491,
+     "email": "c@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha11-3",
+     "seconds": 47692,
+     "email": "c@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha11-4",
+     "seconds": 34399,
+     "email": "b@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha11-5",
+     "seconds": 23228,
+     "email": "b@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha11-6",
+     "seconds": 61484,
+     "email": "a@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha11-7",
+     "seconds": 90576,
+     "email": "",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha11-8",
+     "seconds": 39152,
+     "email": "c@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha11-9",
+     "seconds": 40277,
+     "email": "dup@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha11-10",
+     "seconds": 62915,
+     "email": "dup@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha11-11",
+     "seconds": 97339,
+     "email": "c@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha11-12",
+     "seconds": 21216,
+     "email": "b@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha11-13",
+     "seconds": 37558,
+     "email": "dup@x.com",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha11-14",
+     "seconds": 47582,
+     "email": "dup@x.com",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha11-15",
+     "seconds": 49204,
+     "email": "c@x.com",
+     "name": "Name-15"
+    },
+    {
+     "sha": "sha11-16",
+     "seconds": 75913,
+     "email": "b@x.com",
+     "name": "Name-16"
+    },
+    {
+     "sha": "sha11-17",
+     "seconds": 33669,
+     "email": "a@x.com",
+     "name": "Name-17"
+    },
+    {
+     "sha": "sha11-18",
+     "seconds": 3936,
+     "email": "",
+     "name": "Name-18"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 50,
+   "expected": {
+    "authors": {
+     "a@x.com": {
+      "name": "Name-6",
+      "hours": 2,
+      "commits": 2
+     },
+     "unknown": {
+      "name": "Name-1",
+      "hours": 3,
+      "commits": 3
+     },
+     "b@x.com": {
+      "name": "Name-4",
+      "hours": 3,
+      "commits": 4
+     },
+     "dup@x.com": {
+      "name": "Name-9",
+      "hours": 3,
+      "commits": 4
+     },
+     "c@x.com": {
+      "name": "Name-0",
+      "hours": 4,
+      "commits": 6
+     }
+    },
+    "total": {
+     "hours": 15,
+     "commits": 19
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha12-0",
+     "seconds": 53920,
+     "email": "",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha12-1",
+     "seconds": 96211,
+     "email": "dup@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha12-2",
+     "seconds": 49633,
+     "email": "c@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha12-3",
+     "seconds": 11968,
+     "email": "c@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha12-4",
+     "seconds": 45021,
+     "email": "dup@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha12-5",
+     "seconds": 43083,
+     "email": "a@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha12-6",
+     "seconds": 68308,
+     "email": "a@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha12-7",
+     "seconds": 78877,
+     "email": "a@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha12-8",
+     "seconds": 6334,
+     "email": "dup@x.com",
+     "name": "Name-8"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 22,
+   "expected": {
+    "authors": {
+     "unknown": {
+      "name": "Name-0",
+      "hours": 0,
+      "commits": 1
+     },
+     "c@x.com": {
+      "name": "Name-2",
+      "hours": 1,
+      "commits": 2
+     },
+     "a@x.com": {
+      "name": "Name-1",
+      "hours": 2,
+      "commits": 6
+     }
+    },
+    "total": {
+     "hours": 3,
+     "commits": 9
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha13-0",
+     "seconds": 21122,
+     "email": "",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha13-1",
+     "seconds": 58524,
+     "email": "dup@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha13-2",
+     "seconds": 38547,
+     "email": "b@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha13-3",
+     "seconds": 67871,
+     "email": "c@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha13-4",
+     "seconds": 17974,
+     "email": "b@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha13-5",
+     "seconds": 83144,
+     "email": "dup@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha13-6",
+     "seconds": 99458,
+     "email": "c@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha13-7",
+     "seconds": 9029,
+     "email": "a@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha13-8",
+     "seconds": 1197,
+     "email": "c@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha13-9",
+     "seconds": 35271,
+     "email": "a@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha13-10",
+     "seconds": 89102,
+     "email": "",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha13-11",
+     "seconds": 50672,
+     "email": "b@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha13-12",
+     "seconds": 89785,
+     "email": "a@x.com",
+     "name": "Name-12"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 33,
+   "expected": {
+    "authors": {
+     "unknown": {
+      "name": "Name-0",
+      "hours": 1,
+      "commits": 2
+     },
+     "dup@x.com": {
+      "name": "Name-1",
+      "hours": 1,
+      "commits": 2
+     },
+     "b@x.com": {
+      "name": "Name-2",
+      "hours": 2,
+      "commits": 3
+     },
+     "c@x.com": {
+      "name": "Name-3",
+      "hours": 2,
+      "commits": 3
+     },
+     "a@x.com": {
+      "name": "Name-7",
+      "hours": 2,
+      "commits": 3
+     }
+    },
+    "total": {
+     "hours": 8,
+     "commits": 13
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha14-0",
+     "seconds": 48917,
+     "email": "b@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha14-1",
+     "seconds": 19116,
+     "email": "a@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha14-2",
+     "seconds": 95338,
+     "email": "c@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha14-3",
+     "seconds": 97692,
+     "email": "b@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha14-4",
+     "seconds": 34654,
+     "email": "c@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha14-5",
+     "seconds": 83960,
+     "email": "dup@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha14-6",
+     "seconds": 121,
+     "email": "c@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha14-7",
+     "seconds": 8119,
+     "email": "c@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha14-8",
+     "seconds": 38971,
+     "email": "",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha14-9",
+     "seconds": 96211,
+     "email": "",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha14-10",
+     "seconds": 25770,
+     "email": "b@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha14-11",
+     "seconds": 22679,
+     "email": "b@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha14-12",
+     "seconds": 50292,
+     "email": "dup@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha14-13",
+     "seconds": 70761,
+     "email": "b@x.com",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha14-14",
+     "seconds": 82640,
+     "email": "a@x.com",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha14-15",
+     "seconds": 75875,
+     "email": "c@x.com",
+     "name": "Name-15"
+    },
+    {
+     "sha": "sha14-16",
+     "seconds": 77237,
+     "email": "b@x.com",
+     "name": "Name-16"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 13,
+   "expected": {
+    "authors": {
+     "unknown": {
+      "name": "Name-8",
+      "hours": 0,
+      "commits": 2
+     },
+     "a@x.com": {
+      "name": "Name-1",
+      "hours": 1,
+      "commits": 4
+     },
+     "c@x.com": {
+      "name": "Name-2",
+      "hours": 1,
+      "commits": 5
+     },
+     "b@x.com": {
+      "name": "Name-0",
+      "hours": 2,
+      "commits": 6
+     }
+    },
+    "total": {
+     "hours": 4,
+     "commits": 17
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha15-0",
+     "seconds": 79431,
+     "email": "b@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha15-1",
+     "seconds": 29534,
+     "email": "b@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha15-2",
+     "seconds": 47881,
+     "email": "b@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha15-3",
+     "seconds": 37641,
+     "email": "dup@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha15-4",
+     "seconds": 84805,
+     "email": "a@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha15-5",
+     "seconds": 50537,
+     "email": "",
+     "name": "Name-5"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 5,
+   "expected": {
+    "authors": {
+     "b@x.com": {
+      "name": "Name-0",
+      "hours": 0,
+      "commits": 3
+     },
+     "a@x.com": {
+      "name": "Name-3",
+      "hours": 0,
+      "commits": 2
+     },
+     "unknown": {
+      "name": "Name-5",
+      "hours": 0,
+      "commits": 1
+     }
+    },
+    "total": {
+     "hours": 0,
+     "commits": 6
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha16-0",
+     "seconds": 1693,
+     "email": "c@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha16-1",
+     "seconds": 34304,
+     "email": "dup@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha16-2",
+     "seconds": 11041,
+     "email": "a@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha16-3",
+     "seconds": 8084,
+     "email": "dup@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha16-4",
+     "seconds": 84319,
+     "email": "a@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha16-5",
+     "seconds": 9935,
+     "email": "dup@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha16-6",
+     "seconds": 28494,
+     "email": "dup@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha16-7",
+     "seconds": 9542,
+     "email": "b@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha16-8",
+     "seconds": 73367,
+     "email": "a@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha16-9",
+     "seconds": 59780,
+     "email": "b@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha16-10",
+     "seconds": 25959,
+     "email": "dup@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha16-11",
+     "seconds": 34419,
+     "email": "dup@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha16-12",
+     "seconds": 13557,
+     "email": "dup@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha16-13",
+     "seconds": 86288,
+     "email": "dup@x.com",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha16-14",
+     "seconds": 11950,
+     "email": "b@x.com",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha16-15",
+     "seconds": 57960,
+     "email": "c@x.com",
+     "name": "Name-15"
+    },
+    {
+     "sha": "sha16-16",
+     "seconds": 89980,
+     "email": "a@x.com",
+     "name": "Name-16"
+    },
+    {
+     "sha": "sha16-17",
+     "seconds": 36362,
+     "email": "",
+     "name": "Name-17"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 99,
+   "expected": {
+    "authors": {
+     "unknown": {
+      "name": "Name-17",
+      "hours": 2,
+      "commits": 1
+     },
+     "c@x.com": {
+      "name": "Name-0",
+      "hours": 3,
+      "commits": 2
+     },
+     "b@x.com": {
+      "name": "Name-7",
+      "hours": 4,
+      "commits": 3
+     },
+     "a@x.com": {
+      "name": "Name-2",
+      "hours": 7,
+      "commits": 4
+     },
+     "dup@x.com": {
+      "name": "Name-1",
+      "hours": 9,
+      "commits": 8
+     }
+    },
+    "total": {
+     "hours": 25,
+     "commits": 18
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha17-0",
+     "seconds": 74781,
+     "email": "dup@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha17-1",
+     "seconds": 15949,
+     "email": "a@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha17-2",
+     "seconds": 63148,
+     "email": "dup@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha17-3",
+     "seconds": 82547,
+     "email": "c@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha17-4",
+     "seconds": 90663,
+     "email": "b@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha17-5",
+     "seconds": 53823,
+     "email": "dup@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha17-6",
+     "seconds": 43403,
+     "email": "c@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha17-7",
+     "seconds": 6919,
+     "email": "b@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha17-8",
+     "seconds": 13160,
+     "email": "c@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha17-9",
+     "seconds": 56051,
+     "email": "b@x.com",
+     "name": "Name-9"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 45,
+   "expected": {
+    "authors": {
+     "c@x.com": {
+      "name": "Name-3",
+      "hours": 2,
+      "commits": 3
+     },
+     "b@x.com": {
+      "name": "Name-4",
+      "hours": 2,
+      "commits": 3
+     },
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 3,
+      "commits": 4
+     }
+    },
+    "total": {
+     "hours": 7,
+     "commits": 10
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha18-0",
+     "seconds": 14797,
+     "email": "dup@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha18-1",
+     "seconds": 61884,
+     "email": "dup@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha18-2",
+     "seconds": 6233,
+     "email": "c@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha18-3",
+     "seconds": 70493,
+     "email": "b@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha18-4",
+     "seconds": 64019,
+     "email": "dup@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha18-5",
+     "seconds": 94588,
+     "email": "a@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha18-6",
+     "seconds": 70484,
+     "email": "b@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha18-7",
+     "seconds": 8485,
+     "email": "b@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha18-8",
+     "seconds": 20950,
+     "email": "b@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha18-9",
+     "seconds": 56108,
+     "email": "a@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha18-10",
+     "seconds": 53640,
+     "email": "a@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha18-11",
+     "seconds": 57726,
+     "email": "a@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha18-12",
+     "seconds": 39798,
+     "email": "b@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha18-13",
+     "seconds": 2773,
+     "email": "c@x.com",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha18-14",
+     "seconds": 67514,
+     "email": "dup@x.com",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha18-15",
+     "seconds": 7860,
+     "email": "dup@x.com",
+     "name": "Name-15"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 23,
+   "expected": {
+    "authors": {
+     "c@x.com": {
+      "name": "Name-2",
+      "hours": 1,
+      "commits": 2
+     },
+     "b@x.com": {
+      "name": "Name-3",
+      "hours": 2,
+      "commits": 5
+     },
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 5,
+      "commits": 9
+     }
+    },
+    "total": {
+     "hours": 8,
+     "commits": 16
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha19-0",
+     "seconds": 52951,
+     "email": "c@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha19-1",
+     "seconds": 352,
+     "email": "c@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha19-2",
+     "seconds": 19734,
+     "email": "dup@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha19-3",
+     "seconds": 78682,
+     "email": "a@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha19-4",
+     "seconds": 12200,
+     "email": "a@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha19-5",
+     "seconds": 60093,
+     "email": "c@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha19-6",
+     "seconds": 59789,
+     "email": "a@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha19-7",
+     "seconds": 38137,
+     "email": "dup@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha19-8",
+     "seconds": 93711,
+     "email": "a@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha19-9",
+     "seconds": 72578,
+     "email": "c@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha19-10",
+     "seconds": 30152,
+     "email": "b@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha19-11",
+     "seconds": 14887,
+     "email": "dup@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha19-12",
+     "seconds": 85441,
+     "email": "",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha19-13",
+     "seconds": 44837,
+     "email": "b@x.com",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha19-14",
+     "seconds": 25554,
+     "email": "",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha19-15",
+     "seconds": 94704,
+     "email": "dup@x.com",
+     "name": "Name-15"
+    },
+    {
+     "sha": "sha19-16",
+     "seconds": 67027,
+     "email": "a@x.com",
+     "name": "Name-16"
+    },
+    {
+     "sha": "sha19-17",
+     "seconds": 2135,
+     "email": "c@x.com",
+     "name": "Name-17"
+    },
+    {
+     "sha": "sha19-18",
+     "seconds": 80397,
+     "email": "c@x.com",
+     "name": "Name-18"
+    },
+    {
+     "sha": "sha19-19",
+     "seconds": 97315,
+     "email": "b@x.com",
+     "name": "Name-19"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 73,
+   "expected": {
+    "authors": {
+     "unknown": {
+      "name": "Name-12",
+      "hours": 2,
+      "commits": 2
+     },
+     "b@x.com": {
+      "name": "Name-10",
+      "hours": 4,
+      "commits": 3
+     },
+     "dup@x.com": {
+      "name": "Name-2",
+      "hours": 5,
+      "commits": 4
+     },
+     "a@x.com": {
+      "name": "Name-3",
+      "hours": 6,
+      "commits": 5
+     },
+     "c@x.com": {
+      "name": "Name-0",
+      "hours": 7,
+      "commits": 6
+     }
+    },
+    "total": {
+     "hours": 24,
+     "commits": 20
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha20-0",
+     "seconds": 31400,
+     "email": "",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha20-1",
+     "seconds": 22845,
+     "email": "a@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha20-2",
+     "seconds": 3844,
+     "email": "b@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha20-3",
+     "seconds": 60236,
+     "email": "b@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha20-4",
+     "seconds": 6019,
+     "email": "",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha20-5",
+     "seconds": 33633,
+     "email": "c@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha20-6",
+     "seconds": 15665,
+     "email": "c@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha20-7",
+     "seconds": 78037,
+     "email": "dup@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha20-8",
+     "seconds": 63868,
+     "email": "c@x.com",
+     "name": "Name-8"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 22,
+   "expected": {
+    "authors": {
+     "a@x.com": {
+      "name": "Name-1",
+      "hours": 0,
+      "commits": 1
+     },
+     "dup@x.com": {
+      "name": "Name-7",
+      "hours": 0,
+      "commits": 1
+     },
+     "unknown": {
+      "name": "Name-0",
+      "hours": 1,
+      "commits": 2
+     },
+     "b@x.com": {
+      "name": "Name-2",
+      "hours": 1,
+      "commits": 2
+     },
+     "c@x.com": {
+      "name": "Name-5",
+      "hours": 1,
+      "commits": 3
+     }
+    },
+    "total": {
+     "hours": 3,
+     "commits": 9
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha21-0",
+     "seconds": 53922,
+     "email": "dup@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha21-1",
+     "seconds": 60737,
+     "email": "",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha21-2",
+     "seconds": 2240,
+     "email": "dup@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha21-3",
+     "seconds": 70736,
+     "email": "a@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha21-4",
+     "seconds": 84106,
+     "email": "dup@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha21-5",
+     "seconds": 86919,
+     "email": "",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha21-6",
+     "seconds": 67254,
+     "email": "",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha21-7",
+     "seconds": 27804,
+     "email": "dup@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha21-8",
+     "seconds": 49964,
+     "email": "a@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha21-9",
+     "seconds": 53343,
+     "email": "dup@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha21-10",
+     "seconds": 5635,
+     "email": "",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha21-11",
+     "seconds": 58159,
+     "email": "",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha21-12",
+     "seconds": 37034,
+     "email": "c@x.com",
+     "name": "Name-12"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 0,
+   "expected": {
+    "authors": {
+     "c@x.com": {
+      "name": "Name-12",
+      "hours": 0,
+      "commits": 1
+     },
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 1,
+      "commits": 7
+     },
+     "unknown": {
+      "name": "Name-1",
+      "hours": 1,
+      "commits": 5
+     }
+    },
+    "total": {
+     "hours": 2,
+     "commits": 13
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha22-0",
+     "seconds": 95481,
+     "email": "b@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha22-1",
+     "seconds": 56414,
+     "email": "a@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha22-2",
+     "seconds": 28081,
+     "email": "a@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha22-3",
+     "seconds": 46417,
+     "email": "b@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha22-4",
+     "seconds": 10520,
+     "email": "c@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha22-5",
+     "seconds": 1754,
+     "email": "a@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha22-6",
+     "seconds": 50112,
+     "email": "dup@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha22-7",
+     "seconds": 22032,
+     "email": "a@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha22-8",
+     "seconds": 89162,
+     "email": "",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha22-9",
+     "seconds": 51235,
+     "email": "a@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha22-10",
+     "seconds": 99693,
+     "email": "a@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha22-11",
+     "seconds": 53361,
+     "email": "a@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha22-12",
+     "seconds": 75084,
+     "email": "dup@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha22-13",
+     "seconds": 45002,
+     "email": "a@x.com",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha22-14",
+     "seconds": 79432,
+     "email": "c@x.com",
+     "name": "Name-14"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 27,
+   "expected": {
+    "authors": {
+     "unknown": {
+      "name": "Name-8",
+      "hours": 0,
+      "commits": 1
+     },
+     "b@x.com": {
+      "name": "Name-0",
+      "hours": 1,
+      "commits": 2
+     },
+     "c@x.com": {
+      "name": "Name-4",
+      "hours": 1,
+      "commits": 2
+     },
+     "a@x.com": {
+      "name": "Name-1",
+      "hours": 7,
+      "commits": 10
+     }
+    },
+    "total": {
+     "hours": 9,
+     "commits": 15
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha23-0",
+     "seconds": 93959,
+     "email": "",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha23-1",
+     "seconds": 50126,
+     "email": "a@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha23-2",
+     "seconds": 47189,
+     "email": "dup@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha23-3",
+     "seconds": 15646,
+     "email": "a@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha23-4",
+     "seconds": 44082,
+     "email": "b@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha23-5",
+     "seconds": 62592,
+     "email": "a@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha23-6",
+     "seconds": 47994,
+     "email": "c@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha23-7",
+     "seconds": 64884,
+     "email": "c@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha23-8",
+     "seconds": 35081,
+     "email": "a@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha23-9",
+     "seconds": 44272,
+     "email": "",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha23-10",
+     "seconds": 60161,
+     "email": "c@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha23-11",
+     "seconds": 62495,
+     "email": "b@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha23-12",
+     "seconds": 13747,
+     "email": "a@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha23-13",
+     "seconds": 85852,
+     "email": "c@x.com",
+     "name": "Name-13"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 13,
+   "expected": {
+    "authors": {
+     "unknown": {
+      "name": "Name-0",
+      "hours": 0,
+      "commits": 2
+     },
+     "b@x.com": {
+      "name": "Name-4",
+      "hours": 0,
+      "commits": 2
+     },
+     "c@x.com": {
+      "name": "Name-6",
+      "hours": 1,
+      "commits": 4
+     },
+     "a@x.com": {
+      "name": "Name-1",
+      "hours": 2,
+      "commits": 6
+     }
+    },
+    "total": {
+     "hours": 3,
+     "commits": 14
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha24-0",
+     "seconds": 40372,
+     "email": "b@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha24-1",
+     "seconds": 11698,
+     "email": "",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha24-2",
+     "seconds": 72503,
+     "email": "",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha24-3",
+     "seconds": 71478,
+     "email": "",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha24-4",
+     "seconds": 1694,
+     "email": "",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha24-5",
+     "seconds": 65542,
+     "email": "b@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha24-6",
+     "seconds": 41115,
+     "email": "c@x.com",
+     "name": "Name-6"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 42,
+   "expected": {
+    "authors": {
+     "b@x.com": {
+      "name": "Name-0",
+      "hours": 1,
+      "commits": 2
+     },
+     "c@x.com": {
+      "name": "Name-6",
+      "hours": 1,
+      "commits": 1
+     },
+     "unknown": {
+      "name": "Name-1",
+      "hours": 2,
+      "commits": 4
+     }
+    },
+    "total": {
+     "hours": 4,
+     "commits": 7
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha25-0",
+     "seconds": 62121,
+     "email": "b@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha25-1",
+     "seconds": 94177,
+     "email": "b@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha25-2",
+     "seconds": 78218,
+     "email": "a@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha25-3",
+     "seconds": 39417,
+     "email": "dup@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha25-4",
+     "seconds": 97537,
+     "email": "a@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha25-5",
+     "seconds": 72647,
+     "email": "a@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha25-6",
+     "seconds": 28805,
+     "email": "dup@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha25-7",
+     "seconds": 7803,
+     "email": "dup@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha25-8",
+     "seconds": 51454,
+     "email": "dup@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha25-9",
+     "seconds": 96453,
+     "email": "",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha25-10",
+     "seconds": 67563,
+     "email": "a@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha25-11",
+     "seconds": 94592,
+     "email": "c@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha25-12",
+     "seconds": 92276,
+     "email": "c@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha25-13",
+     "seconds": 87474,
+     "email": "a@x.com",
+     "name": "Name-13"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 21,
+   "expected": {
+    "authors": {
+     "unknown": {
+      "name": "Name-9",
+      "hours": 0,
+      "commits": 1
+     },
+     "b@x.com": {
+      "name": "Name-0",
+      "hours": 1,
+      "commits": 2
+     },
+     "c@x.com": {
+      "name": "Name-11",
+      "hours": 1,
+      "commits": 2
+     },
+     "a@x.com": {
+      "name": "Name-2",
+      "hours": 3,
+      "commits": 9
+     }
+    },
+    "total": {
+     "hours": 5,
+     "commits": 14
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha26-0",
+     "seconds": 32437,
+     "email": "dup@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha26-1",
+     "seconds": 6160,
+     "email": "b@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha26-2",
+     "seconds": 93032,
+     "email": "a@x.com",
+     "name": "Name-2"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 4,
+   "expected": {
+    "authors": {
+     "dup@x.com": {
+      "name": "Name-0",
+      "hours": 0,
+      "commits": 1
+     },
+     "b@x.com": {
+      "name": "Name-1",
+      "hours": 0,
+      "commits": 1
+     },
+     "a@x.com": {
+      "name": "Name-2",
+      "hours": 0,
+      "commits": 1
+     }
+    },
+    "total": {
+     "hours": 0,
+     "commits": 3
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha27-0",
+     "seconds": 32678,
+     "email": "dup@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha27-1",
+     "seconds": 57494,
+     "email": "c@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha27-2",
+     "seconds": 27449,
+     "email": "a@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha27-3",
+     "seconds": 39977,
+     "email": "dup@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha27-4",
+     "seconds": 28711,
+     "email": "b@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha27-5",
+     "seconds": 97501,
+     "email": "dup@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha27-6",
+     "seconds": 66929,
+     "email": "a@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha27-7",
+     "seconds": 87622,
+     "email": "a@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha27-8",
+     "seconds": 62495,
+     "email": "a@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha27-9",
+     "seconds": 47792,
+     "email": "",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha27-10",
+     "seconds": 35128,
+     "email": "a@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha27-11",
+     "seconds": 26293,
+     "email": "c@x.com",
+     "name": "Name-11"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 26,
+   "expected": {
+    "authors": {
+     "b@x.com": {
+      "name": "Name-4",
+      "hours": 0,
+      "commits": 1
+     },
+     "unknown": {
+      "name": "Name-9",
+      "hours": 0,
+      "commits": 1
+     },
+     "c@x.com": {
+      "name": "Name-1",
+      "hours": 1,
+      "commits": 2
+     },
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 4,
+      "commits": 8
+     }
+    },
+    "total": {
+     "hours": 5,
+     "commits": 12
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha28-0",
+     "seconds": 167,
+     "email": "a@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha28-1",
+     "seconds": 12539,
+     "email": "dup@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha28-2",
+     "seconds": 86706,
+     "email": "a@x.com",
+     "name": "Name-2"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 6,
+   "expected": {
+    "authors": {
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 0,
+      "commits": 3
+     }
+    },
+    "total": {
+     "hours": 0,
+     "commits": 3
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha29-0",
+     "seconds": 78000,
+     "email": "",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha29-1",
+     "seconds": 92636,
+     "email": "c@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha29-2",
+     "seconds": 67427,
+     "email": "dup@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha29-3",
+     "seconds": 94607,
+     "email": "b@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha29-4",
+     "seconds": 65951,
+     "email": "",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha29-5",
+     "seconds": 20142,
+     "email": "c@x.com",
+     "name": "Name-5"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 120,
+   "expected": {
+    "authors": {
+     "dup@x.com": {
+      "name": "Name-2",
+      "hours": 2,
+      "commits": 1
+     },
+     "b@x.com": {
+      "name": "Name-3",
+      "hours": 2,
+      "commits": 1
+     },
+     "unknown": {
+      "name": "Name-0",
+      "hours": 4,
+      "commits": 2
+     },
+     "c@x.com": {
+      "name": "Name-1",
+      "hours": 4,
+      "commits": 2
+     }
+    },
+    "total": {
+     "hours": 12,
+     "commits": 6
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha30-0",
+     "seconds": 15145,
+     "email": "a@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha30-1",
+     "seconds": 43923,
+     "email": "",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha30-2",
+     "seconds": 27518,
+     "email": "a@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha30-3",
+     "seconds": 96731,
+     "email": "c@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha30-4",
+     "seconds": 9466,
+     "email": "c@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha30-5",
+     "seconds": 77245,
+     "email": "c@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha30-6",
+     "seconds": 25399,
+     "email": "",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha30-7",
+     "seconds": 66026,
+     "email": "",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha30-8",
+     "seconds": 49459,
+     "email": "b@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha30-9",
+     "seconds": 84046,
+     "email": "dup@x.com",
+     "name": "Name-9"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 50,
+   "expected": {
+    "authors": {
+     "b@x.com": {
+      "name": "Name-8",
+      "hours": 1,
+      "commits": 1
+     },
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 3,
+      "commits": 3
+     },
+     "unknown": {
+      "name": "Name-1",
+      "hours": 3,
+      "commits": 3
+     },
+     "c@x.com": {
+      "name": "Name-3",
+      "hours": 3,
+      "commits": 3
+     }
+    },
+    "total": {
+     "hours": 10,
+     "commits": 10
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha31-0",
+     "seconds": 24458,
+     "email": "b@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha31-1",
+     "seconds": 18274,
+     "email": "",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha31-2",
+     "seconds": 5326,
+     "email": "a@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha31-3",
+     "seconds": 10641,
+     "email": "a@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha31-4",
+     "seconds": 55053,
+     "email": "a@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha31-5",
+     "seconds": 76199,
+     "email": "",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha31-6",
+     "seconds": 60740,
+     "email": "c@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha31-7",
+     "seconds": 82576,
+     "email": "a@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha31-8",
+     "seconds": 57183,
+     "email": "a@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha31-9",
+     "seconds": 375,
+     "email": "",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha31-10",
+     "seconds": 65045,
+     "email": "dup@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha31-11",
+     "seconds": 60413,
+     "email": "b@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha31-12",
+     "seconds": 95041,
+     "email": "a@x.com",
+     "name": "Name-12"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 56,
+   "expected": {
+    "authors": {
+     "c@x.com": {
+      "name": "Name-6",
+      "hours": 1,
+      "commits": 1
+     },
+     "b@x.com": {
+      "name": "Name-0",
+      "hours": 2,
+      "commits": 2
+     },
+     "unknown": {
+      "name": "Name-1",
+      "hours": 3,
+      "commits": 3
+     },
+     "a@x.com": {
+      "name": "Name-2",
+      "hours": 6,
+      "commits": 7
+     }
+    },
+    "total": {
+     "hours": 12,
+     "commits": 13
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha32-0",
+     "seconds": 8762,
+     "email": "dup@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha32-1",
+     "seconds": 9040,
+     "email": "b@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha32-2",
+     "seconds": 52678,
+     "email": "c@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha32-3",
+     "seconds": 60664,
+     "email": "",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha32-4",
+     "seconds": 34090,
+     "email": "a@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha32-5",
+     "seconds": 48119,
+     "email": "a@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha32-6",
+     "seconds": 78048,
+     "email": "b@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha32-7",
+     "seconds": 85674,
+     "email": "a@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha32-8",
+     "seconds": 75768,
+     "email": "dup@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha32-9",
+     "seconds": 33460,
+     "email": "",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha32-10",
+     "seconds": 56594,
+     "email": "a@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha32-11",
+     "seconds": 8051,
+     "email": "dup@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha32-12",
+     "seconds": 55121,
+     "email": "b@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha32-13",
+     "seconds": 61673,
+     "email": "a@x.com",
+     "name": "Name-13"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 96,
+   "expected": {
+    "authors": {
+     "c@x.com": {
+      "name": "Name-2",
+      "hours": 2,
+      "commits": 1
+     },
+     "dup@x.com": {
+      "name": "Name-0",
+      "hours": 3,
+      "commits": 3
+     },
+     "unknown": {
+      "name": "Name-3",
+      "hours": 3,
+      "commits": 2
+     },
+     "b@x.com": {
+      "name": "Name-1",
+      "hours": 5,
+      "commits": 3
+     },
+     "a@x.com": {
+      "name": "Name-4",
+      "hours": 8,
+      "commits": 5
+     }
+    },
+    "total": {
+     "hours": 21,
+     "commits": 14
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha33-0",
+     "seconds": 12141,
+     "email": "",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha33-1",
+     "seconds": 59461,
+     "email": "dup@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha33-2",
+     "seconds": 64853,
+     "email": "",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha33-3",
+     "seconds": 40951,
+     "email": "a@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha33-4",
+     "seconds": 23914,
+     "email": "a@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha33-5",
+     "seconds": 98605,
+     "email": "c@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha33-6",
+     "seconds": 28506,
+     "email": "c@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha33-7",
+     "seconds": 34063,
+     "email": "c@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha33-8",
+     "seconds": 49821,
+     "email": "a@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha33-9",
+     "seconds": 21475,
+     "email": "b@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha33-10",
+     "seconds": 42567,
+     "email": "dup@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha33-11",
+     "seconds": 92827,
+     "email": "",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha33-12",
+     "seconds": 46761,
+     "email": "",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha33-13",
+     "seconds": 36527,
+     "email": "",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha33-14",
+     "seconds": 2657,
+     "email": "dup@x.com",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha33-15",
+     "seconds": 25486,
+     "email": "dup@x.com",
+     "name": "Name-15"
+    },
+    {
+     "sha": "sha33-16",
+     "seconds": 73201,
+     "email": "b@x.com",
+     "name": "Name-16"
+    },
+    {
+     "sha": "sha33-17",
+     "seconds": 98211,
+     "email": "b@x.com",
+     "name": "Name-17"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 88,
+   "expected": {
+    "authors": {
+     "c@x.com": {
+      "name": "Name-5",
+      "hours": 4,
+      "commits": 3
+     },
+     "b@x.com": {
+      "name": "Name-9",
+      "hours": 4,
+      "commits": 3
+     },
+     "unknown": {
+      "name": "Name-0",
+      "hours": 7,
+      "commits": 5
+     },
+     "a@x.com": {
+      "name": "Name-1",
+      "hours": 8,
+      "commits": 7
+     }
+    },
+    "total": {
+     "hours": 23,
+     "commits": 18
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha34-0",
+     "seconds": 13787,
+     "email": "b@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha34-1",
+     "seconds": 53394,
+     "email": "b@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha34-2",
+     "seconds": 72013,
+     "email": "a@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha34-3",
+     "seconds": 1996,
+     "email": "a@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha34-4",
+     "seconds": 40106,
+     "email": "dup@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha34-5",
+     "seconds": 93148,
+     "email": "",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha34-6",
+     "seconds": 86447,
+     "email": "",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha34-7",
+     "seconds": 16567,
+     "email": "b@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha34-8",
+     "seconds": 79443,
+     "email": "b@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha34-9",
+     "seconds": 5560,
+     "email": "b@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha34-10",
+     "seconds": 57885,
+     "email": "a@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha34-11",
+     "seconds": 57772,
+     "email": "c@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha34-12",
+     "seconds": 66651,
+     "email": "a@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha34-13",
+     "seconds": 86524,
+     "email": "",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha34-14",
+     "seconds": 28958,
+     "email": "c@x.com",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha34-15",
+     "seconds": 54916,
+     "email": "dup@x.com",
+     "name": "Name-15"
+    },
+    {
+     "sha": "sha34-16",
+     "seconds": 83767,
+     "email": "c@x.com",
+     "name": "Name-16"
+    },
+    {
+     "sha": "sha34-17",
+     "seconds": 1849,
+     "email": "",
+     "name": "Name-17"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 30,
+   "expected": {
+    "authors": {
+     "dup@x.com": {
+      "name": "Name-4",
+      "hours": 1,
+      "commits": 2
+     },
+     "c@x.com": {
+      "name": "Name-11",
+      "hours": 2,
+      "commits": 3
+     },
+     "b@x.com": {
+      "name": "Name-0",
+      "hours": 3,
+      "commits": 5
+     },
+     "a@x.com": {
+      "name": "Name-2",
+      "hours": 3,
+      "commits": 4
+     },
+     "unknown": {
+      "name": "Name-5",
+      "hours": 3,
+      "commits": 4
+     }
+    },
+    "total": {
+     "hours": 12,
+     "commits": 18
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha35-0",
+     "seconds": 44874,
+     "email": "dup@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha35-1",
+     "seconds": 58744,
+     "email": "a@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha35-2",
+     "seconds": 41355,
+     "email": "a@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha35-3",
+     "seconds": 81260,
+     "email": "",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha35-4",
+     "seconds": 939,
+     "email": "b@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha35-5",
+     "seconds": 56036,
+     "email": "a@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha35-6",
+     "seconds": 42729,
+     "email": "c@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha35-7",
+     "seconds": 92356,
+     "email": "c@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha35-8",
+     "seconds": 56850,
+     "email": "b@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha35-9",
+     "seconds": 89612,
+     "email": "c@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha35-10",
+     "seconds": 44655,
+     "email": "c@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha35-11",
+     "seconds": 21278,
+     "email": "b@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha35-12",
+     "seconds": 96928,
+     "email": "c@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha35-13",
+     "seconds": 43051,
+     "email": "b@x.com",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha35-14",
+     "seconds": 69205,
+     "email": "a@x.com",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha35-15",
+     "seconds": 23528,
+     "email": "b@x.com",
+     "name": "Name-15"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 18,
+   "expected": {
+    "authors": {
+     "unknown": {
+      "name": "Name-3",
+      "hours": 0,
+      "commits": 1
+     },
+     "b@x.com": {
+      "name": "Name-4",
+      "hours": 2,
+      "commits": 5
+     },
+     "c@x.com": {
+      "name": "Name-6",
+      "hours": 2,
+      "commits": 5
+     },
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 3,
+      "commits": 5
+     }
+    },
+    "total": {
+     "hours": 7,
+     "commits": 16
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha36-0",
+     "seconds": 38961,
+     "email": "dup@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha36-1",
+     "seconds": 71565,
+     "email": "b@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha36-2",
+     "seconds": 92934,
+     "email": "a@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha36-3",
+     "seconds": 40232,
+     "email": "",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha36-4",
+     "seconds": 63255,
+     "email": "dup@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha36-5",
+     "seconds": 91660,
+     "email": "a@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha36-6",
+     "seconds": 49076,
+     "email": "",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha36-7",
+     "seconds": 14887,
+     "email": "",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha36-8",
+     "seconds": 34626,
+     "email": "dup@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha36-9",
+     "seconds": 27580,
+     "email": "dup@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha36-10",
+     "seconds": 24379,
+     "email": "b@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha36-11",
+     "seconds": 85814,
+     "email": "dup@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha36-12",
+     "seconds": 7887,
+     "email": "a@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha36-13",
+     "seconds": 90892,
+     "email": "b@x.com",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha36-14",
+     "seconds": 77370,
+     "email": "",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha36-15",
+     "seconds": 34354,
+     "email": "a@x.com",
+     "name": "Name-15"
+    },
+    {
+     "sha": "sha36-16",
+     "seconds": 6698,
+     "email": "b@x.com",
+     "name": "Name-16"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 120,
+   "first_commit_add_minutes": 27,
+   "expected": {
+    "authors": {
+     "b@x.com": {
+      "name": "Name-1",
+      "hours": 2,
+      "commits": 4
+     },
+     "a@x.com": {
+      "name": "Name-2",
+      "hours": 2,
+      "commits": 4
+     },
+     "unknown": {
+      "name": "Name-3",
+      "hours": 2,
+      "commits": 4
+     },
+     "dup@x.com": {
+      "name": "Name-0",
+      "hours": 5,
+      "commits": 5
+     }
+    },
+    "total": {
+     "hours": 11,
+     "commits": 17
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha37-0",
+     "seconds": 62303,
+     "email": "c@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha37-1",
+     "seconds": 17056,
+     "email": "a@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha37-2",
+     "seconds": 88001,
+     "email": "c@x.com",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha37-3",
+     "seconds": 68327,
+     "email": "a@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha37-4",
+     "seconds": 35966,
+     "email": "a@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha37-5",
+     "seconds": 65937,
+     "email": "c@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha37-6",
+     "seconds": 15769,
+     "email": "dup@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha37-7",
+     "seconds": 17722,
+     "email": "c@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha37-8",
+     "seconds": 4909,
+     "email": "dup@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha37-9",
+     "seconds": 63548,
+     "email": "c@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha37-10",
+     "seconds": 40307,
+     "email": "",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha37-11",
+     "seconds": 75248,
+     "email": "",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha37-12",
+     "seconds": 20016,
+     "email": "b@x.com",
+     "name": "Name-12"
+    }
+   ],
+   "email_aliases": {
+    "dup@x.com": "a@x.com",
+    "": "empty@x.com"
+   },
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 3,
+   "expected": {
+    "authors": {
+     "unknown": {
+      "name": "Name-10",
+      "hours": 0,
+      "commits": 2
+     },
+     "b@x.com": {
+      "name": "Name-12",
+      "hours": 0,
+      "commits": 1
+     },
+     "c@x.com": {
+      "name": "Name-0",
+      "hours": 1,
+      "commits": 5
+     },
+     "a@x.com": {
+      "name": "Name-1",
+      "hours": 1,
+      "commits": 5
+     }
+    },
+    "total": {
+     "hours": 2,
+     "commits": 13
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha38-0",
+     "seconds": 84217,
+     "email": "c@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha38-1",
+     "seconds": 2512,
+     "email": "b@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha38-2",
+     "seconds": 20393,
+     "email": "",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha38-3",
+     "seconds": 30688,
+     "email": "a@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha38-4",
+     "seconds": 26463,
+     "email": "a@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha38-5",
+     "seconds": 18880,
+     "email": "a@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha38-6",
+     "seconds": 99797,
+     "email": "dup@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha38-7",
+     "seconds": 10443,
+     "email": "c@x.com",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha38-8",
+     "seconds": 20218,
+     "email": "dup@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha38-9",
+     "seconds": 27990,
+     "email": "a@x.com",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha38-10",
+     "seconds": 53803,
+     "email": "c@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha38-11",
+     "seconds": 30204,
+     "email": "c@x.com",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha38-12",
+     "seconds": 41238,
+     "email": "c@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha38-13",
+     "seconds": 51324,
+     "email": "",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha38-14",
+     "seconds": 13625,
+     "email": "b@x.com",
+     "name": "Name-14"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 16,
+   "expected": {
+    "authors": {
+     "c@x.com": {
+      "name": "Name-0",
+      "hours": 1,
+      "commits": 5
+     },
+     "b@x.com": {
+      "name": "Name-1",
+      "hours": 1,
+      "commits": 2
+     },
+     "unknown": {
+      "name": "Name-2",
+      "hours": 1,
+      "commits": 2
+     },
+     "dup@x.com": {
+      "name": "Name-6",
+      "hours": 1,
+      "commits": 2
+     },
+     "a@x.com": {
+      "name": "Name-3",
+      "hours": 2,
+      "commits": 4
+     }
+    },
+    "total": {
+     "hours": 6,
+     "commits": 15
+    }
+   }
+  },
+  {
+   "commits": [
+    {
+     "sha": "sha39-0",
+     "seconds": 82580,
+     "email": "a@x.com",
+     "name": "Name-0"
+    },
+    {
+     "sha": "sha39-1",
+     "seconds": 59323,
+     "email": "b@x.com",
+     "name": "Name-1"
+    },
+    {
+     "sha": "sha39-2",
+     "seconds": 66910,
+     "email": "",
+     "name": "Name-2"
+    },
+    {
+     "sha": "sha39-3",
+     "seconds": 40826,
+     "email": "dup@x.com",
+     "name": "Name-3"
+    },
+    {
+     "sha": "sha39-4",
+     "seconds": 20080,
+     "email": "b@x.com",
+     "name": "Name-4"
+    },
+    {
+     "sha": "sha39-5",
+     "seconds": 12850,
+     "email": "a@x.com",
+     "name": "Name-5"
+    },
+    {
+     "sha": "sha39-6",
+     "seconds": 45031,
+     "email": "dup@x.com",
+     "name": "Name-6"
+    },
+    {
+     "sha": "sha39-7",
+     "seconds": 86534,
+     "email": "",
+     "name": "Name-7"
+    },
+    {
+     "sha": "sha39-8",
+     "seconds": 29935,
+     "email": "b@x.com",
+     "name": "Name-8"
+    },
+    {
+     "sha": "sha39-9",
+     "seconds": 85796,
+     "email": "",
+     "name": "Name-9"
+    },
+    {
+     "sha": "sha39-10",
+     "seconds": 31644,
+     "email": "dup@x.com",
+     "name": "Name-10"
+    },
+    {
+     "sha": "sha39-11",
+     "seconds": 39973,
+     "email": "",
+     "name": "Name-11"
+    },
+    {
+     "sha": "sha39-12",
+     "seconds": 84297,
+     "email": "b@x.com",
+     "name": "Name-12"
+    },
+    {
+     "sha": "sha39-13",
+     "seconds": 45498,
+     "email": "",
+     "name": "Name-13"
+    },
+    {
+     "sha": "sha39-14",
+     "seconds": 28013,
+     "email": "a@x.com",
+     "name": "Name-14"
+    },
+    {
+     "sha": "sha39-15",
+     "seconds": 55534,
+     "email": "c@x.com",
+     "name": "Name-15"
+    }
+   ],
+   "email_aliases": {},
+   "max_commit_diff_minutes": 60,
+   "first_commit_add_minutes": 49,
+   "expected": {
+    "authors": {
+     "c@x.com": {
+      "name": "Name-15",
+      "hours": 1,
+      "commits": 1
+     },
+     "a@x.com": {
+      "name": "Name-0",
+      "hours": 2,
+      "commits": 3
+     },
+     "dup@x.com": {
+      "name": "Name-3",
+      "hours": 2,
+      "commits": 3
+     },
+     "b@x.com": {
+      "name": "Name-1",
+      "hours": 3,
+      "commits": 4
+     },
+     "unknown": {
+      "name": "Name-2",
+      "hours": 3,
+      "commits": 5
+     }
+    },
+    "total": {
+     "hours": 11,
+     "commits": 16
+    }
+   }
+  }
+ ]
+}
