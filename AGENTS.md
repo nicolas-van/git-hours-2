@@ -290,7 +290,9 @@ uv build && uv publish               # local build / release (normally via tag i
 - [x] Scaffold: `pyproject.toml` (uv_build, ruff, pyright strict, pytest+cov gate 90),
       `src/`, `tests/`, CI + release workflows, README, LICENSE, `.gitignore`,
       `.python-version`, uv.lock. CLI parses all §4 flags; pipeline modules are stubs.
-- [ ] CI green on GitHub for the scaffold push (matrix on ubuntu-22.04).
+- [x] CI green on GitHub (verified for the containerized scaffold push: all
+      4 matrix jobs, git 2.34.1 inside ubuntu:22.04, pyright 0 errors,
+      27 tests, coverage 95.83%).
 - [ ] Core: `gitrepo.py`, `estimate.py`, `report.py`, `dates.py`, then wire `cli.py`.
 - [ ] v0.1.0 tag → PyPI release of `git-hours-2`.
 - [ ] Post-release: compare output against original expectations on a real repo (e.g. re-run upstream logic in JS or check README's bootstrap figure qualitatively).
