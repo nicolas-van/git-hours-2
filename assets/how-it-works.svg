@@ -43,7 +43,7 @@
     <circle cx="190" cy="206" r="7"/>
     <circle cx="270" cy="206" r="7"/>
     <circle cx="520" cy="206" r="7"/>
-    <circle cx="640" cy="206" r="7" fill="#ffffff" stroke="#111827" stroke-width="2.5" stroke-dasharray="3 3"/>
+    <circle cx="640" cy="206" r="7"/>
   </g>
   <g font-size="12" fill="#374151" text-anchor="middle">
     <text x="90" y="230">09:00</text>
@@ -60,10 +60,6 @@
   <text x="288" y="306" font-size="12" fill="#b45309" text-anchor="middle" font-weight="600">session 1 = 195 min</text>
   <rect x="397" y="290" width="185" height="24" rx="12" fill="#fef3c7"/>
   <text x="489" y="306" font-size="12" fill="#b45309" text-anchor="middle" font-weight="600">session 2 = 225 min</text>
-
-  <!-- last commit note -->
-  <text x="672" y="258" font-size="11" fill="#6b7280" text-anchor="middle">the last commit</text>
-  <text x="672" y="272" font-size="11" fill="#6b7280" text-anchor="middle">never bills</text>
 
   <!-- total -->
   <rect x="192" y="322" width="396" height="26" rx="13" fill="#f3f4f6"/>
