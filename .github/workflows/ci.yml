@@ -9,18 +9,33 @@ on:
 jobs:
   checks:
     name: lint / typecheck / test (Python ${{ matrix.python-version }})
-    # Pinned to Ubuntu 22.04 on purpose: its older system git (~2.34) is part
-    # of the validation matrix (see AGENTS.md §2/§5.1). Do not bump to
-    # ubuntu-latest without deciding a new minimum-supported git version.
     runs-on: ubuntu-22.04
+    # Pinned to Ubuntu 22.04 on purpose, for its relatively old system git.
+    # NOTE: the bare ubuntu-22.04 runner image overrides git with its PPA
+    # build (~2.56!), so the real old git (2.34) is obtained by running inside
+    # the official ubuntu:22.04 container image with git from apt. Do not
+    # remove the container without revisiting the minimum-supported git.
+    container:
+      image: ubuntu:22.04
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
+      - name: Install Ubuntu-native git (2.34) and prerequisites
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            git ca-certificates curl tar gzip unzip
+
       - uses: actions/checkout@v4
 
       - uses: astral-sh/setup-uv@v6
+
+      - name: Set up Node.js (for pyright)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
 
       - name: Toolchain versions
         run: |

@@ -6,7 +6,7 @@ on:
 
 jobs:
   publish:
-    # Same runner pin as CI so releases are validated on the old git too.
+    # Plain runner (no old-git container needed: publishing builds/pure wheels).
     runs-on: ubuntu-22.04
     environment: pypi
     permissions:

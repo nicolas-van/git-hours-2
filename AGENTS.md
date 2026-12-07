@@ -41,9 +41,11 @@ clones there are not permanent; this document is the durable record).
 - **uv** manages everything: `pyproject.toml` + `uv.lock`, `uv_build` as build
   backend, `uv run ...` for all dev commands, `uv publish` for releases.
 - **GitHub Actions CI**: lint + pyright + pytest/coverage on a
-  Python 3.11 / 3.12 / 3.13 / 3.14 matrix, **pinned to `ubuntu-22.04`**
-  runners: their older system git (~2.34) is deliberately part of the
-  validation. Keep the pin unless the minimum-supported-git decision changes.
+  Python 3.11 / 3.12 / 3.13 / 3.14 matrix, running **inside an
+  `ubuntu:22.04` container** to validate against that release's old git (2.34).
+  Caveat discovered empirically: the *bare* `ubuntu-22.04` runner image ships a
+  PPA git (~2.56), so the container (git installed from jammy apt) is what makes
+  the pin meaningful. Keep it unless the minimum-supported-git decision changes.
 - **Tests + coverage**: `pytest` + `pytest-cov` (coverage.py), `--cov-fail-under`
   gate, results uploaded/reportable in CI.
 - **PyPI deployment** under the distribution name **`git-hours-2`**, via a release
@@ -114,9 +116,11 @@ unknown branch), `2` usage/argument error.
 
 ### 5.1 Commit collection
 
-**Minimum supported git: 2.15** (for `rev-parse --is-shallow-repository`). CI is
-pinned to ubuntu-22.04, which validates everything against git ~2.34; do not use
-newer git plumbing without raising the floor and recording it here.
+**Minimum supported git: 2.15** (for `rev-parse --is-shallow-repository`). CI
+runs in an `ubuntu:22.04` container, validating everything against git 2.34 from
+jammy's apt; do not use newer git plumbing without raising the floor and
+recording it here. (The bare `ubuntu-22.04` runner image is useless for this: it
+overrides git with a ~2.56 PPA build.)
 
 1. Refuse shallow repositories (upstream checks `.git/shallow`; we use
    `git rev-parse --is-shallow-repository` **on the resolved `-p` path** — fixes

@@ -73,9 +73,9 @@ uv run pyright               # strict type checking
 uv build                     # build sdist/wheel
 ```
 
-CI runs all of the above on Python 3.11–3.14, pinned to `ubuntu-22.04` runners
-so the tool is validated against that release's older `git` (2.34). See
-`AGENTS.md` for the full project directive.
+CI runs all of the above on Python 3.11–3.14, inside an `ubuntu:22.04`
+container using that release's own git (2.34), so the tool stays validated
+against an older git. See `AGENTS.md` for the full project directive.
 
 ## License & attribution
 
