@@ -13,11 +13,14 @@ bindings) which fails to build/install on modern Node versions, and its whole
 toolchain (Node 14, `np`, old eslint) is no longer maintained.
 
 The reimplementation must be a **faithful equivalent**: same CLI parameters and
-default values, same internal work-time detection algorithm, same report
-content (estimates, grouping, ordering) — with one owner-approved structural
-change: the JSON nests per-author entries under an `authors` key instead of
-mixing them with `total` at top level (§6). All of this in clean, typed,
-tested, dependency-light Python.
+default values, same report content structure semantics (estimates, grouping,
+ordering) — with two owner-approved structural/behavioral deviations, recorded
+in §5.2 and §6: (1) the JSON nests per-author entries under an `authors` key
+instead of mixing them with `total` at top level; (2) every coding session is
+credited `--first-commit-add`, fixing upstream's k−1 credit bug that
+contradicted its own documentation. Apart from those, the work-time detection
+algorithm follows upstream bit-for-bit. All of this in clean, typed, tested,
+dependency-light Python.
 
 **No public API product.** The original was never designed as an importable
 library: its `package.json` declared a `main` entry, but the module exported
@@ -142,7 +145,7 @@ exit non-zero; silently producing empty or partial results with exit 0 is a
 bug** (enforced by `tests/test_cli.py::TestExitCodeContract` and
 `tests/test_gitrepo.py::TestGitCommandFailuresSurface`).
 
-## 5. Algorithm contract (must match upstream exactly)
+## 5. Algorithm contract (upstream-faithful, with documented deviations)
 
 ### 5.1 Commit collection
 
@@ -176,13 +179,18 @@ email → `"unknown"`. Per group, sort author dates ascending (epoch seconds), t
 ```
 if len(dates) < 2: return 0 hours
 total = 0.0
+sessions = 1
 for each date except the last:
     diff_minutes = (next - date) / 60
     if diff_minutes < max_commit_diff_minutes:   # STRICT less-than, as in upstream code
         total += diff_minutes / 60               # same session: count the gap
     else:
-        total += first_commit_add_minutes / 60   # session break: blunt estimate of
-                                                 # the invisible work before `date`
+        sessions += 1
+        total += first_commit_add_minutes / 60   # close one session (credited),
+                                                 # open the next (credited too)
+total += first_commit_add_minutes / 60           # owner-approved deviation:
+                                                 # credit EVERY session (k), not
+                                                 # upstream's closed-only (k-1)
 return round_half_up(total)                      # int
 ```
 
@@ -190,9 +198,18 @@ Notes that are easy to get wrong:
 
 - Upstream README says "smaller **or equal**"; the upstream **code** uses `<`
   (a gap exactly equal to the threshold ends the session). Follow the code: `<`.
-- A long gap charges `first_commit_add` to the *earlier* commit (the presumed
-  session's first commit), not the later one; and the **last** commit of each
-  group never directly contributes.
+- **Session credit deviation (owner decision, 2026-12-07):** upstream credits
+  `first_commit_add` only to sessions *closed* by a big gap — k sessions
+  become k−1 credits, so each author's very first session is never credited,
+  contradicting upstream's own README/diagrams ("the work of the first commit
+  of a session cannot be seen"). We credit every session (k credits when
+  len(dates) >= 2; the <2-commit special case still returns 0). Net effect on
+  results: exactly one extra `first_commit_add` per author with >=2 commits —
+  verified on Vite's history (343 of 1432 authors, +686 h total). The
+  deviation is applied as the same float operation on the same accumulator as
+  the JS reference, and parity goldens are generated from the reference code
+  *including* the marked deviation line (tests/js/parity_harness.js).
+- The **last** commit of each group never directly contributes.
 - Rounding is per-author, then totals sum the *already rounded* per-author hours.
 - Use `math.floor(x + 0.5)` to reproduce JS `Math.round` (half-up toward +∞),
   **not** Python's banker's `round()`.
@@ -246,6 +263,10 @@ here) is treated as name `""`, email `"unknown"`.
   requires values.
 - Repo detection quirk: upstream needed you to be in the repo root *unless* `-p`
   was given; ours resolves `-p` properly.
+- **Session-credit bug**: upstream's `estimateHours` credits
+  `first_commit_add` only to sessions closed by a big gap (k−1 credits per
+  author), contradicting its README/step-3 diagram; each author's first
+  session's warm-up is lost. We credit every session (see §5.2 deviation).
 
 ## 8. Repository layout
 

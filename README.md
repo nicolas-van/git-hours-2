@@ -18,15 +18,15 @@ commits):
 {
   "authors": {
     "...": "...",
-    "...": { "name": "...", "hours": 1267, "commits": 919 },
-    "...": { "name": "...", "hours": 1384, "commits": 1910 },
-    "...": { "name": "...", "hours": 2208, "commits": 1528 }
+    "...": { "name": "...", "hours": 1269, "commits": 919 },
+    "...": { "name": "...", "hours": 1386, "commits": 1910 },
+    "...": { "name": "...", "hours": 2210, "commits": 1528 }
   },
-  "total": { "hours": 11925, "commits": 10010 }
+  "total": { "hours": 12611, "commits": 10010 }
 }
 ```
 
-About **six years of full-time work** went into the build tool you
+About **six and a half years of full-time work** went into the build tool you
 `npm install` without thinking. Run `git-hours-2` on your own repo and see.
 
 > **Note on accuracy:** the figures are heuristics based on commit timing.
@@ -45,28 +45,41 @@ run that idea today:
   has **zero runtime dependencies** — just Python and the `git` you already
   have.
 - **The same tool you remember.** Identical CLI options, defaults, and
-  session-detection algorithm as the original.
-- **Built to be trusted.** 350+ tests including golden comparisons against the
-  original's own code — and a live cross-check that reproduces the original's
-  output exactly on Vite's 10,010-commit history.
+  session detection as the original — plus one fix: *every* coding session
+  gets its warm-up credit (see below; the original's code missed each
+  author's very first session, contradicting its own documentation).
+- **Built to be trusted.** The algorithm is pinned by golden tests generated
+  from the original's own code (verbatim except the single documented fix),
+  and cross-checked on Vite's 10,010-commit history, where the difference
+  against the original is *exactly* +2 h per author with ≥2 commits — no
+  drift, no surprises.
 
 ## How it works
 
 `git-hours-2` cannot know how long you worked on each commit — so it infers
 *coding sessions* from commit timing, per author:
 
-![Session inference: gaps under the threshold are counted as work, a big gap ends the session and triggers its warm-up credit, and the still-open final session earns none](assets/how-it-works.svg)
+![Session inference: gaps under the threshold count as work, a big gap closes one session and starts a new one, and every session receives one fixed warm-up credit](assets/how-it-works.svg)
 
 1. **Sort each author's commits by time** and look at every gap between
    consecutive commits.
 2. **A gap under the threshold** (`--max-commit-diff`, default 120 min) is
-   assumed to be continued work: it counts toward the current session.
-3. **A gap over the threshold ends the session.** Nobody commits while they
-   code, so the work that led up to a session's *first* commit is invisible in
-   git — the session therefore receives a fixed warm-up credit
-   (`--first-commit-add`, default 120 min) when it ends.
-4. **A still-open final session earns no credit, and the last commit never
-   bills.** Each author's hours are rounded, and the totals are summed.
+   assumed to be continued work: it counts.
+3. **A gap at or over the threshold** closes the current session and starts a
+   new one; the gap itself never counts.
+4. **Every session receives one fixed warm-up credit**
+   (`--first-commit-add`, default 120 min) — nobody commits while they work,
+   so the lead-up to a session's first commit is invisible in git. The last
+   commit never bills, and an author with fewer than two commits counts as 0 h
+   (no session edges are visible at all). Hours are rounded per author, then
+   summed.
+
+> **A note on the original.** git-hours' own README and diagrams describe this
+> per-session credit, but its implementation only credited sessions *closed*
+> by a gap — every author's first session lost its warm-up. We follow the
+> documented intent: this is the one place where our numbers intentionally
+> differ from the original (it adds exactly one `--first-commit-add` per
+> author with two or more commits).
 
 A repo where people commit constantly is measured mostly by the gaps between
 commits; a repo of rare, big commits is measured by the warm-up estimates.

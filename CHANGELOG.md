@@ -27,6 +27,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Estimation: **every coding session now receives one `--first-commit-add`
+  credit** (documented deviation from upstream, which credits only sessions
+  closed by a big gap and thereby loses each author's first session warm-up,
+  contradicting its own README). Net effect: +`first-commit-add` once per
+  author with ≥2 commits; authors with a single commit still estimate 0 h.
+  Parity goldens regenerated from the upstream-derived reference including
+  the single marked deviation line.
+- README example (Vite) re-estimated with the corrected algorithm:
+  12,611 h across 10,010 commits; "How it works" steps, notes, and the
+  `assets/how-it-works.svg` diagram updated (work example now 420 min = 7 h).
 - Minimum supported Python lowered from 3.11 to **3.10** (`requires-python
   >=3.10`): the 3.11-only `datetime.UTC` alias was replaced by
   `datetime.timezone.utc`, and a trailing `Z` in ISO date-times is normalized
