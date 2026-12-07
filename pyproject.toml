@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "git-hours-2"
-version = "0.1.1"
+version = "0.1.2"
 description = "Estimate time spent on a git repository"
 readme = "README.md"
 license = "MIT"

@@ -38,7 +38,7 @@ commits):
 `git-hours-2` cannot know how long you worked on each commit — so it infers
 *coding sessions* from commit timing, per author:
 
-![Session inference: gaps under the threshold count as work, a big gap closes one session and starts a new one, and every session receives one fixed warm-up credit](assets/how-it-works.svg)
+![Session inference: gaps under the threshold count as work, a big gap closes one session and starts a new one, and every session receives one fixed warm-up credit](https://raw.githubusercontent.com/nicolas-van/git-hours-2/main/assets/how-it-works.svg)
 
 1. **Sort each author's commits by time** and look at every gap between
    consecutive commits.

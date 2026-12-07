@@ -6,38 +6,49 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Fixed
+## [0.1.2] - 2026-12-07
 
-- Fixes estimation algorithm that didn't behaved exactly as specified.
- 
+### Changed
+
+- The estimation algorithm now behaves exactly as documented — the session
+  model: sessions are detected from commit gaps (strict `<` threshold
+  kept), each session counts the time between its first and last commit,
+  and **every** session receives one `--first-commit-add` warm-up credit,
+  including each author's first session and a lone commit's zero-length
+  session. Upstream's implementation dropped those warm-ups (k−1 credits
+  per author, 0 h for single-commit authors), contradicting its own
+  README and diagrams. The net difference against the original is exactly
+  one credit per author — verified on Vite's real history: 14,789 h vs.
+  upstream's 11,925 h = +2 h x 1,432 authors, zero exceptions.
+- Parity goldens regenerated from the JS reference, which now implements
+  the same session model with the identical float operation order as the
+  Python code (they pin both implementations against each other).
+- README headline example re-measured with the corrected algorithm
+  (14,789 h over 10,010 commits) and author identities hidden.
+
+### Added
+
+- Invariant `--first-commit-add <= --max-commit-diff`: the CLI refuses
+  violations as `UsageError` with exit 2, `estimate_hours` asserts it,
+  and the help text / README document the pairing.
+- README "How it works" section with an annotated timeline diagram
+  (`assets/how-it-works.svg`) explaining session detection and credits,
+  including a worked example (420 min = 7 h).
+
 ## [0.1.1] - 2026-12-07
 
 ### Changed
 
-- Estimation rewritten as the **documented session model** (owner decision,
-  correcting upstream's minimalistic implementation, which contradicted its
-  own README/diagrams): sessions are detected from gaps (strict `<`
-  threshold kept), each session counts its first-to-last duration, and
-  **every** session receives one `--first-commit-add` warm-up credit —
-  including each author's first session and a lone commit's zero-length
-  session (upstream returned 0 hours there). Net difference vs. upstream's
-  code: exactly one credit per author. Verified on Vite's real history:
-  14,789 h vs. upstream's 11,925 h = +2 h x 1,432 authors, zero exceptions.
-- New CLI invariant: `--first-commit-add` must not exceed
-  `--max-commit-diff`; violations are refused as `UsageError` with exit 2
-  (and asserted in `estimate_hours` for programmatic misuse). Help text
-  and README document the pairing (`-a 300` examples now require `-d 300`).
-- Parity goldens regenerated from the JS reference, which now implements
-  the same session model with identical float operation order (they pin
-  both implementations against each other, not against upstream's bug).
-- README example (Vite) re-estimated with the corrected algorithm:
-  14,789 h across 10,010 commits; "How it works" steps, notes, and the
-  `assets/how-it-works.svg` diagram updated (work example now 420 min = 7 h).
-- Minimum supported Python lowered from 3.11 to **3.10** (`requires-python
-  >=3.10`): the 3.11-only `datetime.UTC` alias was replaced by
-  `datetime.timezone.utc`, and a trailing `Z` in ISO date-times is normalized
-  to `+00:00` before parsing (3.10's `fromisoformat` rejects it).
+- Minimum supported Python lowered to **3.10** (`requires-python >=3.10`):
+  3.11-only conveniences replaced (e.g. `datetime.UTC` ->
+  `datetime.timezone.utc`), and a trailing `Z` in ISO date-times is
+  normalized before parsing (3.10's `fromisoformat` rejects it).
 - CI test matrix widened to Python **3.10–3.15**.
+
+### Added
+
+- `CHANGELOG.md` with its upkeep rule (AGENTS.md §2).
+- README: pip-first installation recipes and PyPI/Python version shields.
 
 ## [0.1.0] - 2026-12-07
 
@@ -63,12 +74,13 @@ First release.
   executable (subprocess), avoiding the native-binding failure that broke the
   original project.
 - Test suite (pytest, ≥90% coverage gate) including golden parity cases
-  generated from upstream's verbatim JS, end-to-end tests over real temporary
+  generated from upstream's own JS, end-to-end tests over real temporary
   repositories, and a README/CLI drift guard.
 - GitHub Actions CI (Python matrix inside an `ubuntu:22.04` container with git
   2.34), coverage publishing to Coveralls, PyPI publishing via trusted
   publishing on version tags.
 
-[Unreleased]: https://github.com/nicolas-van/git-hours-2/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/nicolas-van/git-hours-2/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/nicolas-van/git-hours-2/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/nicolas-van/git-hours-2/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/nicolas-van/git-hours-2/releases/tag/v0.1.0
