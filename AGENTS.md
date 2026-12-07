@@ -16,6 +16,12 @@ The reimplementation must be a **faithful equivalent**: same CLI parameters and
 default values, same internal work-time detection algorithm, same JSON output
 shape — while being clean, typed, tested, and dependency-light Python.
 
+Like the original (`"main": "./src/index.js"` in package.json), it is also meant
+to be usable programmatically — but as a **first-class, side-effect-free Python
+API** (§7). The original's module entry point exported nothing and ran the whole
+CLI on `require()`; we design a real API instead of cloning that accident, using
+Python conventions rather than JS ones.
+
 Reference source studied: upstream commit `c589eea5174ee6439b68b4b437e443e7b6e4bf7b`
 (master, as of 2026-12-07), notably `src/index.js` (the entire implementation is
 that one file, ~350 lines) and `test/test-functional.js`. The algorithm matches
@@ -178,7 +184,132 @@ The original prints a JS stack trace on failure; we print a one-line `git-hours-
 error: <msg>` to stderr instead. A commit with a *null* author (upstream crashes
 here) is treated as name `""`, email `"unknown"`.
 
-## 7. Known upstream quirks — explicitly NOT reproduced
+## 7. Public Python API
+
+The CLI (`cli.py`) is a thin wrapper around the public API, not the other way
+around. `src/git_hours_2/__init__.py` re-exports the surface below, defines
+`__all__`, and **must be import side-effect-free** (fixing upstream's
+run-`main()`-on-import behavior). Everything not re-exported is internal.
+
+Pythonic conventions, not JS ones: synchronous functions (no promises),
+keyword-only options, frozen dataclasses instead of ad-hoc dict literals,
+timezone-aware `datetime` instead of epoch numbers / `Date` / moment objects,
+`str | os.PathLike[str]` repo paths normalized to `pathlib.Path`, exceptions
+instead of exit codes, no global mutable `config` — options are explicit
+arguments, defaulting to the §4 CLI defaults (single source of truth in
+`options.py`).
+
+### 7.1 Types
+
+```python
+@dataclass(frozen=True, slots=True)
+class Commit:
+    sha: str
+    date: datetime            # author date (§5.1), aware, stored in UTC
+    author_name: str          # "" when the commit has no author name
+    author_email: str         # "" when absent; groups as "unknown" (§6)
+    subject: str              # first line of the commit message
+
+@dataclass(frozen=True, slots=True)
+class AuthorWork:
+    email: str                # grouping key: alias applied, or "unknown"
+    name: str                 # author name of the group's first commit
+    hours: int                # rounded per §5.2
+    commits: int
+
+@dataclass(frozen=True, slots=True)
+class WorkReport:
+    authors: tuple[AuthorWork, ...]  # ordered by hours ascending (§6)
+    total_hours: int                   # sum of rounded per-author hours
+    total_commits: int                 # after dedup + filters (§5.1)
+```
+
+### 7.2 Functions
+
+```python
+def get_commits(
+    path: str | os.PathLike[str] = ".",
+    *,
+    branch: str | None = None,
+    since: datetime | date | None = None,    # None = "always"
+    until: datetime | date | None = None,    # None = "always"
+    include_merges: bool = True,
+) -> tuple[Commit, ...]: ...
+    # git layer of §5.1; naive datetimes / plain dates mean local time;
+    # window bounds are strict on both sides (§5.3)
+
+def estimate_hours(
+    dates: Iterable[datetime],
+    *,
+    max_commit_diff_minutes: int = 120,
+    first_commit_add_minutes: int = 120,
+) -> int: ...
+    # pure core of §5.2, bit-for-bit upstream semantics incl. strict "<"
+    # and math.floor(x + 0.5) rounding
+
+def estimate_work(
+    commits: Iterable[Commit],
+    *,
+    max_commit_diff_minutes: int = 120,
+    first_commit_add_minutes: int = 120,
+    email_aliases: Mapping[str, str] | None = None,   # OTHER → MAIN (§5.2)
+) -> WorkReport: ...
+    # grouping + per-author estimation (§5.2, §6); no I/O
+
+def analyze_repository(
+    path: str | os.PathLike[str] = ".",
+    *,
+    branch: str | None = None,
+    since: datetime | date | None = None,
+    until: datetime | date | None = None,
+    include_merges: bool = True,
+    max_commit_diff_minutes: int = 120,
+    first_commit_add_minutes: int = 120,
+    email_aliases: Mapping[str, str] | None = None,
+) -> WorkReport: ...
+    # convenience wrapper: get_commits + estimate_work
+
+def to_dict(report: WorkReport) -> dict[str, dict[str, str | int]]: ...
+    # the §6 structure as insertion-ordered dicts
+    # (email keys → {"name", "hours", "commits"}, then "total"); JSON-safe,
+    # no Any at the boundary
+
+def to_json(report: WorkReport, *, indent: int = 2) -> str: ...
+```
+
+Date *keywords* (`today`, `yesterday`, `thisweek`, `lastweek`) are a CLI input
+concern, resolved to `datetime`s in `dates.py` and passed to `get_commits`/
+`analyze_repository` as such. The API takes real datetimes, not strings — that
+is the main deliberate non-equivalence with the original, in the Pythonic
+direction.
+
+### 7.3 Errors
+
+`git_hours_2.errors` (re-exported from the root package): `GitHoursError`
+(base), `RepositoryError` (path is not a git repo / `git` executable missing),
+`ShallowRepositoryError`, `UnknownBranchError`, `InvalidDateError`,
+`InvalidAliasError`. API functions raise these; library callers must never see
+`SystemExit` from them. Only `cli.py` converts errors to stderr + exit 1, and
+bad argv (argparse, `InvalidDateError`, `InvalidAliasError` at the boundary) to
+exit 2.
+
+### 7.4 Example
+
+```python
+from git_hours_2 import analyze_repository, to_json
+
+report = analyze_repository("/home/dev/projects/some-repo", include_merges=False)
+print(report.total_hours, report.total_commits)
+for author in report.authors:
+    print(author.email, author.name, author.hours, author.commits)
+
+print(to_json(report))  # upstream-compatible JSON
+```
+
+Repo paths are used as given (`pathlib.Path`; no automatic `~` expansion —
+callers can `Path.home()` themselves).
+
+## 8. Known upstream quirks — explicitly NOT reproduced
 
 - The default `emailAliases = {'linus@torvalds.com': 'linus@linux.com'}` is dead
   code upstream (clobbered before use). Default alias map: empty.
@@ -188,8 +319,10 @@ here) is treated as name `""`, email `"unknown"`.
   requires values.
 - Repo detection quirk: upstream needed you to be in the repo root *unless* `-p`
   was given; ours resolves `-p` properly.
+- Module-entry quirk: `require('git-hours')` runs the CLI and exports nothing;
+  ours imports cleanly and exposes the explicit API (§7).
 
-## 8. Repository layout
+## 9. Repository layout
 
 ```
 git-hours-2/
@@ -202,20 +335,22 @@ git-hours-2/
 │   ├── ci.yml                 ← lint + pyright + pytest/coverage, matrix 3.11–3.14
 │   └── release.yml            ← on tag v*: uv build + uv publish to PyPI
 ├── src/git_hours_2/
-│   ├── __init__.py            ← __version__ (single source of truth)
+│   ├── __init__.py            ← __version__ (single source of truth) + public API re-exports, __all__ (§7)
 │   ├── __main__.py            ← python -m git_hours_2
-│   ├── cli.py                 ← argparse parsing → Options; main(argv) entry point
-│   ├── options.py             ← frozen dataclass Options + defaults
+│   ├── cli.py                 ← argparse parsing → Options; main(argv) entry point; thin wrapper over the API
+│   ├── options.py             ← frozen dataclass Options + defaults (shared with API defaults, §7)
+│   ├── errors.py              ← exception hierarchy (§7.3)
 │   ├── dates.py               ← keyword/date parsing → aware datetimes (clock injectable)
 │   ├── gitrepo.py             ← subprocess git backend: commits enumeration; only module touching git
 │   ├── estimate.py            ← estimate_hours(dates, ...) — pure function, the core algorithm
 │   ├── report.py              ← grouping, aliasing, totals, JSON rendering
 │   └── py.typed
 └── tests/
-    ├── test_estimate.py       ← algorithm edge cases (see §9)
+    ├── test_estimate.py       ← algorithm edge cases (see §10)
     ├── test_dates.py          ← keyword resolution (frozen clock), strict parsing
     ├── test_gitrepo.py        ← parsing of git output; real mini-repos in tmp_path
     ├── test_report.py         ← grouping/alias/order/total/JSON shape
+    ├── test_api.py            ← public surface: exports, purity of import, dataclasses, error types
     └── test_cli.py            ← end-to-end via main(argv) + real temp git repos; exit codes
 ```
 
@@ -223,7 +358,7 @@ Keep modules small and pure: `estimate.py` and `report.py` must have no I/O;
 `cli.py` wires everything; only `gitrepo.py` invokes subprocesses; the clock is a
 parameter/default so tests freeze time.
 
-## 9. Testing strategy
+## 10. Testing strategy
 
 - **Unit**: `estimate_hours` golden cases — <2 commits → 0; gap exactly == threshold
   → session break (strict `<`); multi-commit session accumulates the sum of gaps
@@ -240,10 +375,13 @@ parameter/default so tests freeze time.
   write `.git/shallow`).
 - **CLI**: run `main([...])` against temp repos; assert JSON shape, per-author
   hours, totals, exit codes for error paths.
+- **API**: `import git_hours_2` must have no side effects (no subprocesses, no
+  time reads); `__all__` matches §7; error paths raise `errors.*` types, never
+  `SystemExit`; API results and CLI output agree on the same repos.
 - Coverage gate: `--cov-fail-under=90` (raise toward 95+ as the suite matures; do
   not game coverage with no-op tests).
 
-## 10. Style & tooling conventions
+## 11. Style & tooling conventions
 
 - `ruff` for lint + format (`ruff check`, `ruff format`), line length 88–100,
   rules: default `E,F,I,UP,B,SIM,RSE`-ish; import sorting enforced.
@@ -252,10 +390,10 @@ parameter/default so tests freeze time.
 - Public functions: docstrings stating semantics (especially any that must match
   upstream bit-for-bit — cite the upstream line/decision in the docstring).
 - Commit messages: imperative, focused; keep the repo linear with PRs.
-- Never break the §4/§5/§6 contracts casually: algorithm/CLI changes require a
-  deliberate decision recorded in this file.
+- Never break the §4/§5/§6/§7 contracts casually: algorithm/CLI/API changes
+  require a deliberate decision recorded in this file.
 
-## 11. Common commands
+## 12. Common commands
 
 ```bash
 uv sync                              # install dev env
@@ -266,11 +404,12 @@ uv run pyright
 uv build && uv publish               # local build / release (normally via tag in CI)
 ```
 
-## 12. Status & next steps
+## 13. Status & next steps
 
 - [x] Study upstream (`src/index.js` @ `c589eea`), capture CLI/algorithm/output contracts (this file).
+- [x] Define the public Python API (§7): dataclasses, functions, exceptions; CLI is a thin wrapper.
 - [ ] Scaffold: `pyproject.toml`, `src/`, `tests/`, workflows, README, LICENSE, uv init/lock.
-- [ ] Core: `gitrepo.py`, `estimate.py`, `report.py`, `dates.py`, `cli.py`.
+- [ ] Core: `errors.py`, `gitrepo.py`, `estimate.py`, `report.py`, `dates.py`, `cli.py`, API exports in `__init__.py`.
 - [ ] CI green: lint, pyright strict, pytest+coverage matrix.
 - [ ] v0.1.0 tag → PyPI release of `git-hours-2`.
 - [ ] Post-release: compare output against original expectations on a real repo (e.g. re-run upstream logic in JS or check README's bootstrap figure qualitatively).
