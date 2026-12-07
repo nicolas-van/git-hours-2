@@ -12,14 +12,14 @@ Run it inside a git repository and it prints, as a human-readable table
 coding there, derived from their commit timestamps.
 
 **For example, the effort hidden in [Vite](https://github.com/vitejs/vite)**
-:
+(`git-hours-2 --json`, author entries elided):
 
 ```json
 {
   "authors": {
     "...": "1,432 authors"
   },
-  "totalHours": 14789.0,
+  "totalHours": 14792.504722222222,
   "totalCommits": 10010
 }
 ```
@@ -107,6 +107,7 @@ options:
 Examples:
 
 ```bash
+git-hours-2 --json                     # machine-readable report instead of the table
 git-hours-2 --max-commit-diff 240    # developers pause up to 4h between commits
 git-hours-2 --first-commit-add 60    # ~1 h of warm-up work before a session's first commit
 git-hours-2 --since yesterday
@@ -115,21 +116,23 @@ git-hours-2 --branch master
 ```
 
 By default the report is a human-readable table (authors ordered by
-estimated time, top 50 shown) with a total line:
+estimated time, biggest contributors first, top 50 shown) with a total line.
+Durations scale up to work-days and work-years for readability:
 
 ```text
-Author  Email              Time  Commits
-------  -----------------  ----  -------
-Bob     bob@example.com      9h      130
-Alice   alice@example.com    3h       42
+Author  Email                Time  Commits
+------  -----------------  ------  -------
+李明    user@example.com   1y 26d      400
+Bob     bob@example.com     1d 1h      130
+Alice   alice@example.com     3h       42
 
-Total: 12h (172 commits, 2 authors)
+Total: 1y 27d 4h (572 commits, 3 authors)
 ```
 
 For machine use, `--json` emits a JSON document with three top-level keys:
 `authors` (a map of author email to their name, estimated hours and commit
-count, sorted by hours ascending), `totalHours` and `totalCommits`. Hours
-are unrounded numbers.
+count, sorted by hours ascending), `totalHours` and `totalCommits`. Hour
+values are unrounded numbers (full float precision).
 
 ```json
 {
