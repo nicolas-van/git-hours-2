@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format is based
 on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-08
 
 ### Changed
 
@@ -17,7 +17,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - In JSON mode, the `total` object is replaced by top-level `totalHours` and
   `totalCommits` keys (breaking change).
 
-## [0.1.3] - 2026-16-07
+## [0.1.3] - 2026-12-07
 
 Re-publication without feature changes.
 
