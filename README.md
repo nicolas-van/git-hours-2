@@ -11,16 +11,12 @@ Run it inside a git repository and it prints, as JSON, how many hours each
 author most likely spent coding there, derived from their commit timestamps.
 
 **For example, the effort hidden in [Vite](https://github.com/vitejs/vite)**
-(1,432 authors, names hidden here — the tool reports them as recorded in
-commits):
+:
 
 ```json
 {
   "authors": {
-    "...": "...",
-    "...": { "name": "...", "hours": 1269, "commits": 919 },
-    "...": { "name": "...", "hours": 1386, "commits": 1910 },
-    "...": { "name": "...", "hours": 2210, "commits": 1528 }
+    "...": "1,432 authors"
   },
   "total": { "hours": 14789, "commits": 10010 }
 }
@@ -49,11 +45,8 @@ commits):
 4. **Every session receives one fixed warm-up credit**
    (`--first-commit-add`, default 120 min) — nobody commits while they work,
    so the lead-up to a session's first commit is invisible in git. Even a
-   lone commit forms a (zero-length) session and is credited; the last
-   commit never bills directly, and time after it stays invisible. Hours
-   are rounded per author, then summed. The credit may never exceed the
-   threshold itself (`-a` ≤ `-d`) — an invisible warm-up should not be worth
-   more than a full session.
+   lone commit forms a (zero-length) session and is credited. Hours
+   are rounded per author, then summed. 
 
 A repo where people commit constantly is measured mostly by the gaps between
 commits; a repo of rare, big commits is measured by the warm-up estimates.
