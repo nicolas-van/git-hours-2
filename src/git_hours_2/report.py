@@ -8,7 +8,7 @@ Output document shape (a deliberate modernization of upstream's flat
 mapping):
 
     {"authors": {"<email>": {"name", "hours", "commits"}, ...},
-     "total": {"hours", "commits"}}
+     "totalHours": float, "totalCommits": int}
 
 Author entries appear sorted by hours ascending by default (established by
 ``estimate.estimate_work``).
@@ -24,14 +24,10 @@ class AuthorEntry(TypedDict):
     commits: int
 
 
-class TotalsEntry(TypedDict):
-    hours: float
-    commits: int
-
-
 class ReportJson(TypedDict):
     authors: dict[str, AuthorEntry]
-    total: TotalsEntry
+    totalHours: float
+    totalCommits: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -62,5 +58,8 @@ class WorkReport:
             }
             for author in self.authors
         }
-        total: TotalsEntry = {"hours": self.total_hours, "commits": self.total_commits}
-        return {"authors": authors, "total": total}
+        return {
+            "authors": authors,
+            "totalHours": self.total_hours,
+            "totalCommits": self.total_commits,
+        }

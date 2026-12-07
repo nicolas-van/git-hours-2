@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import sys
+import unicodedata
 from collections.abc import Sequence
 from typing import NoReturn
 
@@ -224,6 +225,28 @@ def _analyze(options: Options) -> WorkReport:
 _TEXT_MAX_AUTHORS = 50
 
 
+def _display_width(text: str) -> int:
+    """Terminal cells ``text`` occupies (CLI-only presentation helper).
+
+    Mainstream terminals (Ubuntu/VTE, xterm, kitty, ...) render Unicode
+    characters with the East Asian Width property ``W`` (Wide) or ``F``
+    (Fullwidth) two cells wide, and combining marks zero cells wide;
+    everything else takes one cell. "Ambiguous" characters count as one,
+    matching non-East-Asian locale defaults. This is a heuristic like any
+    terminal's own, but it covers the CJK names that break naive ``len()``
+    table padding.
+    """
+    width = 0
+    for char in text:
+        if unicodedata.combining(char):
+            continue
+        if unicodedata.east_asian_width(char) in ("W", "F"):
+            width += 2
+        else:
+            width += 1
+    return width
+
+
 def format_duration(hours: float) -> str:
     """Format an hour amount for human display (CLI-only presentation).
 
@@ -268,16 +291,21 @@ def _render_text(work: WorkReport) -> str:
     ]
     headers = ("Author", "Email", "Time", "Commits")
 
-    widths = [len(h) for h in headers]
+    # Column widths in *display cells*, not code points: CJK names are two
+    # cells per character in the terminal, so f-string padding (len-based)
+    # would skew the table. Pad manually instead.
+    widths = [_display_width(h) for h in headers]
     for row in rows:
         for i, cell in enumerate(row):
-            widths[i] = max(widths[i], len(cell))
+            widths[i] = max(widths[i], _display_width(cell))
 
     def fmt_row(cells: Sequence[str]) -> str:
-        return "  ".join(
-            f"{cell:>{w}}" if i >= 2 else f"{cell:<{w}}"
-            for i, (cell, w) in enumerate(zip(cells, widths, strict=True))
-        )
+        columns: list[str] = []
+        for index, (cell, width) in enumerate(zip(cells, widths, strict=True)):
+            padding = " " * max(0, width - _display_width(cell))
+            # Right-align the numeric columns (Time, Commits); left-align text.
+            columns.append(padding + cell if index >= 2 else cell + padding)
+        return "  ".join(columns)
 
     lines = [fmt_row(headers), fmt_row(tuple("-" * w for w in widths))]
     lines.extend(fmt_row(row) for row in rows)

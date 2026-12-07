@@ -7,8 +7,9 @@
 
 Estimate time spent on a git repository.
 
-Run it inside a git repository and it prints, as JSON, how many hours each
-author most likely spent coding there, derived from their commit timestamps.
+Run it inside a git repository and it prints, as a human-readable table
+(or JSON with `--json`), how many hours each author most likely spent
+coding there, derived from their commit timestamps.
 
 **For example, the effort hidden in [Vite](https://github.com/vitejs/vite)**
 :
@@ -18,7 +19,8 @@ author most likely spent coding there, derived from their commit timestamps.
   "authors": {
     "...": "1,432 authors"
   },
-  "total": { "hours": 14789, "commits": 10010 }
+  "totalHours": 14789.0,
+  "totalCommits": 10010
 }
 ```
 
@@ -124,9 +126,10 @@ Alice   alice@example.com    3h       42
 Total: 12h (172 commits, 2 authors)
 ```
 
-For machine use, `--json` emits a JSON document with two top-level keys:
+For machine use, `--json` emits a JSON document with three top-level keys:
 `authors` (a map of author email to their name, estimated hours and commit
-count, sorted by hours ascending) and `total`. Hours are unrounded numbers.
+count, sorted by hours ascending), `totalHours` and `totalCommits`. Hours
+are unrounded numbers.
 
 ```json
 {
@@ -134,7 +137,8 @@ count, sorted by hours ascending) and `total`. Hours are unrounded numbers.
     "alice@example.com": { "name": "Alice", "hours": 3.0, "commits": 42 },
     "bob@example.com":   { "name": "Bob", "hours": 9.0, "commits": 130 }
   },
-  "total": { "hours": 12.0, "commits": 172 }
+  "totalHours": 12.0,
+  "totalCommits": 172
 }
 ```
 
@@ -148,7 +152,7 @@ The CLI is designed to be embedded in other applications:
   report" cases such as an empty repository or a date window that contains
   no commits, which return the same structure with zeroes (the `authors`
   key is always present, never omitted):
-  `{"authors": {}, "total": {"hours": 0, "commits": 0}}`. Hours are
+  `{"authors": {}, "totalHours": 0.0, "totalCommits": 0}`. Hours are
   unrounded numbers.
 - **stderr** carries a JSON error envelope whenever the exit code is
   non-zero: `{"error": {"type": "...", "message": "..."}}` where `type` is
@@ -158,7 +162,7 @@ The CLI is designed to be embedded in other applications:
 - `--help` and `--version` print plain text.
 
 ```bash
-git-hours-2 --json -p /some/repo | jq .total   # parse the report
+git-hours-2 --json -p /some/repo | jq .totalHours   # parse the report
 git-hours-2 -p /missing 2>&1 >/dev/null | jq .error.type   # → "RepositoryError"
 ```
 

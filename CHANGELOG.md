@@ -9,10 +9,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - Default output is now a human-readable text table (top 50 authors by
-  estimated time, with a total line); use `--json` for the previous
-  machine-readable JSON document.
+  estimated time, with a total line); use `--json` for the machine-readable
+  JSON document.
 - Hour values are no longer rounded in the report/JSON; JSON emits unrounded
   numbers (text mode formats durations for readability).
+- In JSON mode, the `total` object is replaced by top-level `totalHours` and
+  `totalCommits` keys (breaking change).
+
+### Fixed
+
+- Text table columns no longer misalign when author names contain wide
+  (East Asian) characters: padding is now computed in terminal cells.
 
 ## [0.1.3] - 2026-16-07
 

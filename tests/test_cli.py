@@ -4,6 +4,7 @@ import json
 import shutil
 import subprocess
 import sys
+import unicodedata
 from collections.abc import Sequence
 from datetime import datetime, timezone
 
@@ -63,7 +64,8 @@ def test_end_to_end_json_output(make_repo: MakeRepo, capsys: pytest.CaptureFixtu
             "bob@example.com": {"name": "Bob", "hours": 2.0, "commits": 1},
             "alice@example.com": {"name": "Alice", "hours": 3.0, "commits": 2},
         },
-        "total": {"hours": 5.0, "commits": 3},
+        "totalHours": 5.0,
+        "totalCommits": 3,
     }
 
 
@@ -108,7 +110,8 @@ def test_end_to_end_branch_merge_and_alias_options(
             "main@x.com": {"name": "Alt", "hours": 2.0, "commits": 1},
             "alice@example.com": {"name": "Alice", "hours": 3.0, "commits": 2},
         },
-        "total": {"hours": 5.0, "commits": 3},
+        "totalHours": 5.0,
+        "totalCommits": 3,
     }
 
 
@@ -121,7 +124,7 @@ def test_end_to_end_since_window(make_repo: MakeRepo, capsys: pytest.CaptureFixt
 
     assert cli.main(["--json", "-p", str(repo.path), "--since", "2026-01-01"]) == 0
     parsed = json.loads(capsys.readouterr().out)
-    assert parsed["total"]["commits"] == 2
+    assert parsed["totalCommits"] == 2
     # new1 -> new2 is a 150-minute gap (>= default 120): closes one session
     # and opens another; both are credited the default 2 h -> 4 h.
     assert parsed["authors"]["author@example.com"]["hours"] == 4.0
@@ -323,7 +326,8 @@ def test_analyze_wires_options_through_pipeline_modules(
     printed = json.loads(capsys.readouterr().out)
     assert printed == {
         "authors": {"me@x.com": {"name": "Me", "hours": 3.0, "commits": 5}},
-        "total": {"hours": 3.0, "commits": 5},
+        "totalHours": 3.0,
+        "totalCommits": 5,
     }
 
 
@@ -335,7 +339,8 @@ def test_end_to_end_empty_repository(
     assert cli.main(["--json", "-p", str(repo.path)]) == 0
     assert json.loads(capsys.readouterr().out) == {
         "authors": {},
-        "total": {"hours": 0.0, "commits": 0},
+        "totalHours": 0.0,
+        "totalCommits": 0,
     }
 
 
@@ -350,7 +355,7 @@ class TestExitCodeContract:
         repo = make_repo()
         repo.commit("base", "2026-01-01T10:00:00+00:00")
         assert cli.main(["--json", "-p", str(repo.path)]) == 0
-        assert json.loads(capsys.readouterr().out)["total"]["commits"] == 1
+        assert json.loads(capsys.readouterr().out)["totalCommits"] == 1
 
     @requires_git
     def test_unknown_branch_exits_one(
@@ -386,7 +391,8 @@ class TestExitCodeContract:
         assert cli.main(["--json", "-p", str(repo.path), "--since", "2035-01-01"]) == 0
         assert json.loads(capsys.readouterr().out) == {
             "authors": {},
-            "total": {"hours": 0.0, "commits": 0},
+            "totalHours": 0.0,
+            "totalCommits": 0,
         }
 
     def test_missing_git_exits_one(
@@ -503,6 +509,46 @@ def test_text_output_limits_to_50_authors(
     assert "55 authors" in out
 
 
+def test_text_table_aligns_wide_characters(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # CJK ideographs/kana occupy two terminal cells each (East Asian Width
+    # W/F). Naive len()-based padding misaligns the table whenever such a
+    # name appears; every table row must end at the same display column.
+    work = WorkReport(
+        authors=(
+            AuthorWork("akari@example.com", "\u6771\u96f2 \u3042\u304b\u308a", 12.0, 40),
+            AuthorWork("alice@example.com", "Alice", 3.0, 7),
+            AuthorWork(
+                "kim@example.com", "\u1100\u1161\u11a8 Kim", 5.0, 9
+            ),  # Hangul + combining jamos
+        ),
+        total_hours=20.0,
+        total_commits=56,
+    )
+
+    def fake_analyze(_options: Options) -> WorkReport:
+        return work
+
+    monkeypatch.setattr(cli, "_analyze", fake_analyze)
+    assert cli.main([]) == 0
+    out = capsys.readouterr().out
+
+    def cells(text: str) -> int:
+        # Independent width oracle: the terminal's own rule.
+        width = 0
+        for char in text:
+            if unicodedata.combining(char):
+                continue
+            width += 2 if unicodedata.east_asian_width(char) in ("W", "F") else 1
+        return width
+
+    table_rows = out.splitlines()[:5]  # header, separator, three author rows
+    assert len(table_rows) == 5
+    assert len({cells(row) for row in table_rows}) == 1, "\n".join(table_rows)
+    assert cells("\u6771\u96f2") == 4  # sanity: the oracle really counts wide twice
+
+
 def test_format_duration_human_units() -> None:
     f = cli.format_duration
     assert f(0) == "0h"
@@ -534,7 +580,7 @@ def test_json_mode_emits_unrounded_hours(
     assert cli.main(["--json"]) == 0
     parsed = json.loads(capsys.readouterr().out)
     assert parsed["authors"]["a@x.com"]["hours"] == pytest.approx(2.4)
-    assert parsed["total"]["hours"] == pytest.approx(4.8)
+    assert parsed["totalHours"] == pytest.approx(4.8)
 
 
 def test_json_error_envelope_still_on_stderr(

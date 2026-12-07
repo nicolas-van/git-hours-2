@@ -1,8 +1,8 @@
 """Report data shape (AGENTS.md §6).
 
-Locks the nested document contract: {"authors": {...}, "total": {...}}.
-The typed report is JSON-convertible via to_dict(); serialization/printing is
-the CLI's job (see test_cli.py).
+Locks the document contract: {"authors": {...}, "totalHours": ...,
+"totalCommits": ...}. The typed report is JSON-convertible via to_dict();
+serialization/printing is the CLI's job (see test_cli.py).
 """
 
 import dataclasses
@@ -27,14 +27,16 @@ def test_to_dict_produces_nested_document() -> None:
             "a@x.com": {"name": "A", "hours": 1.5, "commits": 2},
             "b@x.com": {"name": "B", "hours": 4.0, "commits": 9},
         },
-        "total": {"hours": 5.5, "commits": 11},
+        "totalHours": 5.5,
+        "totalCommits": 11,
     }
 
 
 def test_to_dict_empty_report_is_zeroed_structure() -> None:
     assert WorkReport((), 0.0, 0).to_dict() == {
         "authors": {},
-        "total": {"hours": 0.0, "commits": 0},
+        "totalHours": 0.0,
+        "totalCommits": 0,
     }
 
 
@@ -46,7 +48,7 @@ def test_authors_key_always_present_even_when_empty() -> None:
 
 def test_top_level_shape_is_stable() -> None:
     document = WorkReport((AuthorWork("a@x.com", "A", 1.0, 2),), 1.0, 2).to_dict()
-    assert list(document) == ["authors", "total"]
+    assert list(document) == ["authors", "totalHours", "totalCommits"]
 
 
 def test_hours_are_unrounded_floats() -> None:
@@ -55,7 +57,7 @@ def test_hours_are_unrounded_floats() -> None:
     assert work.authors[0].hours == pytest.approx(2.4)
     assert work.total_hours == pytest.approx(4.8)
     # Still JSON-serializable.
-    assert json.loads(json.dumps(work.to_dict()))["total"]["hours"] == pytest.approx(4.8)
+    assert json.loads(json.dumps(work.to_dict()))["totalHours"] == pytest.approx(4.8)
 
 
 def test_author_work_is_frozen() -> None:

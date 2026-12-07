@@ -143,7 +143,8 @@ pretty-printed JSON document (2-space indent). Errors go to
 "message": "<text>"}}` (types: `UsageError`, `InvalidDateError`,
 `RepositoryError`, `ShallowRepositoryError`, `UnknownBranchError`), so every
 machine-facing case speaks JSON — stdout carries the report on success
-(including empty repos: `{"authors": {}, "total": {"hours": 0, "commits": 0}}`),
+(including empty repos:
+`{"authors": {}, "totalHours": 0, "totalCommits": 0}`),
 stderr
 carries the error on failure; only `--help`/`--version` are plain text.
 Exit codes: `0` success, `1` runtime error (not a repo, shallow clone,
@@ -234,7 +235,10 @@ Notes that are easy to get wrong:
 
 **Default output is human-readable text** (owner decision): a table of
 authors ordered by estimated hours descending (limited to 50), followed by a
-total line. Hours are formatted for readability in text mode only.
+total line. Hours are formatted for readability in text mode only. Column
+padding counts terminal cells, not code points (East Asian Wide/Fullwidth
+characters are two cells), via stdlib `unicodedata` — no third-party
+dependency.
 
 **JSON mode (`--json`) — deliberate structural deviation from upstream
 (owner decision, 2026-12-07):**
@@ -249,19 +253,21 @@ unrounded numbers.
     "alice@example.com": { "name": "Alice", "hours": 3, "commits": 7 },
     "bob@example.com":   { "name": "Bob",   "hours": 11, "commits": 40 }
   },
-  "total": { "hours": 14, "commits": 47 }
+  "totalHours": 14,
+  "totalCommits": 47
 }
 ```
 
 Inside `authors`, entries stay **sorted by hours ascending** (Python dicts
 preserve insertion order, like JS objects — upstream semantics, kept).
 `name` is the author name of the group's first commit. Top-level key order is
-fixed: `authors`, then `total`. The `authors` key is **always present**, even
-when the repo is empty or the window filters everything out (then: `{}`).
+fixed: `authors`, then `totalHours`, then `totalCommits`. The `authors` key is
+**always present**, even when the repo is empty or the window filters
+everything out (then: `{}`).
 
-`total.commits` counts all collected commits after dedup and filters (including
+`totalCommits` counts all collected commits after dedup and filters (including
 `unknown`-author ones). An empty repo yields
-`{"authors": {}, "total": {"hours": 0, "commits": 0}}` — same structure, exit 0.
+`{"authors": {}, "totalHours": 0, "totalCommits": 0}` — same structure, exit 0.
 The original prints a JS stack trace on failure; we print the JSON error
 envelope (`{"error": {"type", "message"}}`, §4) to stderr instead, keeping
 stdout free of non-report content. A commit with a *null* author (upstream crashes

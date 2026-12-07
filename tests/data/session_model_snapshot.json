@@ -3469,10 +3469,8 @@
       "commits": 4
      }
     },
-    "total": {
-     "hours": 18.688888888888886,
-     "commits": 14
-    }
+    "totalHours": 18.688888888888886,
+    "totalCommits": 14
    }
   },
   {
@@ -3615,10 +3613,8 @@
       "commits": 6
      }
     },
-    "total": {
-     "hours": 5.635555555555555,
-     "commits": 18
-    }
+    "totalHours": 5.635555555555555,
+    "totalCommits": 18
    }
   },
   {
@@ -3751,10 +3747,8 @@
       "commits": 5
      }
     },
-    "total": {
-     "hours": 13.860555555555555,
-     "commits": 16
-    }
+    "totalHours": 13.860555555555555,
+    "totalCommits": 16
    }
   },
   {
@@ -3911,10 +3905,8 @@
       "commits": 4
      }
     },
-    "total": {
-     "hours": 12.717222222222222,
-     "commits": 20
-    }
+    "totalHours": 12.717222222222222,
+    "totalCommits": 20
    }
   },
   {
@@ -4045,10 +4037,8 @@
       "commits": 8
      }
     },
-    "total": {
-     "hours": 10.828333333333333,
-     "commits": 16
-    }
+    "totalHours": 10.828333333333333,
+    "totalCommits": 16
    }
   },
   {
@@ -4173,10 +4163,8 @@
       "commits": 4
      }
     },
-    "total": {
-     "hours": 7.995555555555555,
-     "commits": 15
-    }
+    "totalHours": 7.995555555555555,
+    "totalCommits": 15
    }
   },
   {
@@ -4202,10 +4190,8 @@
       "commits": 1
      }
     },
-    "total": {
-     "hours": 1.9666666666666666,
-     "commits": 1
-    }
+    "totalHours": 1.9666666666666666,
+    "totalCommits": 1
    }
   },
   {
@@ -4228,10 +4214,8 @@
       "commits": 1
      }
     },
-    "total": {
-     "hours": 1.9,
-     "commits": 1
-    }
+    "totalHours": 1.9,
+    "totalCommits": 1
    }
   },
   {
@@ -4332,10 +4316,8 @@
       "commits": 6
      }
     },
-    "total": {
-     "hours": 6.306111111111111,
-     "commits": 11
-    }
+    "totalHours": 6.306111111111111,
+    "totalCommits": 11
    }
   },
   {
@@ -4412,10 +4394,8 @@
       "commits": 3
      }
     },
-    "total": {
-     "hours": 0.8166666666666667,
-     "commits": 7
-    }
+    "totalHours": 0.8166666666666667,
+    "totalCommits": 7
    }
   },
   {
@@ -4463,10 +4443,8 @@
       "commits": 1
      }
     },
-    "total": {
-     "hours": 1.35,
-     "commits": 3
-    }
+    "totalHours": 1.35,
+    "totalCommits": 3
    }
   },
   {
@@ -4617,10 +4595,8 @@
       "commits": 6
      }
     },
-    "total": {
-     "hours": 14.864722222222222,
-     "commits": 19
-    }
+    "totalHours": 14.864722222222222,
+    "totalCommits": 19
    }
   },
   {
@@ -4704,10 +4680,8 @@
       "commits": 6
      }
     },
-    "total": {
-     "hours": 3.471666666666667,
-     "commits": 9
-    }
+    "totalHours": 3.471666666666667,
+    "totalCommits": 9
    }
   },
   {
@@ -4822,10 +4796,8 @@
       "commits": 3
      }
     },
-    "total": {
-     "hours": 7.15,
-     "commits": 13
-    }
+    "totalHours": 7.15,
+    "totalCommits": 13
    }
   },
   {
@@ -4962,10 +4934,8 @@
       "commits": 6
      }
     },
-    "total": {
-     "hours": 4.4752777777777775,
-     "commits": 17
-    }
+    "totalHours": 4.4752777777777775,
+    "totalCommits": 17
    }
   },
   {
@@ -5031,10 +5001,8 @@
       "commits": 3
      }
     },
-    "total": {
-     "hours": 0.5,
-     "commits": 6
-    }
+    "totalHours": 0.5,
+    "totalCommits": 6
    }
   },
   {
@@ -5179,10 +5147,8 @@
       "commits": 8
      }
     },
-    "total": {
-     "hours": 24.261666666666667,
-     "commits": 18
-    }
+    "totalHours": 24.261666666666667,
+    "totalCommits": 18
    }
   },
   {
@@ -5272,10 +5238,8 @@
       "commits": 4
      }
     },
-    "total": {
-     "hours": 7.5,
-     "commits": 10
-    }
+    "totalHours": 7.5,
+    "totalCommits": 10
    }
   },
   {
@@ -5401,10 +5365,8 @@
       "commits": 9
      }
     },
-    "total": {
-     "hours": 7.495833333333334,
-     "commits": 16
-    }
+    "totalHours": 7.495833333333334,
+    "totalCommits": 16
    }
   },
   {
@@ -5561,10 +5523,8 @@
       "commits": 6
      }
     },
-    "total": {
-     "hours": 24.508888888888887,
-     "commits": 20
-    }
+    "totalHours": 24.508888888888887,
+    "totalCommits": 20
    }
   },
   {
@@ -5655,10 +5615,8 @@
       "commits": 3
      }
     },
-    "total": {
-     "hours": 3.3,
-     "commits": 9
-    }
+    "totalHours": 3.3,
+    "totalCommits": 9
    }
   },
   {
@@ -5766,10 +5724,8 @@
       "commits": 7
      }
     },
-    "total": {
-     "hours": 1.8155555555555556,
-     "commits": 13
-    }
+    "totalHours": 1.8155555555555556,
+    "totalCommits": 13
    }
   },
   {
@@ -5894,10 +5850,8 @@
       "commits": 10
      }
     },
-    "total": {
-     "hours": 9.350277777777778,
-     "commits": 15
-    }
+    "totalHours": 9.350277777777778,
+    "totalCommits": 15
    }
   },
   {
@@ -6016,10 +5970,8 @@
       "commits": 6
      }
     },
-    "total": {
-     "hours": 3.9433333333333334,
-     "commits": 14
-    }
+    "totalHours": 3.9433333333333334,
+    "totalCommits": 14
    }
   },
   {
@@ -6091,10 +6043,8 @@
       "commits": 4
      }
     },
-    "total": {
-     "hours": 4.4847222222222225,
-     "commits": 7
-    }
+    "totalHours": 4.4847222222222225,
+    "totalCommits": 7
    }
   },
   {
@@ -6213,10 +6163,8 @@
       "commits": 9
      }
     },
-    "total": {
-     "hours": 5.193333333333333,
-     "commits": 14
-    }
+    "totalHours": 5.193333333333333,
+    "totalCommits": 14
    }
   },
   {
@@ -6261,10 +6209,8 @@
       "commits": 1
      }
     },
-    "total": {
-     "hours": 0.2,
-     "commits": 3
-    }
+    "totalHours": 0.2,
+    "totalCommits": 3
    }
   },
   {
@@ -6371,10 +6317,8 @@
       "commits": 8
      }
     },
-    "total": {
-     "hours": 5.447222222222223,
-     "commits": 12
-    }
+    "totalHours": 5.447222222222223,
+    "totalCommits": 12
    }
   },
   {
@@ -6412,10 +6356,8 @@
       "commits": 3
      }
     },
-    "total": {
-     "hours": 0.3,
-     "commits": 3
-    }
+    "totalHours": 0.3,
+    "totalCommits": 3
    }
   },
   {
@@ -6483,10 +6425,8 @@
       "commits": 2
      }
     },
-    "total": {
-     "hours": 12.0,
-     "commits": 6
-    }
+    "totalHours": 12.0,
+    "totalCommits": 6
    }
   },
   {
@@ -6581,10 +6521,8 @@
       "commits": 3
      }
     },
-    "total": {
-     "hours": 8.333333333333334,
-     "commits": 10
-    }
+    "totalHours": 8.333333333333334,
+    "totalCommits": 10
    }
   },
   {
@@ -6697,10 +6635,8 @@
       "commits": 7
      }
     },
-    "total": {
-     "hours": 11.791666666666666,
-     "commits": 13
-    }
+    "totalHours": 11.791666666666666,
+    "totalCommits": 13
    }
   },
   {
@@ -6821,10 +6757,8 @@
       "commits": 5
      }
     },
-    "total": {
-     "hours": 20.808333333333334,
-     "commits": 14
-    }
+    "totalHours": 20.808333333333334,
+    "totalCommits": 14
    }
   },
   {
@@ -6967,10 +6901,8 @@
       "commits": 7
      }
     },
-    "total": {
-     "hours": 24.429166666666667,
-     "commits": 18
-    }
+    "totalHours": 24.429166666666667,
+    "totalCommits": 18
    }
   },
   {
@@ -7115,10 +7047,8 @@
       "commits": 4
      }
     },
-    "total": {
-     "hours": 11.123055555555556,
-     "commits": 18
-    }
+    "totalHours": 11.123055555555556,
+    "totalCommits": 18
    }
   },
   {
@@ -7249,10 +7179,8 @@
       "commits": 5
      }
     },
-    "total": {
-     "hours": 6.951944444444444,
-     "commits": 16
-    }
+    "totalHours": 6.951944444444444,
+    "totalCommits": 16
    }
   },
   {
@@ -7386,10 +7314,8 @@
       "commits": 5
      }
     },
-    "total": {
-     "hours": 9.815277777777778,
-     "commits": 17
-    }
+    "totalHours": 9.815277777777778,
+    "totalCommits": 17
    }
   },
   {
@@ -7502,10 +7428,8 @@
       "commits": 5
      }
     },
-    "total": {
-     "hours": 1.8669444444444443,
-     "commits": 13
-    }
+    "totalHours": 1.8669444444444443,
+    "totalCommits": 13
    }
   },
   {
@@ -7632,10 +7556,8 @@
       "commits": 4
      }
     },
-    "total": {
-     "hours": 4.6402777777777775,
-     "commits": 15
-    }
+    "totalHours": 4.6402777777777775,
+    "totalCommits": 15
    }
   },
   {
@@ -7768,10 +7690,8 @@
       "commits": 5
      }
     },
-    "total": {
-     "hours": 12.455,
-     "commits": 16
-    }
+    "totalHours": 12.455,
+    "totalCommits": 16
    }
   }
  ]

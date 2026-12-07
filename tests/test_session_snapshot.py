@@ -45,7 +45,8 @@ class _AuthorEntry(TypedDict):
 
 class _ExpectedDoc(TypedDict):
     authors: dict[str, _AuthorEntry]
-    total: dict[str, float | int]
+    totalHours: float
+    totalCommits: int
 
 
 class _GroupCase(TypedDict):
@@ -112,8 +113,8 @@ def test_grouping_matches_snapshot(case: _GroupCase) -> None:
         assert got["name"] == exp["name"]
         assert got["hours"] == pytest.approx(exp["hours"])
         assert got["commits"] == exp["commits"]
-    assert document["total"]["hours"] == pytest.approx(case["expected"]["total"]["hours"])
-    assert document["total"]["commits"] == case["expected"]["total"]["commits"]
+    assert document["totalHours"] == pytest.approx(case["expected"]["totalHours"])
+    assert document["totalCommits"] == case["expected"]["totalCommits"]
 
 
 def test_snapshot_corpus_would_detect_threshold_operator_flip() -> None:
