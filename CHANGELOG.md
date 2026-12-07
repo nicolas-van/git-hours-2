@@ -9,10 +9,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - Default output is now a human-readable text table (top 50 authors by
-  estimated time, with a total line); use `--json` for the machine-readable
-  JSON document.
-- Hour values are no longer rounded in the report/JSON; JSON emits unrounded
-  numbers (text mode formats durations for readability).
+  estimated time, with a total line); use `-j`/`--json` for the
+  machine-readable JSON document.
+- Hour values are no longer rounded in the report; the JSON carries exact
+  values, and the text view formats durations for readability.
 - In JSON mode, the `total` object is replaced by top-level `totalHours` and
   `totalCommits` keys (breaking change).
 

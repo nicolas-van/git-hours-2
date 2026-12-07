@@ -42,8 +42,11 @@ def test_version_prints_package_version(flag: str, capsys: pytest.CaptureFixture
     assert __version__ in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("json_flag", ["--json", "-j"])
 @requires_git
-def test_end_to_end_json_output(make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]) -> None:
+def test_end_to_end_json_output(
+    json_flag: str, make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]
+) -> None:
     repo = make_repo()
     repo.commit(
         "a1", "2026-01-05T10:00:00+00:00", author_email="alice@example.com", author_name="Alice"
@@ -55,7 +58,7 @@ def test_end_to_end_json_output(make_repo: MakeRepo, capsys: pytest.CaptureFixtu
         "b1", "2026-01-05T10:30:00+00:00", author_email="bob@example.com", author_name="Bob"
     )
 
-    assert cli.main(["--json", "-p", str(repo.path)]) == 0
+    assert cli.main([json_flag, "-p", str(repo.path)]) == 0
     parsed = json.loads(capsys.readouterr().out)
     assert parsed == {
         # hours ascending inside "authors": Bob (lone commit, one credited

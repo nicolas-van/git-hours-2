@@ -17,7 +17,7 @@ default values, same report structure semantics (estimates, grouping,
 ordering) — with owner-approved deviations, recorded in §5.2 and §6: (1) the
 JSON nests per-author entries under an `authors` key instead of mixing them
 with `total` at top level; (2) the default report is a human-readable text
-table with `--json` opting into the JSON document; (3) the estimation follows the *session model*
+table with `-j`/`--json` opting into the JSON document; (3) the estimation follows the *session model*
 that upstream's README and diagrams describe — every session (including a
 lone commit's) receives one `--first-commit-add` credit — correcting
 upstream's accumulator code, which credited only gap-closed sessions and
@@ -107,7 +107,7 @@ original behavior was accidental ("as-reasonably-similar-as-possible", not a
 bug-for-bug parser clone).
 
 ```
-usage: git-hours-2 [-h] [-V] [--json] [-d MINUTES] [-a MINUTES] [-s DATE] [-u DATE]
+usage: git-hours-2 [-h] [-V] [-j] [-d MINUTES] [-a MINUTES] [-s DATE] [-u DATE]
                    [-e OTHER=MAIN]... [-m {true,false}] [-p PATH] [-b BRANCH]
 ```
 
@@ -123,7 +123,7 @@ usage: git-hours-2 [-h] [-V] [--json] [-d MINUTES] [-a MINUTES] [-s DATE] [-u DA
 | `-b`, `--branch` | name | `None` (all local branches) | Analyze only `refs/heads/<branch>`; unknown branch → error exit 1. |
 | `-h`, `--help` | — | — | argparse help, plus an epilog with upstream-style examples. |
 | `-V`, `--version` | — | — | Prints package version (argparse `version` action). Upstream uses `-V` (commander), so keep `-V` (plus the Pythonic `--version`). |
-| `--json` | bool | `False` | Select JSON output instead of the default human-readable text report (owner decision; breaking change). |
+| `-j`, `--json` | bool | `False` | Select JSON output instead of the default human-readable text report (owner decision; breaking change). |
 
 Accepted date keywords follow **upstream code**, not its README (the README mentions
 a `tonight` keyword that was never implemented; do not implement it either).
@@ -240,7 +240,7 @@ padding counts terminal cells, not code points (East Asian Wide/Fullwidth
 characters are two cells), via stdlib `unicodedata` — no third-party
 dependency.
 
-**JSON mode (`--json`) — deliberate structural deviation from upstream
+**JSON mode (`-j`/`--json`) — deliberate structural deviation from upstream
 (owner decision, 2026-12-07):**
 upstream emits a flat object mixing email keys with a reserved `total` key;
 ours nests authors under an `authors` key so the two top-level keys never

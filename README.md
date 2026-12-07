@@ -12,19 +12,22 @@ Run it inside a git repository and it prints, as a human-readable table
 coding there, derived from their commit timestamps.
 
 **For example, the effort hidden in [Vite](https://github.com/vitejs/vite)**
-(`git-hours-2 --json`, author entries elided):
+(real run; author identities replaced, only the top five contributors
+listed):
 
-```json
-{
-  "authors": {
-    "...": "1,432 authors"
-  },
-  "totalHours": 14792.504722222222,
-  "totalCommits": 10010
-}
+```text
+Author   Email                      Time  Commits
+-------  ------------------  -----------  -------
+User 01  user01@example.com    1y 26d 2h     1528
+User 02  user02@example.com  173d 1h 59m     1910
+User 03  user03@example.com  158d 5h 16m      919
+User 04  user04@example.com  121d 2h 39m      591
+User 05  user05@example.com   94d 5h 30m      495
+
+Total: 7y 99d (10010 commits, 1432 authors)
 ```
 
-**More than five years of full-time work** went into the build tool you
+**More than seven years of full-time work** went into the build tool you
 `npm install` without thinking. Run `git-hours-2` on your own repo and see.
 
 > **Note on accuracy:** the figures are heuristics based on commit timing.
@@ -47,8 +50,8 @@ coding there, derived from their commit timestamps.
 4. **Every session receives one fixed warm-up credit**
    (`--first-commit-add`, default 120 min) — nobody commits while they work,
    so the lead-up to a session's first commit is invisible in git. Even a
-   lone commit forms a (zero-length) session and is credited. Hours are
-   kept unrounded in the report; the text view formats them for readability.
+   lone commit forms a (zero-length) session and is credited. The text view
+   formats the hour figures for readability (work-days, work-years).
 
 A repo where people commit constantly is measured mostly by the gaps between
 commits; a repo of rare, big commits is measured by the warm-up estimates.
@@ -83,7 +86,7 @@ $ git-hours-2
 options:
   -h, --help                     output usage information
   -V, --version                  output the version number
-      --json                     output the report as JSON (default: human-readable text)
+  -j, --json                     output the report as JSON (default: human-readable text)
   -d, --max-commit-diff MINUTES  maximum difference in minutes between commits
                                  counted to one session. Default: 120
                                  (must be >= --first-commit-add)
@@ -107,7 +110,7 @@ options:
 Examples:
 
 ```bash
-git-hours-2 --json                     # machine-readable report instead of the table
+git-hours-2 -j                         # machine-readable report instead of the table
 git-hours-2 --max-commit-diff 240    # developers pause up to 4h between commits
 git-hours-2 --first-commit-add 60    # ~1 h of warm-up work before a session's first commit
 git-hours-2 --since yesterday
@@ -115,24 +118,12 @@ git-hours-2 --since 2015-01-31
 git-hours-2 --branch master
 ```
 
-By default the report is a human-readable table (authors ordered by
-estimated time, biggest contributors first, top 50 shown) with a total line.
-Durations scale up to work-days and work-years for readability:
+The default table lists the biggest contributors first (top 50 shown) and
+ends with the total line, as in the Vite example above.
 
-```text
-Author  Email                Time  Commits
-------  -----------------  ------  -------
-李明    user@example.com   1y 26d      400
-Bob     bob@example.com     1d 1h      130
-Alice   alice@example.com     3h       42
-
-Total: 1y 27d 4h (572 commits, 3 authors)
-```
-
-For machine use, `--json` emits a JSON document with three top-level keys:
-`authors` (a map of author email to their name, estimated hours and commit
-count, sorted by hours ascending), `totalHours` and `totalCommits`. Hour
-values are unrounded numbers (full float precision).
+For machine use, `-j`/`--json` emits a JSON document with three top-level
+keys: `authors` (a map of author email to their name, estimated hours and
+commit count, sorted by hours ascending), `totalHours` and `totalCommits`.
 
 ```json
 {
@@ -151,12 +142,11 @@ The CLI is designed to be embedded in other applications:
 
 - **Default (text)**: stdout carries a human-readable table (top 50 authors
   by estimated time, descending) and a total line.
-- **`--json`**: stdout carries the report JSON — including "nothing to
+- **`-j`/`--json`**: stdout carries the report JSON — including "nothing to
   report" cases such as an empty repository or a date window that contains
   no commits, which return the same structure with zeroes (the `authors`
   key is always present, never omitted):
-  `{"authors": {}, "totalHours": 0.0, "totalCommits": 0}`. Hours are
-  unrounded numbers.
+  `{"authors": {}, "totalHours": 0.0, "totalCommits": 0}`.
 - **stderr** carries a JSON error envelope whenever the exit code is
   non-zero: `{"error": {"type": "...", "message": "..."}}` where `type` is
   one of `UsageError`, `InvalidDateError`, `RepositoryError`,
@@ -165,7 +155,7 @@ The CLI is designed to be embedded in other applications:
 - `--help` and `--version` print plain text.
 
 ```bash
-git-hours-2 --json -p /some/repo | jq .totalHours   # parse the report
+git-hours-2 -j -p /some/repo | jq .totalHours   # parse the report
 git-hours-2 -p /missing 2>&1 >/dev/null | jq .error.type   # → "RepositoryError"
 ```
 
