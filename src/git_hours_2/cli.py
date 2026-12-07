@@ -207,6 +207,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     options = to_options(parser.parse_args(argv))
     try:
         output = _analyze(options)
+    except dates.InvalidDateError as exc:
+        # AGENTS.md §4: bad date values are usage errors (exit 2).
+        print(f"git-hours-2: error: {exc}", file=sys.stderr)
+        return 2
     except NotImplementedError as exc:
         print(f"git-hours-2: error: {exc}", file=sys.stderr)
         return 1

@@ -1,13 +1,25 @@
 """Date-range keyword resolution (AGENTS.md §4, §5.3).
 
-Planned semantics (upstream moment.js parity):
-- Keywords ``today``/``yesterday`` -> local midnight of that day; ``thisweek``/
-  ``lastweek`` -> local midnight Sunday-start week bounds; ``always`` -> None.
-- Anything else parsed strictly as ``YYYY-MM-DD`` or an ISO 8601 date-time.
-- Bounds are exclusive on both sides when filtering commits (``since < d < until``).
+Semantics mirror upstream `parseInputDate` (moment.js, commit c589eea):
+- ``today``/``yesterday`` -> local midnight of that day.
+- ``thisweek``/``lastweek`` -> local midnight of the Sunday-start week
+  (moment.js default locale week start).
+- ``always`` -> None (unbounded).
+- Anything else parsed as ISO 8601 (``YYYY-MM-DD`` at minimum); naive values
+  mean local time. Unlike moment ("parses anything"), garbage is rejected with
+  `InvalidDateError`, which the CLI maps to exit 2.
+
+The returned datetimes are timezone-aware; comparison with commit dates is
+exclusive on both sides and happens in `gitrepo` (AGENTS.md §5.3).
 """
 
-from datetime import datetime
+from datetime import date, datetime, time, timedelta
+
+_WEEK_START_MONDAY_OFFSET = 1  # weekday(): Monday=0; we need Sunday=0.
+
+
+class InvalidDateError(ValueError):
+    """Raised for an unusable --since/--until value (CLI: usage error, exit 2)."""
 
 
 def resolve_date_bound(value: str, *, now: datetime | None = None) -> datetime | None:
@@ -19,5 +31,38 @@ def resolve_date_bound(value: str, *, now: datetime | None = None) -> datetime |
 
     Returns:
         The boundary as an aware datetime, or None for ``always``.
+
+    Raises:
+        InvalidDateError: If ``value`` is neither a keyword nor a parseable date.
     """
-    raise NotImplementedError("scaffold: date keyword resolution is not implemented yet")
+    reference = (datetime.now() if now is None else now).astimezone()
+    keyword = value.strip().lower()
+    if keyword == "always":
+        return None
+    if keyword == "today":
+        return _local_midnight_on(reference.date())
+    if keyword == "yesterday":
+        return _local_midnight_on(reference.date() - timedelta(days=1))
+    if keyword in ("thisweek", "lastweek"):
+        days_since_sunday = (reference.weekday() + _WEEK_START_MONDAY_OFFSET) % 7
+        week_start = reference.date() - timedelta(days=days_since_sunday)
+        if keyword == "lastweek":
+            week_start -= timedelta(days=7)
+        return _local_midnight_on(week_start)
+    return _parse_iso_local(value)
+
+
+def _local_midnight_on(day: date) -> datetime:
+    """Start of ``day`` in local time (wall-clock midnight, DST-aware)."""
+    return datetime.combine(day, time.min).astimezone()
+
+
+def _parse_iso_local(value: str) -> datetime:
+    """Parse an ISO date/datetime; naive input is interpreted as local time."""
+    try:
+        parsed = datetime.fromisoformat(value.strip())
+    except ValueError:
+        raise InvalidDateError(
+            f"invalid date {value!r} (expected yyyy-mm-dd or an ISO 8601 date-time)"
+        ) from None
+    return parsed.astimezone() if parsed.tzinfo is None else parsed

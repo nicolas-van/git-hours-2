@@ -45,6 +45,13 @@ def test_scaffold_pipeline_reports_not_implemented(
     assert "not implemented" in captured.err
 
 
+def test_invalid_since_is_a_usage_error(capsys: pytest.CaptureFixture[str]) -> None:
+    # AGENTS.md §4: bad dates exit 2. Resolution happens after parsing, so this
+    # is exercised through main(), not argparse types.
+    assert cli.main(["--since", "tonight"]) == 2
+    assert "invalid date" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize(
     "argv",
     [
