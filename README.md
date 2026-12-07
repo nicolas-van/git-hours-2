@@ -5,8 +5,9 @@ Estimate time spent on a git repository.
 Run it inside a git repository and it prints, as JSON, how many hours each
 author most likely spent coding there, derived from their commit timestamps.
 
-> **Status: scaffold.** The CLI argument surface and project tooling are in
-> place; the estimation engine is not implemented yet.
+> **Status: functional.** The full estimation engine is implemented and verified
+> for bit-for-bit parity with the original algorithm; a first PyPI release is
+> pending.
 
 ## Install
 

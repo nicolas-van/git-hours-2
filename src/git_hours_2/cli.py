@@ -196,9 +196,9 @@ def _analyze(options: Options) -> str:
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point; returns the process exit code (AGENTS.md §4).
 
-    Exit codes: 0 success, 1 runtime error (incl. "not implemented yet" during
-    the scaffold phase), 2 usage/argument error (raised by argparse as
-    SystemExit).
+    Exit codes: 0 success, 1 runtime error (repo access, shallow clone,
+    unknown branch), 2 usage/argument error (argparse errors raise SystemExit
+    directly; invalid date values map here).
     """
     parser = build_parser()
     options = to_options(parser.parse_args(argv))
@@ -210,9 +210,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
     except gitrepo.GitHoursError as exc:
         # AGENTS.md §4/§6: runtime errors get a clean one-line message, exit 1.
-        print(f"git-hours-2: error: {exc}", file=sys.stderr)
-        return 1
-    except NotImplementedError as exc:
         print(f"git-hours-2: error: {exc}", file=sys.stderr)
         return 1
     print(output)

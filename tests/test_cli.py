@@ -289,6 +289,15 @@ def test_analyze_wires_options_through_pipeline_modules(
     }
 
 
+@requires_git
+def test_end_to_end_empty_repository(
+    make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]
+) -> None:
+    repo = make_repo()
+    assert cli.main(["-p", str(repo.path)]) == 0
+    assert json.loads(capsys.readouterr().out) == {"total": {"hours": 0, "commits": 0}}
+
+
 def test_module_entry_point_runs() -> None:
     result = subprocess.run(
         [sys.executable, "-m", "git_hours_2", "--version"],
