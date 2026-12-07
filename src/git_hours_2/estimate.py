@@ -1,15 +1,22 @@
 """Work-time estimation — the core algorithm (AGENTS.md §5.2).
 
-Must reproduce upstream `src/index.js` (commit c589eea) bit-for-bit, including:
-strict ``<`` session-gap comparison and half-up rounding via
-``math.floor(x + 0.5)`` (JS ``Math.round`` parity, not Python's ``round``).
+Reproduces upstream `estimateHours`/`groupBy` logic from `src/index.js`
+(commit c589eea) bit-for-bit, including two details easy to get wrong:
+
+- the session-gap comparison is strict ``<`` (upstream code, despite the
+  README wording "smaller or equal"): a gap exactly equal to the threshold
+  ENDS the session and charges ``first_commit_add`` instead;
+- rounding is JS ``Math.round`` parity: half-up toward +infinity via
+  ``math.floor(x + 0.5)``, NOT Python's banker's ``round()``.
 """
 
+import itertools
+import math
 from collections.abc import Iterable, Mapping
 from datetime import datetime
 
 from git_hours_2.gitrepo import Commit
-from git_hours_2.report import WorkReport
+from git_hours_2.report import AuthorWork, WorkReport
 
 
 def estimate_hours(
@@ -18,13 +25,24 @@ def estimate_hours(
     max_commit_diff_minutes: int,
     first_commit_add_minutes: int,
 ) -> int:
-    """Estimate spent hours for one author's sorted-ascending commit dates.
+    """Estimate spent hours from one author's commit dates (AGENTS.md §5.2).
 
-    Fewer than two dates -> 0. Each non-last commit adds its gap to the next
-    commit when the gap is strictly under the session threshold, otherwise the
-    ``first_commit_add_minutes`` blunt estimate.
+    Pairs each commit with its successor in ascending time order: a gap
+    strictly under the threshold counts as same-session time; a larger gap
+    credits the blunt ``first_commit_add_minutes`` estimate for the earlier
+    commit (the session's invisible start). The last commit never bills.
     """
-    raise NotImplementedError("scaffold: hour estimation algorithm is not implemented yet")
+    sorted_dates = sorted(dates)
+    if len(sorted_dates) < 2:
+        return 0
+    total = 0.0
+    for current, following in itertools.pairwise(sorted_dates):
+        diff_minutes = (following - current).total_seconds() / 60
+        if diff_minutes < max_commit_diff_minutes:
+            total += diff_minutes / 60
+        else:
+            total += first_commit_add_minutes / 60
+    return round_half_up(total)
 
 
 def estimate_work(
@@ -34,8 +52,39 @@ def estimate_work(
     first_commit_add_minutes: int,
     email_aliases: Mapping[str, str],
 ) -> WorkReport:
-    """Group commits by (aliased) author email and estimate per-author hours.
+    """Group commits by (aliased) author email and estimate per-author work.
 
-    Empty email groups under the key ``"unknown"`` (AGENTS.md §5.2, §6).
+    Mirrors upstream ordering quirks (AGENTS.md §5.2, §6): stable sort by
+    hours ascending, author name taken from the group's first scanned commit,
+    total hours summed AFTER per-author rounding, ``"unknown"`` for empty
+    emails, alias map applied to the (defaulted) email key.
     """
-    raise NotImplementedError("scaffold: per-author work estimation is not implemented yet")
+    commit_list = tuple(commits)
+    groups: dict[str, list[Commit]] = {}
+    for commit in commit_list:
+        email = commit.author_email or "unknown"
+        email = email_aliases.get(email, email)
+        groups.setdefault(email, []).append(commit)
+
+    authors: list[AuthorWork] = []
+    for email, group in groups.items():
+        hours = estimate_hours(
+            (commit.date for commit in group),
+            max_commit_diff_minutes=max_commit_diff_minutes,
+            first_commit_add_minutes=first_commit_add_minutes,
+        )
+        authors.append(
+            AuthorWork(email=email, name=group[0].author_name, hours=hours, commits=len(group))
+        )
+
+    ordered = tuple(sorted(authors, key=lambda author: author.hours))  # stable, ascending
+    return WorkReport(
+        authors=ordered,
+        total_hours=sum(author.hours for author in ordered),
+        total_commits=len(commit_list),
+    )
+
+
+def round_half_up(value: float) -> int:
+    """Round half-up toward +infinity (JS ``Math.round`` parity, §5.2)."""
+    return math.floor(value + 0.5)

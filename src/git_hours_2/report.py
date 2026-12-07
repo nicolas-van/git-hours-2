@@ -29,20 +29,16 @@ class WorkReport:
 
 
 def render_json(work: WorkReport) -> str:
-    """Render the upstream-compatible JSON document for a report.
+    """Render the upstream-compatible JSON document for a report (§6).
 
-    Serializes ``work`` with `json.dumps` (indent=2); kept trivial today so the
-    real ordering rules of §6 only need to be added here later.
+    Keys appear in ``work.authors`` order (hours ascending, established by
+    `estimate.estimate_work`) followed by ``total``.
     """
     return json.dumps(_to_mapping(work), indent=2)
 
 
 def _to_mapping(work: WorkReport) -> dict[str, dict[str, str | int]]:
-    """Convert a report to its §6 JSON-ready dict shape (scaffold version).
-
-    TODO: ordering by hours ascending is part of §6 and lands with the real
-    report implementation; the stub dataclasses simply serialize fields.
-    """
+    """Convert a report to its §6 JSON-ready dict shape (insertion-ordered)."""
     mapping: dict[str, dict[str, str | int]] = {
         author.email: {
             "name": author.name,

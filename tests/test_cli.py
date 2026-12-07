@@ -35,20 +35,84 @@ def test_version_prints_package_version(flag: str, capsys: pytest.CaptureFixture
 
 
 @requires_git
-def test_pipeline_reports_not_implemented(
+def test_end_to_end_json_output(make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]) -> None:
+    repo = make_repo()
+    repo.commit(
+        "a1", "2026-01-05T10:00:00+00:00", author_email="alice@example.com", author_name="Alice"
+    )
+    repo.commit(
+        "a2", "2026-01-05T11:00:00+00:00", author_email="alice@example.com", author_name="Alice"
+    )
+    repo.commit(
+        "b1", "2026-01-05T10:30:00+00:00", author_email="bob@example.com", author_name="Bob"
+    )
+
+    assert cli.main(["-p", str(repo.path)]) == 0
+    parsed = json.loads(capsys.readouterr().out)
+    assert parsed == {
+        # hours ascending: Bob (single commit, 0h) before Alice (10->11 same
+        # session, 1h); totals last (§6).
+        "bob@example.com": {"name": "Bob", "hours": 0, "commits": 1},
+        "alice@example.com": {"name": "Alice", "hours": 1, "commits": 2},
+        "total": {"hours": 1, "commits": 3},
+    }
+
+
+@requires_git
+def test_end_to_end_branch_merge_and_alias_options(
     make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    # Until the whole engine lands, valid arguments over a real repo must fail
-    # cleanly: exit 1 and a "git-hours-2: error:" line on stderr (AGENTS.md
-    # §4, §6). Uses its own repo instead of the ambient CWD, which is not
-    # guaranteed to be (or readable as) a git repository.
     repo = make_repo()
-    repo.commit("seed", "2026-01-01T10:00:00+00:00")
-    assert cli.main(["-p", str(repo.path)]) == 1
-    captured = capsys.readouterr()
-    assert captured.out == ""
-    assert captured.err.startswith("git-hours-2: error:")
-    assert "not implemented" in captured.err
+    repo.commit(
+        "base", "2026-01-01T10:00:00+00:00", author_email="alice@example.com", author_name="Alice"
+    )
+    repo.checkout("feature", create=True)
+    repo.commit(
+        "feat", "2026-01-01T11:00:00+00:00", author_email="alice@example.com", author_name="Alice"
+    )
+    repo.checkout("main")
+    repo.commit("main2", "2026-01-02T09:00:00+00:00", author_email="alt@x.com", author_name="Alt")
+    repo.merge("feature", "2026-01-03T09:00:00+00:00")
+
+    assert (
+        cli.main(
+            [
+                "-p",
+                str(repo.path),
+                "-b",
+                "main",
+                "-m",
+                "false",
+                "-e",
+                "alt@x.com=main@x.com",
+            ]
+        )
+        == 0
+    )
+    parsed = json.loads(capsys.readouterr().out)
+    # -m false drops only the merge commit itself; its parents (including the
+    # feature commit) stay in main's history — upstream "Merge " semantics.
+    # main2's alt@x.com author is aliased to main@x.com.
+    assert parsed == {
+        "main@x.com": {"name": "Alt", "hours": 0, "commits": 1},
+        "alice@example.com": {"name": "Alice", "hours": 1, "commits": 2},
+        "total": {"hours": 1, "commits": 3},
+    }
+
+
+@requires_git
+def test_end_to_end_since_window(make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]) -> None:
+    repo = make_repo()
+    repo.commit("old", "2020-01-01T10:00:00+00:00")
+    repo.commit("new1", "2026-06-01T10:00:00+00:00")
+    repo.commit("new2", "2026-06-01T12:30:00+00:00")
+
+    assert cli.main(["-p", str(repo.path), "--since", "2026-01-01"]) == 0
+    parsed = json.loads(capsys.readouterr().out)
+    assert parsed["total"]["commits"] == 2
+    # new1 -> new2 is a 150-minute gap (>= default 120): session break, so the
+    # default 120-minute first-commit addition applies: 2h.
+    assert parsed["author@example.com"]["hours"] == 2
 
 
 def test_runtime_errors_exit_one(capsys: pytest.CaptureFixture[str]) -> None:

@@ -1,0 +1,89 @@
+"""Parity tests against goldens generated from upstream's own JS code.
+
+The goldens in tests/data/estimate_goldens.json were produced by
+tests/js/parity_harness.js, which runs upstream git-hours `estimateHours` and
+the `main()` grouping logic (commit c589eea) verbatim. They pin bit-for-bit
+behavior for 230 hour cases (220 random + 10 boundary) and 40 grouping
+scenarios, including output key ordering.
+"""
+
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import TypedDict, cast
+
+import pytest
+
+from git_hours_2.estimate import estimate_hours, estimate_work
+from git_hours_2.gitrepo import Commit
+from git_hours_2.report import render_json
+
+
+class _HourCase(TypedDict):
+    seconds: list[int]
+    max_commit_diff_minutes: int
+    first_commit_add_minutes: int
+    expected: int
+
+
+class _GroupCommit(TypedDict):
+    sha: str
+    seconds: int
+    email: str
+    name: str
+
+
+class _GroupCase(TypedDict):
+    commits: list[_GroupCommit]
+    email_aliases: dict[str, str]
+    max_commit_diff_minutes: int
+    first_commit_add_minutes: int
+    expected: dict[str, dict[str, int | str]]
+
+
+class _Goldens(TypedDict):
+    hours_cases: list[_HourCase]
+    group_cases: list[_GroupCase]
+
+
+GOLDENS = cast(
+    "_Goldens",
+    json.loads((Path(__file__).parent / "data" / "estimate_goldens.json").read_text()),
+)
+
+
+@pytest.mark.parametrize("case", GOLDENS["hours_cases"], ids=range(len(GOLDENS["hours_cases"])))
+def test_hours_match_upstream_js(case: _HourCase) -> None:
+    dates = [datetime.fromtimestamp(seconds, UTC) for seconds in case["seconds"]]
+    assert (
+        estimate_hours(
+            dates,
+            max_commit_diff_minutes=case["max_commit_diff_minutes"],
+            first_commit_add_minutes=case["first_commit_add_minutes"],
+        )
+        == case["expected"]
+    )
+
+
+@pytest.mark.parametrize("case", GOLDENS["group_cases"], ids=range(len(GOLDENS["group_cases"])))
+def test_grouping_matches_upstream_js(case: _GroupCase) -> None:
+    commits = [
+        Commit(
+            sha=item["sha"],
+            date=datetime.fromtimestamp(item["seconds"], UTC),
+            author_name=item["name"],
+            author_email=item["email"],
+            subject="whatever",
+        )
+        for item in case["commits"]
+    ]
+    work = estimate_work(
+        commits,
+        max_commit_diff_minutes=case["max_commit_diff_minutes"],
+        first_commit_add_minutes=case["first_commit_add_minutes"],
+        email_aliases=case["email_aliases"],
+    )
+    rendered = json.loads(render_json(work))
+    # Key insertion order (hours ascending, then "total") is contractual (§6).
+    assert list(rendered.keys()) == list(case["expected"].keys())
+    assert rendered == case["expected"]

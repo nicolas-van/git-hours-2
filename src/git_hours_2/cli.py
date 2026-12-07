@@ -4,7 +4,8 @@ argparse equivalent of upstream commander.js usage, with identical flag names,
 short options, and default values. Deliberate divergences (required option
 values, validated inputs) are documented in AGENTS.md §4 and §7.
 
-The analysis pipeline calls module stubs today; only argument parsing is real.
+The pipeline is: resolve date bounds -> collect commits -> estimate work ->
+render JSON (AGENTS.md §5, §6).
 """
 
 import argparse
@@ -173,11 +174,7 @@ def to_options(args: argparse.Namespace) -> Options:
 
 
 def _analyze(options: Options) -> str:
-    """Run the pipeline for parsed options and return the JSON document to print.
-
-    Every callee is a scaffold stub today (raises NotImplementedError); the
-    wiring itself mirrors AGENTS.md §5.
-    """
+    """Run the pipeline for parsed options and return the JSON document to print."""
     since = dates.resolve_date_bound(options.since)
     until = dates.resolve_date_bound(options.until)
     commits = gitrepo.collect_commits(
