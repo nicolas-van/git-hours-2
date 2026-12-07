@@ -16,11 +16,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - In JSON mode, the `total` object is replaced by top-level `totalHours` and
   `totalCommits` keys (breaking change).
 
-### Fixed
-
-- Text table columns no longer misalign when author names contain wide
-  (East Asian) characters: padding is now computed in terminal cells.
-
 ## [0.1.3] - 2026-16-07
 
 Re-publication without feature changes.
