@@ -33,27 +33,6 @@ commits):
 > They are useful as a rough sense of the effort invested in a repository,
 > but they are not reliable enough to be used for billing.
 
-## Why git-hours-2?
-
-`git-hours-2` is a modern Python reimplementation of
-[git-hours](https://github.com/kimmobrunfeldt/git-hours), the classic hours
-estimator by Kimmo Brunfeldt — which no longer installs. Why it's the way to
-run that idea today:
-
-- **It installs in 2026.** The original's native git binding (nodegit) was
-  never updated for modern Node versions, so it no longer builds. This port
-  has **zero runtime dependencies** — just Python and the `git` you already
-  have.
-- **The same tool you remember.** Identical CLI options, defaults, and
-  session detection as the original — plus one fix: *every* coding session
-  gets its warm-up credit (see below; the original's code missed each
-  author's very first session, contradicting its own documentation).
-- **Built to be trusted.** The algorithm is pinned by golden tests generated
-  from an independent JS reference, and cross-checked on Vite's 10,010-commit
-  history, where the difference against the original is *exactly*
-  `--first-commit-add` for every one of its 1,432 authors — no exceptions,
-  no surprises.
-
 ## How it works
 
 `git-hours-2` cannot know how long you worked on each commit — so it infers
@@ -75,13 +54,6 @@ run that idea today:
    are rounded per author, then summed. The credit may never exceed the
    threshold itself (`-a` ≤ `-d`) — an invisible warm-up should not be worth
    more than a full session.
-
-> **A note on the original.** git-hours' own README and diagrams describe
-> this sessions-first model with a credit per session, but its
-> implementation only credited sessions *closed* by a gap (losing every
-> author's first warm-up) and returned 0 for authors with a single commit.
-> We implement the documented model; against upstream's code our numbers
-> differ by exactly one `--first-commit-add` per author, and nothing else.
 
 A repo where people commit constantly is measured mostly by the gaps between
 commits; a repo of rare, big commits is measured by the warm-up estimates.
