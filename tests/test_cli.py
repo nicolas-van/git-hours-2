@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 
 import pytest
 
+from conftest import MakeRepo, requires_git
 from git_hours_2 import __version__, cli
 from git_hours_2.gitrepo import Commit
 from git_hours_2.options import DEFAULTS, Options
@@ -33,12 +34,17 @@ def test_version_prints_package_version(flag: str, capsys: pytest.CaptureFixture
     assert __version__ in capsys.readouterr().out
 
 
-def test_scaffold_pipeline_reports_not_implemented(
-    capsys: pytest.CaptureFixture[str],
+@requires_git
+def test_pipeline_reports_not_implemented(
+    make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    # Until the engine lands, valid arguments must fail cleanly: exit 1 and a
-    # "git-hours-2: error:" line on stderr (AGENTS.md §4, §6).
-    assert cli.main([]) == 1
+    # Until the whole engine lands, valid arguments over a real repo must fail
+    # cleanly: exit 1 and a "git-hours-2: error:" line on stderr (AGENTS.md
+    # §4, §6). Uses its own repo instead of the ambient CWD, which is not
+    # guaranteed to be (or readable as) a git repository.
+    repo = make_repo()
+    repo.commit("seed", "2026-01-01T10:00:00+00:00")
+    assert cli.main(["-p", str(repo.path)]) == 1
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err.startswith("git-hours-2: error:")

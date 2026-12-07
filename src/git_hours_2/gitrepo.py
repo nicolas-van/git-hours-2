@@ -83,7 +83,9 @@ def _resolve_repository(path: str) -> Path:
         raise RepositoryError(f"not a git repository: {path!r}")
     result = _run_git(["rev-parse", "--is-inside-work-tree"], cwd=path)
     if result.stdout.strip() != "true":
-        raise RepositoryError(f"not a git repository: {path!r}")
+        reason = result.stderr.strip().splitlines()
+        suffix = f" (git: {reason[0]})" if result.returncode != 0 and reason else ""
+        raise RepositoryError(f"not a git repository: {path!r}{suffix}")
     return Path(path)
 
 

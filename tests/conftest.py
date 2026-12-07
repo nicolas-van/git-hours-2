@@ -15,6 +15,8 @@ import pytest
 
 requires_git = pytest.mark.skipif(shutil.which("git") is None, reason="git binary is required")
 
+MakeRepo = Callable[..., "Repo"]
+
 
 class Repo:
     """A real git repository in a tmp directory with deterministic commits."""
