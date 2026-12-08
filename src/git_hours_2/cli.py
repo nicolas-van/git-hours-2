@@ -191,10 +191,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 def to_options(args: argparse.Namespace) -> Options:
     """Convert parsed argparse values into an immutable `Options` snapshot."""
-    # Alias keys are looked up against lowercased emails (AGENTS.md §5.2), so
-    # normalize them here too; alias VALUES stay exactly as entered.
+    # Emails are case-insensitive (AGENTS.md §5.2/§7): normalize BOTH sides
+    # of each -e alias at parse time, so grouping keys and displayed
+    # addresses are lowercase like everything else.
     aliases: dict[str, str] = (
-        {other.lower(): main for other, main in args.email} if args.email else {}
+        {other.lower(): main.lower() for other, main in args.email} if args.email else {}
     )
     return Options(
         max_commit_diff_minutes=args.max_commit_diff,

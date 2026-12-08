@@ -8,11 +8,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- Author emails are now treated case-insensitively: `Same@X.com` and
-  `same@x.com` group as one author instead of two. Emails are lowercased at
-  the git import (so displayed addresses are lowercase); `-e` alias keys
-  match case-insensitively, and alias values keep the case they were
-  entered with.
+- Author emails are now case-insensitive: case variants of an address
+  (e.g. `Same@X.com` vs `same@x.com`) group as one author instead of two.
 
 ## [0.2.0] - 2026-12-08
 

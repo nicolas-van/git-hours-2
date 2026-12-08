@@ -158,12 +158,11 @@ def test_email_alias_matches_case_insensitively(
     repo = make_repo()
     repo.commit("c1", "2026-01-05T10:00:00+00:00", author_email="Old@X.com", author_name="Alt")
 
-    # -e keys are normalized like emails; the alias VALUE is kept as entered
-    # (AGENTS.md §5.2).
+    # -e keys and values are normalized like any other email (AGENTS.md §7).
     assert cli.main(["--json", "-p", str(repo.path), "-e", "OLD@x.com=Main@X.com"]) == 0
     parsed = json.loads(capsys.readouterr().out)
-    assert list(parsed["authors"]) == ["Main@X.com"]
-    assert parsed["authors"]["Main@X.com"]["commits"] == 1
+    assert list(parsed["authors"]) == ["main@x.com"]
+    assert parsed["authors"]["main@x.com"]["commits"] == 1
 
 
 def test_runtime_errors_exit_one(capsys: pytest.CaptureFixture[str]) -> None:
@@ -258,7 +257,7 @@ def test_all_flags_parse_into_options(monkeypatch: pytest.MonkeyPatch) -> None:
             "-e",
             "A@x.com=b@y.com",
             "--email",
-            " c@x.com = d@y.com ",
+            " c@x.com = D@y.com ",
             "-m",
             "False",
             "-p",

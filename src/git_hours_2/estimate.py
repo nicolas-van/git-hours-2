@@ -100,7 +100,8 @@ def estimate_work(
     totals summed from unrounded per-author hours, ``"unknown"`` for empty
     emails. Emails are lowercased before grouping (case-insensitive matching,
     §7): the git import already lowercases, this makes hand-built `Commit`
-    sequences behave identically; alias map keys are lowercased at CLI parse.
+    sequences behave identically; alias keys AND values are lowercased at
+    CLI parse.
     """
     commit_list = tuple(commits)
     groups: dict[str, list[Commit]] = {}

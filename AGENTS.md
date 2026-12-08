@@ -117,7 +117,7 @@ usage: git-hours-2 [-h] [-V] [-j] [-d MINUTES] [-a MINUTES] [-s DATE] [-u DATE]
 | `-a`, `--first-commit-add` | int minutes | `120` | Warm-up minutes credited per detected session (§5.2). Non-negative integer; must be <= `--max-commit-diff` (else UsageError exit 2). |
 | `-s`, `--since` | date keyword | `always` | One of `always`, `today`, `yesterday`, `thisweek`, `lastweek`, or `YYYY-MM-DD` / `YYYY-MM-DDTHH:MM[:SS]`. Inclusive-ish filter lower bound (see §5.3). |
 | `-u`, `--until` | date keyword | `always` | Same keyword set as `--since`. |
-| `-e`, `--email` | `OTHER=MAIN` alias | none | Repeatable (`action="append"`). Commits authored by `OTHER` are grouped under `MAIN`. `OTHER` is matched case-insensitively (keys lowercased at parse); `MAIN` is kept and displayed as entered. Malformed value → usage error (exit 2). |
+| `-e`, `--email` | `OTHER=MAIN` alias | none | Repeatable (`action="append"`). Commits authored by `OTHER` are grouped under `MAIN`. Malformed value → usage error (exit 2). |
 | `-m`, `--merge-request` | `true`/`false` (case-insensitive) | `true` | `false` excludes commits whose message starts with `Merge `. |
 | `-p`, `--path` | directory | `.` | Repository to analyze. |
 | `-b`, `--branch` | name | `None` (all local branches) | Analyze only `refs/heads/<branch>`; unknown branch → error exit 1. |
