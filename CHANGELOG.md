@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-09
+
 ### Fixed
 
 - Author emails are now case-insensitive: case variants of an address
@@ -91,6 +93,7 @@ First release.
   2.34), coverage publishing to Coveralls, PyPI publishing via trusted
   publishing on version tags.
 
-[Unreleased]: https://github.com/nicolas-van/git-hours-2/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/nicolas-van/git-hours-2/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/nicolas-van/git-hours-2/compare/v0.2.0...v0.2.1
 [0.1.2]: https://github.com/nicolas-van/git-hours-2/compare/v0.1.1...v0.1.2
 [0.1.0]: https://github.com/nicolas-van/git-hours-2/releases/tag/v0.1.0
