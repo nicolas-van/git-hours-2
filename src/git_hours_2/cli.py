@@ -191,7 +191,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 def to_options(args: argparse.Namespace) -> Options:
     """Convert parsed argparse values into an immutable `Options` snapshot."""
-    aliases: dict[str, str] = dict(args.email) if args.email else {}
+    # Alias keys are looked up against lowercased emails (AGENTS.md §5.2), so
+    # normalize them here too; alias VALUES stay exactly as entered.
+    aliases: dict[str, str] = (
+        {other.lower(): main for other, main in args.email} if args.email else {}
+    )
     return Options(
         max_commit_diff_minutes=args.max_commit_diff,
         first_commit_add_minutes=args.first_commit_add,

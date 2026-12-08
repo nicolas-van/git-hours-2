@@ -149,6 +149,22 @@ class TestEstimateWork:
         assert by_email["a@x.com"].hours == pytest.approx(4.0)  # 10->12 break: two sessions
         assert by_email["b@x.com"].hours == pytest.approx(2.0)  # lone commit: one credited session
 
+    def test_email_case_variants_group_as_one_author(self) -> None:
+        # Emails are case-insensitive (AGENTS.md §7): case variants must share
+        # one group keyed lowercase, even for programmatically built Commits
+        # that skipped the git import.
+        work = estimate.estimate_work(
+            [
+                commit_at(10, email="Same@X.com", name="Same"),
+                commit_at(10, 30, email="SAME@x.com", name="Same"),
+            ],
+            max_commit_diff_minutes=120,
+            first_commit_add_minutes=120,
+            email_aliases={},
+        )
+        assert [author.email for author in work.authors] == ["same@x.com"]
+        assert work.authors[0].commits == 2
+
     def test_aliases_merge_groups(self) -> None:
         work = estimate.estimate_work(
             [

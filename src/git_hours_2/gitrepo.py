@@ -149,7 +149,11 @@ def _traverse(repo_dir: Path, refs: list[str]) -> tuple[Commit, ...]:
                 sha=sha,
                 date=datetime.fromtimestamp(int(timestamp), tz=timezone.utc),
                 author_name=name,
-                author_email=email,
+                # SMTP treats mailbox names case-insensitively; git stores what
+                # was configured, so we normalize once, at the git seam
+                # (AGENTS.md §5.2/§7): case variants group as one author and
+                # displayed emails are lowercase.
+                author_email=email.lower(),
                 subject=subject,
             ),
         )

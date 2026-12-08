@@ -133,6 +133,39 @@ def test_end_to_end_since_window(make_repo: MakeRepo, capsys: pytest.CaptureFixt
     assert parsed["authors"]["author@example.com"]["hours"] == 4.0
 
 
+@requires_git
+def test_email_case_variants_report_single_author(
+    make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]
+) -> None:
+    repo = make_repo()
+    repo.commit(
+        "c1", "2026-01-05T10:00:00+00:00", author_email="Alice@Example.COM", author_name="Alice"
+    )
+    repo.commit(
+        "c2", "2026-01-05T10:30:00+00:00", author_email="alice@example.com", author_name="Alice"
+    )
+
+    assert cli.main(["--json", "-p", str(repo.path)]) == 0
+    parsed = json.loads(capsys.readouterr().out)
+    assert list(parsed["authors"]) == ["alice@example.com"]
+    assert parsed["authors"]["alice@example.com"]["commits"] == 2
+
+
+@requires_git
+def test_email_alias_matches_case_insensitively(
+    make_repo: MakeRepo, capsys: pytest.CaptureFixture[str]
+) -> None:
+    repo = make_repo()
+    repo.commit("c1", "2026-01-05T10:00:00+00:00", author_email="Old@X.com", author_name="Alt")
+
+    # -e keys are normalized like emails; the alias VALUE is kept as entered
+    # (AGENTS.md §5.2).
+    assert cli.main(["--json", "-p", str(repo.path), "-e", "OLD@x.com=Main@X.com"]) == 0
+    parsed = json.loads(capsys.readouterr().out)
+    assert list(parsed["authors"]) == ["Main@X.com"]
+    assert parsed["authors"]["Main@X.com"]["commits"] == 1
+
+
 def test_runtime_errors_exit_one(capsys: pytest.CaptureFixture[str]) -> None:
     # AGENTS.md §4: path that is not a repository -> JSON error envelope, exit 1.
     assert cli.main(["-p", "/definitely-not-a-git-repo-dir-xyz123"]) == 1
@@ -223,7 +256,7 @@ def test_all_flags_parse_into_options(monkeypatch: pytest.MonkeyPatch) -> None:
             "-u",
             "2015-01-31",
             "-e",
-            "a@x.com=b@y.com",
+            "A@x.com=b@y.com",
             "--email",
             " c@x.com = d@y.com ",
             "-m",

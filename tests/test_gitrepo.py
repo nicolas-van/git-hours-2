@@ -37,6 +37,14 @@ class TestCollectCommits:
         assert by_subject["second"].author_email == "author@example.com"
         assert by_subject["second"].author_name == "Test Author"
 
+    def test_author_email_is_lowercased_at_import(self, make_repo: MakeRepo) -> None:
+        # Emails are case-insensitive; the git seam normalizes once (AGENTS.md
+        # §5.2/§7) so grouping keys and displayed addresses are lowercase.
+        repo = make_repo()
+        repo.commit("mixed", "2026-01-05T10:00:00+00:00", author_email="MixedCase@Example.COM")
+        (commit,) = gitrepo.collect_commits(str(repo.path))
+        assert commit.author_email == "mixedcase@example.com"
+
     def test_empty_repository_has_no_commits(self, make_repo: MakeRepo) -> None:
         repo = make_repo()
         assert gitrepo.collect_commits(str(repo.path)) == ()

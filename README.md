@@ -127,6 +127,8 @@ a day display as hours and minutes; JSON mode always reports plain hours.
 For machine use, `-j`/`--json` emits a JSON document with three top-level
 keys: `authors` (a map of author email to their name, estimated hours and
 commit count, sorted by hours ascending), `totalHours` and `totalCommits`.
+Email addresses are case-insensitive: they are compared and displayed in
+lowercase.
 
 ```json
 {

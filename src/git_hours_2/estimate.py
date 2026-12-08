@@ -97,13 +97,15 @@ def estimate_work(
 
     Mirrors upstream ordering quirks (AGENTS.md §5.2, §6): stable sort by
     hours ascending, author name taken from the group's first scanned commit,
-    total hours summed AFTER per-author rounding, ``"unknown"`` for empty
-    emails, alias map applied to the (defaulted) email key.
+    totals summed from unrounded per-author hours, ``"unknown"`` for empty
+    emails. Emails are lowercased before grouping (case-insensitive matching,
+    §7): the git import already lowercases, this makes hand-built `Commit`
+    sequences behave identically; alias map keys are lowercased at CLI parse.
     """
     commit_list = tuple(commits)
     groups: dict[str, list[Commit]] = {}
     for commit in commit_list:
-        email = commit.author_email or "unknown"
+        email = (commit.author_email or "unknown").lower()
         email = email_aliases.get(email, email)
         groups.setdefault(email, []).append(commit)
 

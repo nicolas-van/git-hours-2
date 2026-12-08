@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format is based
 on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Author emails are now treated case-insensitively: `Same@X.com` and
+  `same@x.com` group as one author instead of two. Emails are lowercased at
+  the git import (so displayed addresses are lowercase); `-e` alias keys
+  match case-insensitively, and alias values keep the case they were
+  entered with.
+
 ## [0.2.0] - 2026-12-08
 
 ### Changed
@@ -84,6 +94,6 @@ First release.
   2.34), coverage publishing to Coveralls, PyPI publishing via trusted
   publishing on version tags.
 
-[Unreleased]: https://github.com/nicolas-van/git-hours-2/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/nicolas-van/git-hours-2/compare/v0.2.0...HEAD
 [0.1.2]: https://github.com/nicolas-van/git-hours-2/compare/v0.1.1...v0.1.2
 [0.1.0]: https://github.com/nicolas-van/git-hours-2/releases/tag/v0.1.0
