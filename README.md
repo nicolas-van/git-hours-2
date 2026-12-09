@@ -11,9 +11,7 @@ Run it inside a git repository and it prints, as a human-readable table
 (or JSON with `-j`), how many hours each author most likely spent coding
 there, derived from their commit timestamps.
 
-**For example, the effort hidden in [Vite](https://github.com/vitejs/vite)**
-(real run; author identities replaced, only the top five contributors
-listed):
+**For example, the effort hidden in [Vite](https://github.com/vitejs/vite)**:
 
 ```text
 Author   Email                      Time  Commits
@@ -32,7 +30,7 @@ Total: 7y 99d (10010 commits, 1432 authors)
 
 > **Note on accuracy:** the figures are heuristics based on commit timing.
 > They are useful as a rough sense of the effort invested in a repository,
-> but they are not reliable enough to be used for billing.
+> but you should not try to use this as your billing solution.
 
 ## How it works
 
